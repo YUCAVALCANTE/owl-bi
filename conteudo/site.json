@@ -1,0 +1,152 @@
+{
+ "slug": "owl-bi",
+ "nome": "Owl.bi",
+ "base": "Owl",
+ "sufixo": ".bi",
+ "slogan": "See beyond the numbers.",
+ "num": 25,
+ "linha": "Code Fauna Studio",
+ "versao_css": 1,
+ "esquema": "dark",
+ "cores": { "fundo": "#121829" },
+ "fontes": { "google": "family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600" },
+ "seo": {
+  "titulo": { "pt": "Curso de Business Intelligence e Power BI grátis · Owl.bi", "en": "Free Business Intelligence course · Owl.bi" },
+  "desc": { "pt": "Curso grátis de Business Intelligence, jogando e sem programar: 12 mundos de métricas, modelagem estrela, medidas, DAX, painéis e storytelling com dados. Em breve, em português e inglês.", "en": "Free Business Intelligence course, played as a game and with no coding: 12 worlds of metrics, star schema modelling, measures, DAX, dashboards and data storytelling. Coming soon, in Portuguese and English." },
+  "ensina": ["Business Intelligence", "KPIs e métricas", "modelagem dimensional", "esquema estrela", "DAX", "painéis", "storytelling com dados", "governança de dados"]
+ },
+ "hero": {
+  "kicker": { "pt": "Business Intelligence", "en": "Business Intelligence" },
+  "lead": { "pt": "No Observatório Mercúrio, organizações chegam com perguntas e painéis cheios de números bonitos. Com a coruja Owl, você separa métrica de vaidade de indicador que move decisão, monta o modelo certo e defende uma recomendação com evidência.", "en": "At the Mercury Observatory, organisations arrive with questions and dashboards full of pretty numbers. With Owl, you tell vanity metrics apart from indicators that drive decisions, build the right model and defend a recommendation with evidence." }
+ },
+ "widget": {
+  "tipo": "kpi",
+  "titulo": { "pt": "Painel da loja · simulado", "en": "Store dashboard · simulated" },
+  "kpis": [
+   { "pt": "Receita", "en": "Revenue", "valor": 86, "mostra": "R$ 2.000" },
+   { "pt": "Volume", "en": "Volume", "valor": 64, "mostra": "150 un." },
+   { "pt": "Preço médio", "en": "Avg. price", "valor": 48, "mostra": "R$ 13,33" }
+  ],
+  "linhas": [
+   { "t": "Q3", "rotulo": "KPI", "nivel": "info", "pt": "receita ÷ linhas = R$ 15? grão errado", "en": "revenue ÷ rows = R$ 15? wrong grain" },
+   { "t": "Q3", "rotulo": "OK", "nivel": "ok", "pt": "Σ receita ÷ Σ volume = R$ 13,33", "en": "Σ revenue ÷ Σ volume = R$ 13.33" },
+   { "t": "Q4", "rotulo": "YoY", "nivel": "info", "pt": "+12% contra o mesmo trimestre", "en": "+12% vs the same quarter" },
+   { "t": "Q4", "rotulo": "MIX", "nivel": "info", "pt": "metade da alta veio do preço", "en": "half of the rise came from price" },
+   { "t": "Q4", "rotulo": "ALERTA", "nivel": "alerta", "pt": "loja C sem vendas: divisão por zero", "en": "store C with no sales: divide by zero" },
+   { "t": "Q4", "rotulo": "NOTA", "nivel": "ok", "pt": "recomendação: rever preço da loja B", "en": "recommendation: review store B pricing" }
+  ]
+ },
+ "sobre": {
+  "texto": { "pt": "Sepia.lab ensina a investigar; Mole.sql, a consultar. Owl.bi junta as duas coisas na decisão de negócio: perguntas claras, indicadores bem definidos e painéis que contam a verdade.", "en": "Sepia.lab teaches you to investigate; Mole.sql, to query. Owl.bi brings both to business decisions: clear questions, well-defined indicators and dashboards that tell the truth." },
+  "publico": { "pt": "Quem trabalha ou quer trabalhar com dados no negócio. Não precisa programar: basta aritmética e saber ler uma tabela.", "en": "People who work, or want to work, with data in business. No coding needed: arithmetic and reading a table are enough." },
+  "lugar": { "pt": "Code Fauna Studio: formação profissional independente, sem trilha obrigatória. Combina bem com Sepia.lab e Mole.sql.", "en": "Code Fauna Studio: independent professional training, no required track. Pairs well with Sepia.lab and Mole.sql." }
+ },
+ "jornada": {
+  "titulo": { "pt": "Quatro atos, da pergunta à decisão", "en": "Four acts, from question to decision" },
+  "texto": { "pt": "Cada caso é de uma organização fictícia e termina com uma decisão documentada. A dificuldade cresce pela complexidade do problema, nunca pela pressa.", "en": "Every case comes from a fictional organisation and ends with a documented decision. Difficulty grows with the complexity of the problem, never with speed." }
+ },
+ "atos": [
+  { "nome": { "pt": "Perguntar", "en": "Ask" }, "desc": { "pt": "Transformar um pedido vago em objetivo mensurável, conhecer os dados e montar o modelo.", "en": "Turn a vague request into a measurable goal, get to know the data and build the model." } },
+  { "nome": { "pt": "Medir", "en": "Measure" }, "desc": { "pt": "Definir medidas que não enganam, comparar períodos justos e desenhar um painel para decidir.", "en": "Define measures that don't mislead, compare fair periods and design a dashboard for decisions." } },
+  { "nome": { "pt": "Explicar", "en": "Explain" }, "desc": { "pt": "Entender o contexto das medidas, decompor uma variação e projetar o futuro com limites.", "en": "Understand measure context, break down a change and project the future with its limits." } },
+  { "nome": { "pt": "Decidir", "en": "Decide" }, "desc": { "pt": "Contar a história certa, garantir definições rastreáveis e defender uma decisão de negócio.", "en": "Tell the right story, keep definitions traceable and defend a business decision." } }
+ ],
+ "mundos": [
+  { "n": 1, "nome": "Brief", "ato": 1, "icone": "alvo",
+    "comp": { "pt": "Pergunta de negócio e árvore de métricas", "en": "Business question and metric tree" },
+    "missao": { "pt": "Traduzir uma demanda vaga em objetivo mensurável.", "en": "Turn a vague request into a measurable goal." },
+    "sabe": { "pt": "Partir de uma pergunta de negócio e chegar às métricas que a respondem.", "en": "Start from a business question and reach the metrics that answer it." } },
+  { "n": 2, "nome": "Data", "ato": 1, "icone": "tabela",
+    "comp": { "pt": "Grão, chaves, qualidade e contexto", "en": "Grain, keys, quality and context" },
+    "missao": { "pt": "Detectar duplicação numa tabela de vendas.", "en": "Spot duplication in a sales table." },
+    "sabe": { "pt": "Dizer o que cada linha representa e achar problemas antes de somar.", "en": "Say what each row represents and find problems before adding things up." } },
+  { "n": 3, "nome": "Model", "ato": 1, "icone": "estrela-esquema",
+    "comp": { "pt": "Fatos, dimensões e esquema estrela", "en": "Facts, dimensions and star schema" },
+    "missao": { "pt": "Montar um modelo dimensional para as vendas.", "en": "Build a dimensional model for sales." },
+    "sabe": { "pt": "Separar fatos de dimensões e ligar tudo num esquema estrela.", "en": "Separate facts from dimensions and connect them in a star schema." } },
+  { "n": 4, "nome": "Measures", "ato": 2, "icone": "soma",
+    "comp": { "pt": "Soma, razões, distintos e contexto de filtro", "en": "Sums, ratios, distinct counts and filter context" },
+    "missao": { "pt": "Definir KPIs e as medidas que os calculam.", "en": "Define KPIs and the measures behind them." },
+    "sabe": { "pt": "Escrever medidas que continuam certas quando o filtro muda.", "en": "Write measures that stay correct when the filter changes." } },
+  { "n": 5, "nome": "Time", "ato": 2, "icone": "calendario",
+    "comp": { "pt": "Calendário, YTD, MoM e YoY", "en": "Calendar, YTD, MoM and YoY" },
+    "missao": { "pt": "Comparar períodos equivalentes sem distorcer o resultado.", "en": "Compare equivalent periods without distorting the result." },
+    "sabe": { "pt": "Montar uma tabela calendário e comparar acumulados e períodos anteriores.", "en": "Build a calendar table and compare running totals and previous periods." } },
+  { "n": 6, "nome": "Dashboard", "ato": 2, "icone": "painel",
+    "comp": { "pt": "Visualização, hierarquia e acessibilidade", "en": "Visualisation, hierarchy and accessibility" },
+    "missao": { "pt": "Construir um painel feito para tomar decisões.", "en": "Build a dashboard made for making decisions." },
+    "sabe": { "pt": "Escolher o gráfico certo e organizar o painel para quem vai decidir.", "en": "Choose the right chart and lay out the dashboard for whoever decides." } },
+  { "n": 7, "nome": "DAX", "ato": 3, "icone": "fx",
+    "comp": { "pt": "Medidas, contexto de linha e filtro, CALCULATE", "en": "Measures, row and filter context, CALCULATE" },
+    "missao": { "pt": "Interpretar medidas num laboratório interativo.", "en": "Interpret measures in an interactive lab." },
+    "sabe": { "pt": "Prever o resultado de uma medida DAX antes de rodar e explicar por quê.", "en": "Predict a DAX measure's result before running it and explain why." } },
+  { "n": 8, "nome": "Drivers", "ato": 3, "icone": "cascata",
+    "comp": { "pt": "Volume, preço, mix e decomposição", "en": "Volume, price, mix and decomposition" },
+    "missao": { "pt": "Explicar de onde veio a variação da receita.", "en": "Explain where the change in revenue came from." },
+    "sabe": { "pt": "Decompor uma variação em volume, preço e mix e mostrar numa cascata.", "en": "Break a change into volume, price and mix and show it in a waterfall." } },
+  { "n": 9, "nome": "Forecast", "ato": 3, "icone": "tendencia",
+    "comp": { "pt": "Baseline, cenários e erro", "en": "Baseline, scenarios and error" },
+    "missao": { "pt": "Apresentar uma projeção deixando claros os limites.", "en": "Present a forecast with its limits made clear." },
+    "sabe": { "pt": "Projetar com uma linha de base, montar cenários e comunicar o erro.", "en": "Forecast from a baseline, build scenarios and communicate the error." } },
+  { "n": 10, "nome": "Story", "ato": 4, "icone": "balao",
+    "comp": { "pt": "Storytelling, segmentação e recomendações", "en": "Storytelling, segmentation and recommendations" },
+    "missao": { "pt": "Escrever uma síntese executiva de uma página.", "en": "Write a one-page executive summary." },
+    "sabe": { "pt": "Contar o que os dados mostram e transformar isso em recomendação.", "en": "Tell what the data shows and turn it into a recommendation." } },
+  { "n": 11, "nome": "Govern", "ato": 4, "icone": "cadeado",
+    "comp": { "pt": "Dicionário, segurança, linhagem e qualidade", "en": "Dictionary, security, lineage and quality" },
+    "missao": { "pt": "Publicar a definição rastreável de um indicador.", "en": "Publish a traceable definition of an indicator." },
+    "sabe": { "pt": "Documentar de onde vem cada número e quem pode ver o quê.", "en": "Document where each number comes from and who can see what." } },
+  { "n": 12, "nome": "Intelligence", "ato": 4, "icone": "lampada",
+    "comp": { "pt": "Caso empresarial integrador", "en": "Integrating business case" },
+    "missao": { "pt": "Construir um painel e defender uma decisão diante da diretoria.", "en": "Build a dashboard and defend a decision before the board." },
+    "sabe": { "pt": "Levar um caso do pedido vago à decisão defendida, sozinho.", "en": "Take a case from a vague request to a defended decision, on your own." } }
+ ],
+ "ciclo": [
+  { "nome": { "pt": "Observar", "en": "Observe" }, "desc": { "pt": "Ler o pedido e achar a pergunta de verdade.", "en": "Read the request and find the real question." } },
+  { "nome": { "pt": "Prever", "en": "Predict" }, "desc": { "pt": "Anotar o número que você espera ver.", "en": "Write down the number you expect to see." } },
+  { "nome": { "pt": "Construir", "en": "Build" }, "desc": { "pt": "Montar o modelo, a medida ou o gráfico.", "en": "Build the model, the measure or the chart." } },
+  { "nome": { "pt": "Testar", "en": "Test" }, "desc": { "pt": "Conferir o resultado com os critérios.", "en": "Check the result against the criteria." } },
+  { "nome": { "pt": "Refletir", "en": "Reflect" }, "desc": { "pt": "Explicar o erro, a alternativa e o limite.", "en": "Explain the mistake, the alternative and the limit." } },
+  { "nome": { "pt": "Transferir", "en": "Transfer" }, "desc": { "pt": "Resolver um caso novo com menos ajuda.", "en": "Solve a new case with less help." } }
+ ],
+ "missao_demo": {
+  "titulo": { "pt": "O KPI inflado", "en": "The inflated KPI" },
+  "cena": { "pt": "A loja A vende 100 unidades a R$ 10; a loja B vende 50 a R$ 20. Um painel divide a receita pelo número de linhas, como se cada linha fosse uma venda, e mostra preço médio de R$ 15.", "en": "Store A sells 100 units at R$ 10; store B sells 50 at R$ 20. A dashboard divides revenue by the number of rows, as if each row were a sale, and shows an average price of R$ 15." },
+  "acao": { "pt": "Você escolhe o grão certo e calcula o preço médio ponderado, comparando com a média simples dos preços.", "en": "You pick the right grain and compute the weighted average price, comparing it with the simple average of prices." },
+  "criterio": { "pt": "Receita total de R$ 2.000 e volume de 150: preço médio por unidade de R$ 13,33, e não R$ 15. A medida soma a receita e divide pela soma do volume.", "en": "Total revenue of R$ 2,000 and volume of 150: an average price per unit of R$ 13.33, not R$ 15. The measure sums revenue and divides by the summed volume." },
+  "transferencia": { "pt": "Entra uma loja sem nenhuma venda. A medida precisa lidar com divisão por zero e com dado ausente sem quebrar o painel.", "en": "A store with no sales at all joins. The measure has to handle division by zero and missing data without breaking the dashboard." }
+ },
+ "personagens_titulo": { "pt": "Quem está com você no observatório", "en": "Who is with you at the observatory" },
+ "personagens": [
+  { "nome": "Owl", "arte": "p-owl", "cor": "#e6b347",
+    "papel": { "pt": "Guia · analista-chefe", "en": "Guide · lead analyst" },
+    "desc": { "pt": "Enxerga longe e pergunta antes de calcular: qual decisão este número vai mudar? Orienta, mas deixa o raciocínio com você.", "en": "Sees far and asks before calculating: which decision will this number change? She guides, but leaves the reasoning to you." } },
+  { "nome": "Lia", "arte": "p-aprendiz", "cor": "#6cc3d5",
+    "papel": { "pt": "Aprendiz · analista júnior", "en": "Apprentice · junior analyst" },
+    "desc": { "pt": "Adora um gráfico bonito e às vezes confia nele rápido demais. As hipóteses incompletas dela são o ponto de partida dos casos.", "en": "Loves a pretty chart and sometimes trusts it too quickly. Her half-finished hypotheses are where each case starts." } },
+  { "nome": "Sr. Otávio", "arte": "p-mentor", "cor": "#d9906b",
+    "papel": { "pt": "Mentor de campo · diretor", "en": "Field mentor · director" },
+    "desc": { "pt": "Já viu muito painel enganar reunião. Questiona cada resultado: comparado com o quê? Esse aumento veio de onde?", "en": "Has seen plenty of dashboards mislead a meeting. He questions every result: compared to what? Where did that rise come from?" } }
+ ],
+ "projeto": {
+  "titulo": { "pt": "Um painel que aguenta perguntas", "en": "A dashboard that stands up to questions" },
+  "texto": { "pt": "Construir um painel de performance comercial fictício, com dicionário de dados, esquema estrela, análise da variação e uma nota executiva com a recomendação.", "en": "Build a fictional sales performance dashboard, with a data dictionary, a star schema, a variance analysis and an executive note with the recommendation." }
+ },
+ "rubrica": [
+  { "nome": { "pt": "Compreensão", "en": "Understanding" }, "peso": 20, "ev": { "pt": "Explica conceitos e pré-condições.", "en": "Explains concepts and preconditions." } },
+  { "nome": { "pt": "Aplicação", "en": "Application" }, "peso": 30, "ev": { "pt": "Resolve a tarefa e valida o resultado.", "en": "Solves the task and validates the result." } },
+  { "nome": { "pt": "Transferência", "en": "Transfer" }, "peso": 30, "ev": { "pt": "Adapta o método a um problema que não viu.", "en": "Adapts the method to a problem it has not seen." } },
+  { "nome": { "pt": "Justificativa", "en": "Justification" }, "peso": 20, "ev": { "pt": "Comunica limites, escolhas e riscos.", "en": "Communicates limits, choices and risks." } }
+ ],
+ "mvp": {
+  "texto": { "pt": "O primeiro recorte traz os quatro mundos de base, com diagnóstico inicial, um desafio de transferência, revisão espaçada e feedback em português e inglês. Power BI é uma aplicação opcional, nunca um requisito de licença.", "en": "The first slice brings the four foundation worlds, with an initial diagnostic, a transfer challenge, spaced review and feedback in Portuguese and English. Power BI is an optional application, never a licence requirement." },
+  "mundos": ["Brief", "Data", "Model", "Measures"]
+ },
+ "principios_titulo": { "pt": "Números honestos, para todo mundo", "en": "Honest numbers, for everyone" },
+ "principios": [
+  { "t": { "pt": "Dados fictícios", "en": "Fictional data" }, "d": { "pt": "Organizações e números inventados. Nada de dado confidencial de empresa real.", "en": "Made-up organisations and numbers. No confidential data from real companies." } },
+  { "t": { "pt": "Sem ferramenta paga", "en": "No paid tool" }, "d": { "pt": "O jogo ensina o raciocínio de BI no navegador. Power BI e similares são opcionais.", "en": "The game teaches BI reasoning in the browser. Power BI and the like are optional." } },
+  { "t": { "pt": "Sem pressa artificial", "en": "No artificial rush" }, "d": { "pt": "Sem cronômetro, sem ranking obrigatório, sem perder progresso por ficar dias fora.", "en": "No timer, no mandatory ranking, no lost progress for being away for days." } },
+  { "t": { "pt": "Acessível", "en": "Accessible" }, "d": { "pt": "Todo gráfico tem alternativa em texto, contraste conferido e feedback que não depende só de cor.", "en": "Every chart has a text alternative, checked contrast and feedback that never relies on colour alone." } }
+ ]
+}
