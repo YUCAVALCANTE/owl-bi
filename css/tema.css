@@ -1,0 +1,61 @@
+/* Owl.bi · observatório noturno de dados
+   Paleta: noite #121829, ouro #e6b347, creme #f4ead6, ciano #6cc3d5 (GDD: painéis claros, contraste alto, a coruja que enxerga no escuro). */
+:root {
+  --fundo: #121829;
+  --painel: #1a2238;
+  --painel-2: #222c46;
+  --destaque: #e6b347;
+  --destaque-txt: #f0c76a;
+  --sobre-destaque: #121829;
+  --segunda: #4fa9bb;
+  --segunda-txt: #8fd8e6;
+  --tinta: #f4ead6;
+  --suave: #c3c3cf;
+  --linha: rgba(244, 234, 214, .12);
+  --alerta: #ffab8a;
+  --titulo: "DM Serif Display", Georgia, serif;
+  --fonte: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+h1 { font-weight: 400; letter-spacing: -.01em; }
+h2 { font-weight: 400; }
+
+/* Owl respira, pisca, olha de lado e bate as asas de leve; as barras crescem */
+.owl { animation: respira 3.2s ease-in-out infinite; }
+@keyframes respira { 0%, 100% { transform: translate(242px, 168px); } 50% { transform: translate(242px, 164px); } }
+.cabeca { transform-box: view-box; transform-origin: 0 -20px; animation: inclina 7s ease-in-out infinite; }
+@keyframes inclina { 0%, 40%, 100% { transform: rotate(0); } 50%, 62% { transform: rotate(-8deg); } 72%, 84% { transform: rotate(6deg); } }
+.olho { transform-box: fill-box; transform-origin: center; animation: pisca 4.6s infinite; }
+@keyframes pisca { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+.pupila { animation: espia 7s ease-in-out infinite; }
+@keyframes espia { 0%, 40%, 100% { transform: translateX(0); } 50%, 62% { transform: translateX(-4px); } 72%, 84% { transform: translateX(4px); } }
+.asa { transform-box: fill-box; }
+.a-esq { transform-origin: right top; animation: asa-e 3.2s ease-in-out infinite; }
+.a-dir { transform-origin: left top; animation: asa-d 3.2s ease-in-out infinite; }
+@keyframes asa-e { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(6deg); } }
+@keyframes asa-d { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
+.barras .b { transform-box: fill-box; transform-origin: bottom; animation: cresce 5s ease-in-out infinite; }
+.barras .b2 { animation-delay: -1.6s; } .barras .b3 { animation-delay: -3.2s; }
+@keyframes cresce { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.82); } }
+.trilha { animation: corre 1.6s linear infinite; }
+@keyframes corre { to { stroke-dashoffset: -20; } }
+.orbita { transform-box: fill-box; transform-origin: center; animation: gira 80s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.estrelas circle { animation: brilha 3.4s ease-in-out infinite; }
+.estrelas circle:nth-child(2n) { animation-delay: -1.2s; } .estrelas circle:nth-child(3n) { animation-delay: -2.3s; }
+@keyframes brilha { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+.faiscas circle { animation: brilha 3s ease-in-out infinite; }
+.faiscas circle:nth-child(2) { animation-delay: -1s; } .faiscas circle:nth-child(3) { animation-delay: -2s; }
+
+/* missão de exemplo: o R$ 15 é riscado, o R$ 13,33 aparece e o selo confirma */
+.demo .certo { animation: surge 4.5s ease-in-out infinite; }
+@keyframes surge { 0%, 25% { opacity: 0; transform: translateY(8px); } 40%, 100% { opacity: 1; transform: translateY(0); } }
+.demo .errado { animation: apaga 4.5s ease-in-out infinite; }
+@keyframes apaga { 0%, 20% { opacity: 1; } 35%, 100% { opacity: .45; } }
+.demo .selo { transform-box: fill-box; transform-origin: center; animation: carimbo 4.5s ease-in-out infinite; }
+@keyframes carimbo { 0%, 50% { transform: translate(213px, 136px) scale(0); } 60% { transform: translate(213px, 136px) scale(1.15); } 66%, 100% { transform: translate(213px, 136px) scale(1); } }
+
+/* cartões da ementa lembram blocos de um painel */
+.mundo details { border-radius: 6px; border-top: 3px solid var(--destaque); }
+.atos .num { border-radius: 50%; }

@@ -1,0 +1,16 @@
+{
+  "name": "Owl.bi · Code Fauna",
+  "short_name": "Owl.bi",
+  "start_url": "/owl-bi/",
+  "scope": "/owl-bi/",
+  "display": "standalone",
+  "background_color": "#121829",
+  "theme_color": "#121829",
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
