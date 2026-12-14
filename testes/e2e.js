@@ -36,7 +36,7 @@ const ok = (c, m) => { if (c) oks++; else { falhas++; console.log('  FALHOU:', m
   // movimento reduzido: nada anima
   const r = await (await b.newContext({ reducedMotion: 'reduce' })).newPage();
   await r.goto(BASE + 'ementa/'); await r.waitForTimeout(300);
-  await r.goto(BASE); await r.waitForSelector('.cartao-jornada');
+  await r.goto(BASE); await r.waitForSelector('.bilhete');
   ok(await r.evaluate(() => document.documentElement.classList.contains('sem-movimento')), 'jogo não respeitou movimento reduzido');
   // aulas
   await p.goto(BASE + 'aulas/esquema-estrela-star-schema-power-bi/');

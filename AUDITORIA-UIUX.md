@@ -26,3 +26,14 @@ Régua: o modelo de experiência da Code Fauna (Coral.py e Silk.web) e a identid
 
 - Mundos 05 a 12 ainda não jogáveis (aparecem como "em breve", com as aulas previstas).
 - Sons são sintetizados (celesta e eco de cúpula); não há trilha musical.
+
+## Observatório inteiro (14/12)
+
+Pedido: nada de "monte de quadrado" embaixo do céu. A identidade agora ocupa todas as telas.
+
+- Fundo de todas as telas: céu noturno com poeira de estrelas e anéis de carta celeste (o papel pontilhado bege saiu).
+- Início: o céu sem moldura se dissolve na página; embaixo, a mesa de madeira do astrônomo com o bilhete da próxima missão preso por uma tacha, os instrumentos de latão (astrolábio = nível, luneta que se estica = XP, fases da lua = dias seguidos) e os objetos da mesa como atalhos (mapa celeste = revisão, diário = caderno, gaveta de espécimes = coleção, pergaminho com selo = certificado, bússola = já sei um pouco).
+- Mundo escolhido: carta celeste de vidro escuro com moldura de latão; cada lição é uma estrela da constelação, ligadas em ordem; concluídas em ouro, a próxima pulsa com a Owl pousada, e ela voa até a nova estrela quando você avança.
+- Lição, missão e páginas internas: pergaminho com moldura dupla sobre o céu; topo e rodapé em vidro escuro; botões principais em latão. A Owl fica pousada na borda das páginas (caderno, coleção, diagnóstico, certificado) com uma fala.
+- Capturas: `node ferramentas/prints-telas.mjs http://localhost:8766/ pasta` (computador e celular, todas as telas).
+- Acessibilidade: axe sem problemas em computador, celular e 320 px.

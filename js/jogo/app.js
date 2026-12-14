@@ -14,6 +14,7 @@ import { iniciarConta, botaoConta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
 import { som, ligarSom, somLigado } from './audio.js';
+import { defsMesa, instrumentos, objetosDaMesa, objetoSVG } from './mesa.js';
 
 const raiz = document.getElementById('app');
 const CHAVE_IDIOMA = 'code-fauna-idioma'; // a mesma da ementa e do hub: o idioma acompanha a pessoa
@@ -142,7 +143,7 @@ const CONST = {
 // posições no céu: computador (1000 x 560, o observatório à esquerda) e celular (400 x 640, o observatório embaixo)
 const LAYOUT = {
   largo: { w: 1000, h: 560, nos: [[400, 92], [600, 92], [800, 92], [880, 210], [680, 210], [480, 210], [400, 328], [600, 328], [800, 328], [880, 446], [680, 446], [480, 446]], obs: { x: 30, y: 288, esc: 1 }, balao: { x: 40, y: 120 } },
-  estreito: { w: 400, h: 640, nos: [[72, 70], [200, 70], [328, 70], [328, 180], [200, 180], [72, 180], [72, 290], [200, 290], [328, 290], [328, 400], [200, 400], [72, 400]], obs: { x: 6, y: 452, esc: .74 }, balao: { x: 196, y: 476 } },
+  estreito: { w: 400, h: 720, nos: [[72, 70], [200, 70], [328, 70], [328, 180], [200, 180], [72, 180], [72, 290], [200, 290], [328, 290], [328, 400], [200, 400], [72, 400]], obs: { x: 6, y: 520, esc: .74 }, balao: { x: 196, y: 548 } },
 };
 const layoutAtual = () => (matchMedia('(max-width: 640px)').matches ? LAYOUT.estreito : LAYOUT.largo);
 
@@ -236,7 +237,8 @@ function ceuObservatorio(prox, aoEscolher) {
   return cena;
 }
 
-function cartaoJornada(prox) {
+// a mesa do astrônomo: o bilhete da próxima missão preso na mesa, os instrumentos de latão e os objetos (atalhos)
+function mesaAstronomo(prox) {
   const st = E.estado();
   const def = prox ? C.licoes[prox] : null;
   const m = prox ? mundoDe(prox) : null;
@@ -244,24 +246,25 @@ function cartaoJornada(prox) {
   const feitas = totalFeitas();
   const comecou = feitas > 0 || Object.values(st.licoes).some(l => l.passo > 0);
   const devidas = itensDevidos(C).length;
-  const atalho = (href, ic, rot, extra) => h('li', {}, h('a', { class: 'atalho', href }, h('span', { class: 'atalho-rot' }, icone(ic), rot), extra || null));
-  return h('section', { class: 'cartao-jornada', 'aria-labelledby': 'jr-t' },
+  const bilhete = h('section', { class: 'bilhete', 'aria-labelledby': 'jr-t' },
+    h('span', { class: 'bilhete-tacha', 'aria-hidden': 'true' }),
     def ? h('p', { class: 'kicker' }, `${rotuloMundo(m)} · ${def.tipo === 'desafio' ? L('Desafio', 'Challenge') : L(`uns ${def.minutos} min`, `about ${def.minutos} min`)}`)
       : h('p', { class: 'kicker' }, L('Mundos 01 a 04 concluídos', 'Worlds 01 to 04 complete')),
     h('h2', { id: 'jr-t' }, def ? tx(def.titulo) : L('Você chegou ao fim do que já está no ar!', 'You reached the end of what is live!')),
     def ? rico(def.diario, 'p', { class: 'jr-diario' }) : null,
-    def ? h('a', { class: 'btn primario grande', href: `#/licao/${prox}` }, comecou ? L('Continuar a jornada', 'Continue the journey') : L('Começar a jornada', 'Start the journey'))
-      : h('a', { class: 'btn primario grande', href: '#/certificado' }, L('Ver o certificado', 'See the certificate')),
-    h('div', { class: 'nivel-linha' },
-      h('p', {}, h('b', {}, L(`Nível ${nv.nivel}`, `Level ${nv.nivel}`)), ' · ', nomeNivel(nv.nivel)),
-      h('div', { class: 'barra-xp', role: 'progressbar', 'aria-label': L('XP até o próximo nível', 'XP to next level'), 'aria-valuemin': '0', 'aria-valuemax': String(nv.faixa), 'aria-valuenow': String(nv.dentro) }, h('i', { style: `width:${Math.round((nv.dentro / nv.faixa) * 100)}%` })),
-      h('p', { class: 'small' }, L(`${nv.dentro}/${nv.faixa} XP · ${feitas}/${C.ordem.length} lições · ${E.sequencia()} ${E.sequencia() === 1 ? 'dia seguido' : 'dias seguidos'}`, `${nv.dentro}/${nv.faixa} XP · ${feitas}/${C.ordem.length} lessons · ${E.sequencia()} day streak`))),
-    h('ul', { class: 'atalhos' },
-      atalho('#/revisao', 'revisao', L('Revisão do dia', 'Daily review'), devidas ? h('span', { class: 'contagem' }, String(Math.min(devidas, 5)), h('span', { class: 'visualmente-oculto' }, L(' para hoje', ' due today'))) : null),
-      atalho('#/diagnostico', 'diagnostico', L('Já sei um pouco', 'I know a bit')),
-      atalho('#/caderno', 'caderno', L('Caderno', 'Notebook')),
-      atalho('#/colecao', 'colecao', L('Coleção', 'Collection')),
-      atalho('#/certificado', 'certificado', L('Certificado', 'Certificate'))),
+    def ? h('a', { class: 'btn primario grande btn-latao', href: `#/licao/${prox}` }, comecou ? L('Continuar a jornada', 'Continue the journey') : L('Começar a jornada', 'Start the journey'))
+      : h('a', { class: 'btn primario grande btn-latao', href: '#/certificado' }, L('Ver o certificado', 'See the certificate')));
+  return h('section', { class: 'mesa', 'aria-labelledby': 'mesa-t' },
+    h('h2', { class: 'visualmente-oculto', id: 'mesa-t' }, L('Mesa do astrônomo', 'Astronomer\'s desk')),
+    bilhete,
+    instrumentos({ nivel: nv.nivel, nome: nomeNivel(nv.nivel), dentro: nv.dentro, faixa: nv.faixa, seq: E.sequencia(), feitas, total: C.ordem.length }),
+    objetosDaMesa([
+      { k: 'revisao', href: '#/revisao', rot: L('Revisão do dia', 'Daily review'), extra: devidas ? h('span', { class: 'contagem' }, String(Math.min(devidas, 5)), h('span', { class: 'visualmente-oculto' }, L(' para hoje', ' due today'))) : null },
+      { k: 'caderno', href: '#/caderno', rot: L('Caderno', 'Notebook') },
+      { k: 'colecao', href: '#/colecao', rot: L('Coleção', 'Collection') },
+      { k: 'certificado', href: '#/certificado', rot: L('Certificado', 'Certificate') },
+      { k: 'diagnostico', href: '#/diagnostico', rot: L('Já sei um pouco', 'I know a bit') },
+    ]),
     seletorMeta());
 }
 
@@ -278,40 +281,58 @@ function seletorMeta() {
   return h('div', { class: 'meta-semana' }, h('label', { for: 'meta-semana' }, L('Meta semanal', 'Weekly goal')), sel, nota);
 }
 
-const ICONES = {
-  revisao: 'M4 12a8 8 0 0 1 13.7-5.6L20 4v6h-6l2.3-2.3A6 6 0 1 0 18 12h2a8 8 0 0 1-16 0z',
-  diagnostico: 'M5 4h14v2H5zM5 9h9v2H5zM5 14h14v2H5zM5 19h6v2H5zM17 8l2 2 3-4',
-  caderno: 'M5 3h11l3 3v15H5zM8 8h8M8 12h8M8 16h5',
-  colecao: 'M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z', certificado: 'M4 4h16v12H4zM8 20l4-3 4 3M8 9h8M8 12h5',
-};
-const icone = k => s('svg', { viewBox: '0 0 24 24', class: 'ic', 'aria-hidden': 'true' }, s('path', { d: ICONES[k], fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
 const glifo = m => s('svg', { class: 'mundo-glifo', viewBox: '0 0 32 32', 'aria-hidden': 'true' }, s('use', { href: `#g${m.numero}` }));
 
-// o diário do mundo escolhido: as lições em trilha (ou as aulas previstas, se ainda não chegou)
-function diarioMundo(m, prox) {
+// a carta celeste do mundo escolhido: cada lição é uma estrela da constelação, ligadas em ordem.
+// As concluídas brilham em ouro, a próxima pulsa com a Owl pousada ao lado (e ela voa até lá quando você avança).
+const XS = [20, 76, 28, 72, 24, 70];
+let vooAnterior = null; // { mundo, i } da última vez que a carta foi desenhada (para a Owl voar da estrela antiga até a nova)
+function cartaCeleste(m, prox) {
   const est = estadoMundo(m, prox);
-  const cab = h('div', { class: 'diario-cab' }, glifo(m),
-    h('div', {}, h('p', { class: 'kicker' }, `${t('mundo', { n: m.numero })} · ${L(`Ato ${m.ato}`, `Act ${m.ato}`)}`), h('h2', { id: 'diario-t' }, tx(m.titulo), h('span', { class: 'diario-nome', lang: 'en' }, ` · ${m.nome}`))),
-    m.jogavel ? h('p', { class: 'diario-prog' }, L(`${feitasDe(m)} de ${totalDe(m)}`, `${feitasDe(m)} of ${totalDe(m)}`)) : h('span', { class: 'selo-breve' }, t('emBreve')));
+  const cab = h('header', { class: 'carta-cab' }, glifo(m),
+    h('div', {}, h('p', { class: 'kicker' }, `${t('mundo', { n: m.numero })} · ${L(`Ato ${m.ato}`, `Act ${m.ato}`)}`), h('h2', { id: 'carta-t' }, tx(m.titulo), h('span', { class: 'carta-nome', lang: 'en' }, ` · ${m.nome}`))),
+    m.jogavel ? h('p', { class: 'carta-prog' }, L(`${feitasDe(m)} de ${totalDe(m)}`, `${feitasDe(m)} of ${totalDe(m)}`)) : h('span', { class: 'selo-breve' }, t('emBreve')));
   if (!m.jogavel) {
-    return h('section', { class: 'diario diario-breve', 'aria-labelledby': 'diario-t', style: `--cor-mundo:${m.cor}` }, cab,
-      h('p', { class: 'mundo-abertura' }, tx(m.competencia)),
-      h('p', { class: 'small' }, L('Este mundo ainda não chegou ao céu do observatório. O que ele vai ensinar:', 'This world hasn\'t reached the observatory sky yet. What it will teach:')),
+    return h('section', { class: 'carta carta-breve', 'aria-labelledby': 'carta-t', style: `--cor-mundo:${m.cor}` }, cab,
+      h('p', { class: 'carta-abertura' }, tx(m.competencia)),
+      h('p', { class: 'carta-nota' }, L('Esta constelação ainda não chegou ao céu do observatório. O que ela vai ensinar:', 'This constellation hasn\'t reached the observatory sky yet. What it will teach:')),
       h('ul', { class: 'aulas-futuras' }, (m.aulas || []).map(a => h('li', {}, tx(a)))));
   }
   const ids = [...m.licoes, m.desafio];
-  return h('section', { class: `diario diario-${est}`, 'aria-labelledby': 'diario-t', style: `--cor-mundo:${m.cor}` }, cab,
-    h('p', { class: 'mundo-abertura' }, tx(m.abertura)),
-    h('ol', { class: 'trilha' }, ids.map((id, k) => {
-      const d = C.licoes[id];
-      const f = feita(id), atual = id === prox, aberta = liberada(id), desafio = d.tipo === 'desafio';
-      const ic = f ? '✓' : desafio ? '★' : String(k + 1);
-      const corpo = [h('span', { class: 'trilha-ic', 'aria-hidden': 'true' }, ic),
-        h('span', { class: 'trilha-txt' }, desafio ? h('span', { class: 'trilha-tag' }, L('Desafio', 'Challenge')) : null, h('b', {}, tx(d.titulo)),
-          h('span', { class: 'trilha-estado' }, f ? L('Concluída', 'Done') : atual ? L(`Próxima · uns ${d.minutos} min`, `Up next · about ${d.minutos} min`) : aberta ? L(`Liberada · uns ${d.minutos} min`, `Unlocked · about ${d.minutos} min`) : L('Abre quando você concluir a anterior', 'Opens once you finish the previous one')))];
-      return h('li', { class: `trilha-item ${f ? 'feita' : ''} ${atual ? 'atual' : ''} ${desafio ? 'desafio' : ''}` },
-        aberta ? h('a', { href: `#/licao/${id}` }, ...corpo) : h('span', { class: 'trilha-trancada' }, ...corpo));
-    })));
+  const n = ids.length;
+  const pos = ids.map((_, i) => [XS[i % XS.length], i * 100 + 50]);
+  const iAtual = ids.indexOf(prox);
+  const estado = id => feita(id) ? 'feita' : id === prox ? 'atual' : liberada(id) ? 'aberta' : 'fechada';
+  const linhas = pos.slice(1).map((p, k) => {
+    const a = estado(ids[k]), b = estado(ids[k + 1]);
+    const cls = a === 'feita' && b === 'feita' ? 'lig-feita' : a === 'feita' && b !== 'fechada' ? 'lig-proxima' : 'lig-apagada';
+    return s('line', { class: `lig ${cls}`, x1: pos[k][0], y1: pos[k][1], x2: p[0], y2: p[1], 'vector-effect': 'non-scaling-stroke' });
+  });
+  const ceu = s('svg', { class: 'carta-linhas', viewBox: `0 0 100 ${n * 100}`, preserveAspectRatio: 'none', 'aria-hidden': 'true' }, linhas);
+  const estrelas = h('ol', { class: 'carta-estrelas' }, ids.map((id, i) => {
+    const d = C.licoes[id], e = estado(id), desafio = d.tipo === 'desafio';
+    const lado = pos[i][0] <= 50 ? 'dir' : 'esq';
+    const rot = e === 'feita' ? L('Concluída', 'Done') : e === 'atual' ? L(`Próxima · uns ${d.minutos} min`, `Up next · about ${d.minutos} min`)
+      : e === 'aberta' ? L(`Liberada · uns ${d.minutos} min`, `Unlocked · about ${d.minutos} min`) : L('Acende depois da anterior', 'Lights up after the previous one');
+    const corpo = [h('span', { class: 'astro', 'aria-hidden': 'true' }, h('i', {})),
+      h('span', { class: 'astro-txt' }, desafio ? h('span', { class: 'astro-tag' }, L('Desafio', 'Challenge')) : null, h('b', {}, tx(d.titulo)), h('span', { class: 'astro-estado' }, rot))];
+    return h('li', { class: `astro-item a-${e} lado-${lado} ${desafio ? 'desafio' : ''}`, style: `left:${pos[i][0]}%;top:${(i + .5) * (100 / n)}%` },
+      e === 'fechada' ? h('span', { class: 'astro-link' }, ...corpo) : h('a', { class: 'astro-link', href: `#/licao/${id}` }, ...corpo));
+  }));
+  const owl = owlViva('owl-carta');
+  const pouso = h('div', { class: 'owl-carta-pouso', 'aria-hidden': 'true' }, owl);
+  const area = h('div', { class: 'carta-ceu', style: `--n:${n}` }, ceu, estrelas, iAtual >= 0 ? pouso : null);
+  if (iAtual >= 0) {
+    const onde = i => { pouso.style.setProperty('left', `${pos[i][0]}%`); pouso.style.setProperty('top', `${(i + .5) * (100 / n)}%`); };
+    const veio = vooAnterior && vooAnterior.mundo === m.numero && vooAnterior.i !== iAtual && vooAnterior.i >= 0 ? vooAnterior.i : null;
+    onde(veio ?? iAtual);
+    if (veio != null && !document.documentElement.classList.contains('sem-movimento')) {
+      requestAnimationFrame(() => requestAnimationFrame(() => { pouso.classList.add('voando'); onde(iAtual); setTimeout(() => { pouso.classList.remove('voando'); reagir(owl, 'feliz'); }, 1300); }));
+    } else onde(iAtual);
+  }
+  vooAnterior = { mundo: m.numero, i: iAtual };
+  return h('section', { class: `carta carta-${est}`, 'aria-labelledby': 'carta-t', style: `--cor-mundo:${m.cor}` }, cab,
+    h('p', { class: 'carta-abertura' }, tx(m.abertura)), area);
 }
 
 function telaInicio() {
@@ -324,7 +345,7 @@ function telaInicio() {
   const escolher = (m, pelaPessoa = false) => {
     mundoSel = m.numero;
     cena.apontar(m.numero);
-    limpar(diarioEl).append(diarioMundo(m, prox));
+    limpar(diarioEl).append(cartaCeleste(m, prox));
     if (pelaPessoa) {
       som('tique');
       const est = estadoMundo(m, prox);
@@ -340,7 +361,7 @@ function telaInicio() {
     h('h1', { class: 'visualmente-oculto', tabindex: '-1' }, L('Owl.bi: curso de Business Intelligence grátis', 'Owl.bi: free Business Intelligence course')),
     h('div', { class: 'envelope inicio' }, h('div', { class: 'cena' }, cena),
       cursoCompleto(C) ? h('a', { class: 'faixa-cert', href: '#/certificado' }, L('Você concluiu os quatro mundos! Ver e emitir o certificado', 'You completed all four worlds! View and issue the certificate')) : null,
-      h('div', { class: 'inicio-baixo' }, cartaoJornada(prox), diarioEl)),
+      h('div', { class: 'inicio-baixo' }, defsMesa(), mesaAstronomo(prox), diarioEl)),
     rodape());
   escolher(C.mundos.find(m => m.numero === mundoSel) || C.mundos[0]);
   // falas da Owl: na primeira visita, três frases curtas; depois, a próxima parada
@@ -368,6 +389,28 @@ function rodape() {
       h('button', { type: 'button', class: 'link-btn', onclick: abrirAjustes }, t('apagarProgresso'))));
 }
 
+// ---------- páginas internas: papel sobre o céu, com o objeto da mesa e a Owl pousada na borda ----------
+function cabecalhoPagina(k, titulo, lead, falaOwl) {
+  const owl = owlViva('owl-borda');
+  owl.addEventListener('pointerenter', () => reagir(owl, 'feliz'));
+  setTimeout(() => reagir(owl, 'feliz'), 400);
+  return [defsMesa(), h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarMapa')),
+    h('header', { class: 'pagina-cab' }, objetoSVG(k),
+      h('div', {}, h('h1', { tabindex: '-1' }, titulo), lead ? h('p', { class: 'lead' }, lead) : null)),
+    h('div', { class: 'owl-borda-pouso' }, owl, h('p', { class: 'owl-borda-fala' }, falaOwl))];
+}
+
+// telas de outros módulos (revisão, certificado) ganham o mesmo cenário depois de montadas
+function decorarPagina(k, falaOwl) {
+  const pag = raiz.querySelector('.pagina, .pagina-cert');
+  const h1 = pag?.querySelector('h1');
+  if (!pag || !h1 || pag.querySelector('.owl-borda-pouso')) return;
+  const [defs, , , pouso] = cabecalhoPagina(k, '', null, falaOwl);
+  const obj = objetoSVG(k); obj.classList.add('pagina-obj');
+  h1.before(obj);
+  pag.prepend(defs); pag.append(pouso);
+}
+
 // ---------- caderno de conceitos ----------
 function telaCaderno() {
   const st = E.estado();
@@ -383,10 +426,9 @@ function telaCaderno() {
         : h('p', { class: 'vazio-txt' }, L('Página em branco: conclua uma lição deste mundo para as palavras aparecerem aqui.', 'Blank page: complete a lesson in this world for its words to show up here.')),
       regras.length ? h('ul', { class: 'regras' }, regras.map(r => rico(r, 'li'))) : null);
   });
-  limpar(raiz).append(h('article', { class: 'pagina envelope' },
-    h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarMapa')),
-    h('h1', { tabindex: '-1' }, L('Caderno de conceitos', 'Concept notebook')),
-    h('p', { class: 'lead' }, L('As palavras e as regras de cada lição concluída, para consultar quando quiser.', 'The words and rules from each completed lesson, to look up whenever you like.')),
+  limpar(raiz).append(h('article', { class: 'pagina pagina-diario envelope' },
+    ...cabecalhoPagina('caderno', L('Caderno de conceitos', 'Concept notebook'), L('As palavras e as regras de cada lição concluída, para consultar quando quiser.', 'The words and rules from each completed lesson, to look up whenever you like.'),
+      L('Anotei tudo com a minha melhor letra.', 'I wrote it all down in my best handwriting.')),
     ...blocos,
     h('section', { class: 'cartao calibracao', 'aria-labelledby': 'cal-t' },
       h('h2', { id: 'cal-t' }, L('Suas previsões', 'Your predictions')),
@@ -399,9 +441,9 @@ function telaCaderno() {
 }
 
 function telaColecao() {
-  limpar(raiz).append(h('article', { class: 'pagina envelope' },
-    h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarMapa')),
-    h('h1', { tabindex: '-1' }, L('Coleção', 'Collection')),
+  limpar(raiz).append(h('article', { class: 'pagina pagina-gaveta envelope' },
+    ...cabecalhoPagina('colecao', L('Coleção', 'Collection'), L('A gaveta de espécimes do observatório: cada selo é uma descoberta sua.', 'The observatory specimen drawer: every seal is one of your discoveries.'),
+      L('Cada selo aqui é raro. Cuide bem!', 'Every seal here is rare. Take good care!')),
     secaoConquistas(C, E.estado())));
 }
 
@@ -411,9 +453,8 @@ function telaDiagnostico(alvo) {
   const jog = C.mundos.filter(m => m.jogavel);
   const k = jog.findIndex(m => m.numero === alvo);
   if (k <= 0) {
-    limpar(raiz).append(h('article', { class: 'pagina envelope' },
-      h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarMapa')),
-      h('h1', { tabindex: '-1' }, L('Já sei um pouco', 'I know a bit')),
+    limpar(raiz).append(h('article', { class: 'pagina pagina-bussola envelope' },
+      ...cabecalhoPagina('diagnostico', L('Já sei um pouco', 'I know a bit'), null, L('Me mostre onde você já chegou.', 'Show me how far you already got.')),
       h('p', { class: 'lead' }, L('Se você já trabalha com indicadores e modelos, pode pular mundos. Responda duas perguntas de cada mundo anterior; acertando 3 de cada 4, eles ficam concluídos e você começa direto no mundo escolhido.', 'If you already work with indicators and models, you can skip worlds. Answer two questions from each earlier world; get 3 out of every 4 right and they are marked complete, so you start straight in the chosen world.')),
       h('ul', { class: 'diag-lista' }, jog.slice(1).map(m => h('li', {}, h('a', { class: 'diag-op', href: `#/diagnostico/${m.numero}` }, glifo(m),
         h('span', {}, h('b', {}, L(`Começar no ${rotuloMundo(m)}`, `Start at ${rotuloMundo(m)}`)), h('span', { class: 'small' }, L(`${(jog.indexOf(m)) * 2} perguntas`, `${jog.indexOf(m) * 2} questions`))))))),
@@ -467,6 +508,7 @@ function rota() {
   } else if (tela === 'revisao') {
     document.title = `${L('Revisão', 'Review')} · Owl.bi`;
     encerrarTela = telaRevisao(C, raiz, { aoSair: () => { montarTopo(); voltar(); } });
+    decorarPagina('revisao', L('Vamos rever o mapa de ontem?', 'Shall we go over yesterday\'s map?'));
   } else if (tela === 'diagnostico') {
     document.title = `${L('Diagnóstico', 'Placement test')} · Owl.bi`;
     encerrarTela = telaDiagnostico(id);
@@ -479,6 +521,7 @@ function rota() {
   } else if (tela === 'certificado') {
     document.title = `${L('Certificado', 'Certificate')} · Owl.bi`;
     telaCertificado(C, raiz);
+    decorarPagina('certificado', L('Este pergaminho leva o meu selo!', 'This scroll carries my seal!'));
   } else telaInicio();
   const foco = raiz.querySelector('h1');
   if (foco) foco.focus({ preventScroll: true });
