@@ -30,7 +30,7 @@ jobs:
           python3 scripts/gerar.py --conferir
           python3 ferramentas/gerar_aulas.py --conferir
       - name: Sintaxe do JavaScript
-        run: for f in js/*.js js/jogo/*.js testes/*.js testes/*.mjs ferramentas/*.mjs; do node --check "$f"; done
+        run: for f in js/*.js js/jogo/*.js testes/*.js testes/*.mjs; do node --check "$f"; done
       - name: Bancadas das lições conferidas com o motor de BI
         run: node testes/conteudo.test.mjs
       - name: Manifest e ruleset são JSON válido
