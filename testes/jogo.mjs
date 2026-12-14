@@ -197,9 +197,9 @@ async function jogar(id, { errarPrimeira = false } = {}) {
 
 // 1. início
 await p.goto(`${BASE}?lang=pt`);
-await p.waitForSelector('.cartao-jornada');
+await p.waitForSelector('.bilhete');
 ok(await p.locator('.voltar-cf').count() === 1, 'falta o botão "< Code Fauna" no topo');
-ok(/Começar a jornada/.test(await p.locator('.cartao-jornada .btn').textContent()), 'cartão sem "Começar a jornada"');
+ok(/Começar a jornada/.test(await p.locator('.bilhete .btn').textContent()), 'cartão sem "Começar a jornada"');
 ok(await p.locator('.c-botao').count() === 12, 'o céu não tem um botão para cada um dos 12 mundos');
 ok(await p.locator('.constelacao.c-atual').count() === 1, 'a primeira constelação não está como atual');
 ok(await p.locator('.owl-pouso .owl-vivo').count() === 1, 'a Owl não está pousada no telescópio');
@@ -207,11 +207,13 @@ const tubo0 = await p.locator('.tubo').evaluate(e => e.style.transform);
 await p.locator('.c-botao').nth(2).click(); await esperar(200);
 ok(await p.locator('.c-botao').nth(2).getAttribute('aria-pressed') === 'true', 'escolher um mundo no céu não marcou o botão');
 ok(await p.locator('.tubo').evaluate(e => e.style.transform) !== tubo0, 'o telescópio não virou para o mundo escolhido');
-ok(/Modelo/.test(await p.locator('.diario').textContent()), 'o diário não mostrou o Mundo 03');
+ok(/Modelo/.test(await p.locator('.carta').textContent()), 'a carta celeste não mostrou o Mundo 03');
 await p.locator('.c-botao').nth(11).click(); await esperar(200);
-ok(await p.locator('.diario-breve').count() === 1, 'o último mundo deveria estar "em breve"');
-await p.reload(); await p.waitForSelector('.cartao-jornada');
-ok(await p.locator('.trilha-trancada').count() >= 4, 'as lições seguintes deveriam estar travadas');
+ok(await p.locator('.carta-breve').count() === 1, 'o último mundo deveria estar "em breve"');
+await p.reload(); await p.waitForSelector('.bilhete');
+ok(await p.locator('.a-fechada').count() >= 4, 'as lições seguintes deveriam estar travadas');
+ok(await p.locator('.owl-carta-pouso .owl-vivo').count() === 1, 'a Owl não está pousada na estrela da próxima lição');
+ok(await p.locator('.instrumentos .inst').count() === 3 && await p.locator('.objetos .objeto').count() === 5, 'a mesa não tem os 3 instrumentos e os 5 objetos');
 await p.goto(`${BASE}?lang=pt#/licao/${IDS[1]}`); await esperar(300);
 ok(!(await p.locator('.foco').count()), 'abriu uma lição travada pelo endereço');
 
@@ -231,7 +233,7 @@ ok(st.xp >= IDS.length * 20, `XP baixo: ${st.xp}`);
 ok((st.previsoes || []).length > 0, 'nenhuma previsão registrada');
 
 // 3. telas
-await p.goto(`${BASE}?lang=pt#/`); await p.waitForSelector('.cartao-jornada');
+await p.goto(`${BASE}?lang=pt#/`); await p.waitForSelector('.bilhete');
 ok(await p.locator('.faixa-cert').count() === 1, 'faltou o aviso do certificado no início');
 for (const [rota, sel] of [['caderno', '.termos'], ['colecao', '.conq-lista'], ['certificado', '.certificado'], ['diagnostico', '.diag-lista']]) {
   await p.goto(`${BASE}?lang=pt#/${rota}`); await esperar(400);
@@ -256,8 +258,8 @@ for (let g = 0; g < 10; g++) {
 const st2 = await p2.evaluate(() => JSON.parse(localStorage.getItem('owl-bi:v1')));
 ok(MUNDOS[0].licoes.every(id => st2.licoes[id]?.concluida), 'o diagnóstico não liberou o Mundo 01');
 // inglês
-await p.goto(`${BASE}?lang=en#/`); await p.waitForSelector('.cartao-jornada');
-ok(/Worlds? 01/.test(await p.locator('.cartao-jornada').textContent()) && /Question/.test(await p.locator('.ceu').textContent()), 'a versão em inglês não traduziu o céu e o cartão');
+await p.goto(`${BASE}?lang=en#/`); await p.waitForSelector('.bilhete');
+ok(/Worlds? 01/.test(await p.locator('.bilhete').textContent()) && /Question/.test(await p.locator('.ceu').textContent()), 'a versão em inglês não traduziu o céu e o cartão');
 
 ok(envios.length === 0, 'métricas foram enviadas em localhost');
 ok(erros.length === 0, 'erros no console:\n    ' + erros.join('\n    '));
