@@ -1,0 +1,368 @@
+{
+ "id": "o-filtro-desce",
+ "mundo": "03",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "O filtro desce",
+  "en": "The filter flows down"
+ },
+ "seo": {
+  "slug": "relacionamento-um-para-muitos-power-bi",
+  "titulo": {
+   "pt": "Relacionamento um para muitos e direção do filtro (aula grátis)",
+   "en": "One-to-many relationships and filter direction (free lesson)"
+  },
+  "descricao": {
+   "pt": "Um produto, muitas vendas: entenda a cardinalidade 1:N e por que o filtro desce da dimensão para o fato num modelo de BI. Exercícios grátis, sem programar.",
+   "en": "One product, many sales: understand 1:N cardinality and why filters flow from dimension to fact in a BI model. Free exercises, no coding."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Cada linha da constelação tem um sentido. Na dimensão Produtos, o P2 aparece **uma vez**; em Vendas, ele aparece **muitas vezes**, uma por venda. É uma relação **um para muitos** (1 → *).",
+    "en": "Each constellation line has a direction. In the Products dimension, P2 appears **once**; in Sales, it appears **many times**, once per sale. It's a **one-to-many** relationship (1 → *)."
+   },
+   "titulo": {
+    "pt": "Um para muitos",
+    "en": "One to many"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Cardinalidade",
+     "en": "Cardinality"
+    },
+    "def": {
+     "pt": "Quantas linhas de um lado combinam com quantas do outro. Na estrela, dimensão (1) para fato (muitos).",
+     "en": "How many rows on one side match how many on the other. In a star, dimension (1) to fact (many)."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "E o **filtro desce** pela linha, do 1 para o muitos: escolha a categoria “Bolos” em Produtos e só as vendas de bolos ficam no fato. É assim que um clique no painel recalcula tudo.",
+    "en": "And the **filter flows down** the line, from the one to the many: pick the “Cakes” category in Products and only cake sales remain in the fact. That's how one click on a dashboard recalculates everything."
+   },
+   "titulo": {
+    "pt": "O filtro desce",
+    "en": "The filter flows down"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Direção do filtro",
+     "en": "Filter direction"
+    },
+    "def": {
+     "pt": "Da dimensão para o fato: filtrar a dimensão restringe as linhas do fato ligadas a ela.",
+     "en": "From dimension to fact: filtering the dimension restricts the fact rows linked to it."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O produto P2 aparece quantas vezes em **Produtos**? E em **Vendas**?",
+    "en": "How many times does product P2 appear in **Products**? And in **Sales**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Uma vez em Produtos; pode aparecer muitas vezes em Vendas",
+      "en": "Once in Products; it can appear many times in Sales"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Um produto, muitas vendas: 1 → *.",
+      "en": "One product, many sales: 1 → *."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Muitas vezes nas duas tabelas",
+      "en": "Many times in both tables"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Na dimensão, cada produto tem uma linha só.",
+      "en": "In the dimension, each product has a single row."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma vez nas duas tabelas",
+      "en": "Once in both tables"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um produto pode ser vendido muitas vezes.",
+      "en": "A product can be sold many times."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A dimensão tem uma linha por coisa.",
+     "en": "The dimension has one row per thing."
+    },
+    {
+     "pt": "O fato tem uma linha por acontecimento.",
+     "en": "The fact has one row per event."
+    },
+    {
+     "pt": "Demonstração: P2 tem **1 linha** em Produtos e **2 vendas** (V2 e V4) em Vendas.",
+     "en": "Walkthrough: P2 has **1 row** in Products and **2 sales** (V2 and V4) in Sales."
+    }
+   ],
+   "explicacao": {
+    "pt": "Dimensão: uma linha por coisa. Fato: muitas linhas por coisa.",
+    "en": "Dimension: one row per thing. Fact: many rows per thing."
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Vendas",
+     "en": "Sales"
+    },
+    "colunas": [
+     {
+      "id": "id",
+      "pt": "VendaId",
+      "en": "SaleId",
+      "tipo": "texto"
+     },
+     {
+      "id": "prod",
+      "pt": "ProdutoId",
+      "en": "ProductId",
+      "tipo": "texto"
+     },
+     {
+      "id": "valor",
+      "pt": "Valor",
+      "en": "Amount",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "V1",
+      "P1",
+      8
+     ],
+     [
+      "V2",
+      "P2",
+      25
+     ],
+     [
+      "V3",
+      "P3",
+      30
+     ],
+     [
+      "V4",
+      "P2",
+      25
+     ],
+     [
+      "V5",
+      "P4",
+      12
+     ]
+    ]
+   },
+   "id": "o-filtro-desce.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Filtrando a categoria **Bolos** em Produtos, quanto soma o **Valor** das vendas que sobram?",
+    "en": "Filtering the **Cakes** category in Products, what is the sum of **Amount** for the remaining sales?"
+   },
+   "valor": 80,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 55,
+     "fb": {
+      "pt": "Você pegou só o P2 uma vez e o P3. O P2 foi vendido duas vezes (V2 e V4).",
+      "en": "You took P2 once plus P3. P2 was sold twice (V2 and V4)."
+     }
+    },
+    {
+     "valor": 100,
+     "fb": {
+      "pt": "Esse é o total de tudo. O filtro deixa só as vendas de bolos.",
+      "en": "That's the total of everything. The filter keeps only cake sales."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quais produtos são bolos?",
+     "en": "Which products are cakes?"
+    },
+    {
+     "pt": "P2 e P3. Agora procure as vendas desses produtos.",
+     "en": "P2 and P3. Now find the sales of those products."
+    },
+    {
+     "pt": "Demonstração: V2 (P2) 25 + V3 (P3) 30 + V4 (P2) 25 = **80**.",
+     "en": "Walkthrough: V2 (P2) 25 + V3 (P3) 30 + V4 (P2) 25 = **80**."
+    }
+   ],
+   "explicacao": {
+    "pt": "O filtro desceu de Produtos para Vendas: ficaram só V2, V3 e V4.",
+    "en": "The filter flowed from Products to Sales: only V2, V3 and V4 remained."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Produtos",
+     "en": "Products"
+    },
+    "colunas": [
+     {
+      "id": "id",
+      "pt": "ProdutoId",
+      "en": "ProductId",
+      "tipo": "texto"
+     },
+     {
+      "id": "nome",
+      "pt": "Nome",
+      "en": "Name",
+      "tipo": "texto"
+     },
+     {
+      "id": "cat",
+      "pt": "Categoria",
+      "en": "Category",
+      "tipo": "texto"
+     }
+    ],
+    "linhas": [
+     [
+      "P1",
+      {
+       "pt": "Pão francês",
+       "en": "French roll"
+      },
+      {
+       "pt": "Pães",
+       "en": "Breads"
+      }
+     ],
+     [
+      "P2",
+      {
+       "pt": "Bolo de fubá",
+       "en": "Cornmeal cake"
+      },
+      {
+       "pt": "Bolos",
+       "en": "Cakes"
+      }
+     ],
+     [
+      "P3",
+      {
+       "pt": "Bolo de cenoura",
+       "en": "Carrot cake"
+      },
+      {
+       "pt": "Bolos",
+       "en": "Cakes"
+      }
+     ],
+     [
+      "P4",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      {
+       "pt": "Bebidas",
+       "en": "Drinks"
+      }
+     ]
+    ]
+   },
+   "id": "o-filtro-desce.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "E se o **P2 aparecesse duas vezes** em Produtos (duas linhas com a mesma chave)?",
+    "en": "What if **P2 appeared twice** in Products (two rows with the same key)?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A relação deixa de ser 1 para muitos e as vendas do P2 podem ser contadas em dobro",
+      "en": "The relationship is no longer one-to-many and P2's sales may be counted twice"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Por isso a chave da dimensão precisa ser única.",
+      "en": "That's why the dimension key must be unique."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada muda",
+      "en": "Nothing changes"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A chave repetida quebra a relação 1 → *.",
+      "en": "A repeated key breaks the 1 → * relationship."
+     }
+    },
+    {
+     "texto": {
+      "pt": "As vendas do P2 somem",
+      "en": "P2's sales disappear"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Elas não somem; o risco é contar a mais.",
+      "en": "They don't disappear; the risk is counting them too many times."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Lembra o que é chave?",
+     "en": "Remember what a key is?"
+    },
+    {
+     "pt": "Se o P2 tiver duas linhas, cada venda do P2 combina com quantas?",
+     "en": "If P2 has two rows, how many does each P2 sale match?"
+    },
+    {
+     "pt": "Demonstração: cada venda do P2 casa com **duas** linhas de produto: o total do P2 pode **dobrar**. Chave da dimensão: sempre única.",
+     "en": "Walkthrough: each P2 sale matches **two** product rows: P2's total may **double**. Dimension key: always unique."
+    }
+   ],
+   "explicacao": {
+    "pt": "A dimensão do lado 1 precisa de chave única, senão o modelo conta errado.",
+    "en": "The dimension on the one side needs a unique key, otherwise the model counts wrong."
+   },
+   "quem": "otavio",
+   "id": "o-filtro-desce.3"
+  }
+ ],
+ "diario": {
+  "pt": "Relação **1 → ***: uma linha na dimensão, muitas no fato. O **filtro desce** da dimensão para o fato.",
+  "en": "**1 → *** relationship: one row in the dimension, many in the fact. The **filter flows down** from dimension to fact."
+ }
+}

@@ -1,0 +1,349 @@
+{
+ "id": "chaves",
+ "mundo": "02",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Chaves",
+  "en": "Keys"
+ },
+ "seo": {
+  "slug": "chave-primaria-o-que-e",
+  "titulo": {
+   "pt": "O que é chave primária: a coluna que identifica cada linha (aula grátis)",
+   "en": "What a primary key is: the column that identifies each row (free lesson)"
+  },
+  "descricao": {
+   "pt": "Por que o nome do cliente não serve de chave e o código serve? Aprenda chave primária com tabelas de verdade, sem programar, grátis e do zero.",
+   "en": "Why a customer's name can't be a key but a code can? Learn primary keys with real tables, no coding, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Para não confundir uma linha com outra, cada tabela precisa de uma **chave**: uma coluna cujo valor **nunca se repete e nunca fica vazio**. Ela é o RG da linha.",
+    "en": "So one row is never mistaken for another, every table needs a **key**: a column whose value **never repeats and is never blank**. It's the row's ID card."
+   },
+   "titulo": {
+    "pt": "O RG da linha",
+    "en": "The row's ID card"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Chave primária",
+     "en": "Primary key"
+    },
+    "def": {
+     "pt": "Coluna que identifica cada linha sozinha: única e sempre preenchida.",
+     "en": "A column that identifies each row on its own: unique and always filled in."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Nome parece bom, mas existem duas **Ana Souza** na cidade. Códigos criados para isso (como **C01**, **C02**) são a escolha segura. Às vezes a chave é a combinação de duas colunas, como pedido + item.",
+    "en": "A name seems fine, but there are two **Ana Souza**s in town. Codes made for this (like **C01**, **C02**) are the safe choice. Sometimes the key is a combination of two columns, like order + item."
+   },
+   "titulo": {
+    "pt": "Nome não é chave",
+    "en": "A name isn't a key"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual destas colunas pode ser a **chave** de uma tabela de clientes?",
+    "en": "Which of these columns can be the **key** of a customer table?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Um código de cliente criado pelo sistema",
+      "en": "A customer code created by the system"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Feito para ser único e nunca vazio.",
+      "en": "Made to be unique and never blank."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O nome do cliente",
+      "en": "The customer's name"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Duas pessoas podem ter o mesmo nome.",
+      "en": "Two people can share the same name."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A cidade do cliente",
+      "en": "The customer's city"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Muitos clientes moram na mesma cidade.",
+      "en": "Many customers live in the same city."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A chave não pode se repetir.",
+     "en": "A key can't repeat."
+    },
+    {
+     "pt": "Qual delas foi feita para ser diferente em cada cliente?",
+     "en": "Which one was made to be different for each customer?"
+    },
+    {
+     "pt": "Demonstração: nomes e cidades se repetem; **o código do cliente** é único por construção.",
+     "en": "Walkthrough: names and cities repeat; **the customer code** is unique by design."
+    }
+   ],
+   "explicacao": {
+    "pt": "Chave boa é única e sempre preenchida.",
+    "en": "A good key is unique and always filled in."
+   },
+   "id": "chaves.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Toque no título da coluna que identifica **cada cliente sozinha**.",
+    "en": "Tap the header of the column that identifies **each customer on its own**."
+   },
+   "bancada": {
+    "tipo": "linhas",
+    "modo": "chave",
+    "chave": "id",
+    "tabela": {
+     "pt": "Clientes",
+     "en": "Customers"
+    },
+    "colunas": [
+     {
+      "id": "id",
+      "pt": "ClienteId",
+      "en": "CustomerId",
+      "tipo": "texto"
+     },
+     {
+      "id": "nome",
+      "pt": "Nome",
+      "en": "Name",
+      "tipo": "texto"
+     },
+     {
+      "id": "cidade",
+      "pt": "Cidade",
+      "en": "City",
+      "tipo": "texto"
+     },
+     {
+      "id": "desde",
+      "pt": "Cliente desde",
+      "en": "Customer since",
+      "tipo": "ano"
+     }
+    ],
+    "linhas": [
+     [
+      "C01",
+      "Ana Souza",
+      "Recife",
+      2023
+     ],
+     [
+      "C02",
+      "Bruno Lima",
+      "Natal",
+      2024
+     ],
+     [
+      "C03",
+      "Ana Souza",
+      "Recife",
+      2024
+     ],
+     [
+      "C04",
+      "Carla Dias",
+      "Natal",
+      2025
+     ],
+     [
+      "C05",
+      "Diego Rocha",
+      "Recife",
+      2023
+     ]
+    ],
+    "fb": {
+     "nome": {
+      "pt": "Ana Souza aparece duas vezes: são duas clientes diferentes com o mesmo nome.",
+      "en": "Ana Souza appears twice: two different customers with the same name."
+     }
+    },
+    "ok": {
+     "pt": "ClienteId: C01 a C05, sem repetir. É a chave.",
+     "en": "CustomerId: C01 to C05, no repeats. That's the key."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Procure a coluna em que nenhum valor aparece duas vezes.",
+     "en": "Look for the column where no value appears twice."
+    },
+    {
+     "pt": "Nome e cidade já têm repetidos. E as outras?",
+     "en": "Name and city already have repeats. What about the others?"
+    },
+    {
+     "pt": "Demonstração: **ClienteId** vai de C01 a C05 sem repetir; “Cliente desde” repete 2023 e 2024.",
+     "en": "Walkthrough: **CustomerId** goes from C01 to C05 without repeating; “Customer since” repeats 2023 and 2024."
+    }
+   ],
+   "explicacao": {
+    "pt": "A coluna feita para identificar é a chave; as outras descrevem.",
+    "en": "The column made to identify is the key; the others describe."
+   },
+   "id": "chaves.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Agora na tabela de produtos: qual coluna é a chave? Cuidado, mais de uma coluna não se repete **hoje**.",
+    "en": "Now the product table: which column is the key? Careful, more than one column doesn't repeat **today**."
+   },
+   "bancada": {
+    "tipo": "linhas",
+    "modo": "chave",
+    "chave": "codigo",
+    "tabela": {
+     "pt": "Produtos",
+     "en": "Products"
+    },
+    "colunas": [
+     {
+      "id": "produto",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "codigo",
+      "pt": "Código",
+      "en": "Code",
+      "tipo": "texto"
+     },
+     {
+      "id": "categoria",
+      "pt": "Categoria",
+      "en": "Category",
+      "tipo": "texto"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Pão francês",
+       "en": "French roll"
+      },
+      "P-01",
+      {
+       "pt": "Pães",
+       "en": "Breads"
+      },
+      0.8
+     ],
+     [
+      {
+       "pt": "Sonho",
+       "en": "Custard doughnut"
+      },
+      "P-02",
+      {
+       "pt": "Doces",
+       "en": "Sweets"
+      },
+      4.5
+     ],
+     [
+      {
+       "pt": "Bolo de fubá",
+       "en": "Cornmeal cake"
+      },
+      "P-03",
+      {
+       "pt": "Doces",
+       "en": "Sweets"
+      },
+      25.0
+     ],
+     [
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      "P-04",
+      {
+       "pt": "Bebidas",
+       "en": "Drinks"
+      },
+      12.0
+     ]
+    ],
+    "fb": {
+     "produto": {
+      "pt": "Hoje não repete, mas amanhã pode chegar um “Pão francês integral” com o mesmo nome curto, ou o nome mudar.",
+      "en": "It doesn't repeat today, but tomorrow a product with the same short name may arrive, or the name may change."
+     },
+     "preco": {
+      "pt": "Dois produtos podem custar o mesmo amanhã. Preço descreve, não identifica.",
+      "en": "Two products may cost the same tomorrow. Price describes, it doesn't identify."
+     }
+    },
+    "ok": {
+     "pt": "Código: criado para identificar, não muda quando o nome ou o preço mudam.",
+     "en": "Code: created to identify, doesn't change when the name or price changes."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Não basta não repetir hoje: a chave nunca pode repetir.",
+     "en": "Not repeating today isn't enough: a key can never repeat."
+    },
+    {
+     "pt": "Qual coluna foi criada só para identificar?",
+     "en": "Which column was created just to identify?"
+    },
+    {
+     "pt": "Demonstração: nome e preço podem coincidir no futuro; **Código** (P-01, P-02…) é a chave.",
+     "en": "Walkthrough: name and price may coincide in the future; **Code** (P-01, P-02…) is the key."
+    }
+   ],
+   "explicacao": {
+    "pt": "Chave é feita para identificar, não para descrever: por isso não muda.",
+    "en": "A key is made to identify, not to describe: that's why it doesn't change."
+   },
+   "id": "chaves.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Chave** = coluna única e sempre preenchida, criada para identificar. Nome e preço descrevem, não identificam.",
+  "en": "**Key** = a unique, always-filled column created to identify. Name and price describe, they don't identify."
+ }
+}

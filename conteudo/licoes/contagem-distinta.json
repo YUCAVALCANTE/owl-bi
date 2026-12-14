@@ -1,0 +1,452 @@
+{
+ "id": "contagem-distinta",
+ "mundo": "04",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Contagem distinta",
+  "en": "Distinct counts"
+ },
+ "seo": {
+  "slug": "contagem-distinta-distinctcount-ticket-medio",
+  "titulo": {
+   "pt": "Contagem distinta (DISTINCTCOUNT) e ticket médio certo (aula grátis)",
+   "en": "Distinct count (DISTINCTCOUNT) and the right average order value (free lesson)"
+  },
+  "descricao": {
+   "pt": "Clientes não são compras: aprenda a contar valores distintos e a calcular o ticket médio por pedido sem cair no grão de item. Exercícios grátis, sem programar.",
+   "en": "Customers aren't purchases: learn to count distinct values and calculate average order value without falling for the item grain. Free exercises, no coding."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A Ana compra toda semana. Se eu contar linhas, ela vira três clientes. **Contagem distinta** conta cada valor diferente uma vez só: pessoas, pedidos, produtos.",
+    "en": "Ana buys every week. If I count rows, she turns into three customers. A **distinct count** counts each different value only once: people, orders, products."
+   },
+   "titulo": {
+    "pt": "A Ana não é três",
+    "en": "Ana isn't three people"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Contagem distinta",
+     "en": "Distinct count"
+    },
+    "def": {
+     "pt": "Quantos valores diferentes uma coluna tem. Ana, Ana, Bruno = 2.",
+     "en": "How many different values a column has. Ana, Ana, Bruno = 2."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Com ela sai o **ticket médio** certo: receita ÷ **pedidos distintos**. Dividir pelas linhas daria um ticket menor, porque cada item de um pedido vira uma linha.",
+    "en": "With it comes the right **average order value**: revenue ÷ **distinct orders**. Dividing by rows would give a smaller value, because each item of an order becomes a row."
+   },
+   "titulo": {
+    "pt": "O ticket médio certo",
+    "en": "The right average order value"
+   },
+   "formula": {
+    "pt": "Ticket médio = DIVIDIR(SOMA(Vendas[Receita]); CONT.DISTINTA(Vendas[Pedido]))",
+    "en": "Average order value = DIVIDE(SUM(Sales[Revenue]), DISTINCTCOUNT(Sales[Order]))"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Nesta lista de compras, quantos **clientes diferentes** existem?",
+    "en": "In this list of purchases, how many **different customers** are there?"
+   },
+   "valor": 4,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 7,
+     "fb": {
+      "pt": "7 é o número de compras (linhas). Ana e Bruno compraram mais de uma vez.",
+      "en": "7 is the number of purchases (rows). Ana and Bruno bought more than once."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Não conte as compras: conte os nomes diferentes.",
+     "en": "Don't count purchases: count the different names."
+    },
+    {
+     "pt": "Ana aparece três vezes, Bruno duas.",
+     "en": "Ana appears three times, Bruno twice."
+    },
+    {
+     "pt": "Demonstração: Ana, Bruno, Carla e Diego = **4 clientes**, em 7 compras.",
+     "en": "Walkthrough: Ana, Bruno, Carla and Diego = **4 customers**, in 7 purchases."
+    }
+   ],
+   "explicacao": {
+    "pt": "7 compras, 4 clientes.",
+    "en": "7 purchases, 4 customers."
+   },
+   "unidade": {
+    "pt": "clientes",
+    "en": "customers"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Compras",
+     "en": "Purchases"
+    },
+    "colunas": [
+     {
+      "id": "n",
+      "pt": "Compra",
+      "en": "Purchase",
+      "tipo": "texto"
+     },
+     {
+      "id": "cliente",
+      "pt": "Cliente",
+      "en": "Customer",
+      "tipo": "texto"
+     }
+    ],
+    "linhas": [
+     [
+      "1",
+      "Ana"
+     ],
+     [
+      "2",
+      "Bruno"
+     ],
+     [
+      "3",
+      "Ana"
+     ],
+     [
+      "4",
+      "Carla"
+     ],
+     [
+      "5",
+      "Diego"
+     ],
+     [
+      "6",
+      "Bruno"
+     ],
+     [
+      "7",
+      "Ana"
+     ]
+    ]
+   },
+   "id": "contagem-distinta.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte o **Ticket médio por pedido**. A medida atual divide a receita pelas **linhas**: conserte o denominador.",
+    "en": "Build **Average order value**. The current measure divides revenue by **rows**: fix the denominator."
+   },
+   "bancada": {
+    "tipo": "medida",
+    "tabela": {
+     "pt": "Vendas",
+     "en": "Sales"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "pedido",
+      "pt": "Pedido",
+      "en": "Order",
+      "tipo": "texto"
+     },
+     {
+      "id": "cliente",
+      "pt": "Cliente",
+      "en": "Customer",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "receita",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "A",
+      "1001",
+      "Ana",
+      3,
+      30
+     ],
+     [
+      "A",
+      "1001",
+      "Ana",
+      1,
+      12
+     ],
+     [
+      "A",
+      "1002",
+      "Bruno",
+      2,
+      20
+     ],
+     [
+      "B",
+      "1003",
+      "Carla",
+      5,
+      60
+     ],
+     [
+      "B",
+      "1004",
+      "Ana",
+      1,
+      15
+     ],
+     [
+      "B",
+      "1004",
+      "Ana",
+      2,
+      24
+     ]
+    ],
+    "alvo": {
+     "div": [
+      {
+       "f": "SOMA",
+       "c": "receita"
+      },
+      {
+       "f": "CONTDISTINTA",
+       "c": "pedido"
+      }
+     ]
+    },
+    "nome": {
+     "pt": "Ticket médio",
+     "en": "Average order value"
+    },
+    "inicial": {
+     "div": [
+      {
+       "f": "SOMA",
+       "c": "receita"
+      },
+      {
+       "f": "CONTLINHAS"
+      }
+     ]
+    },
+    "funcoes": [
+     "SOMA",
+     "CONTLINHAS",
+     "CONTDISTINTA"
+    ],
+    "filtro": "loja",
+    "razao": true,
+    "ok": {
+     "pt": "161 ÷ 4 pedidos = R$ 40,25. Dividir por 6 linhas dava R$ 26,83, um ticket que não existe.",
+     "en": "161 ÷ 4 orders = $40.25. Dividing by 6 rows gave $26.83, an order value that doesn't exist."
+    },
+    "fb": {
+     "pt": "O denominador precisa contar pedidos, não linhas: CONT.DISTINTA de Pedido.",
+     "en": "The denominator has to count orders, not rows: DISTINCTCOUNT of Order."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Quantas linhas tem o pedido 1001?",
+     "en": "How many rows does order 1001 have?"
+    },
+    {
+     "pt": "Troque CONT.LINHAS por CONT.DISTINTA no denominador.",
+     "en": "Swap COUNTROWS for DISTINCTCOUNT in the denominator."
+    },
+    {
+     "pt": "Demonstração: **DIVIDIR(SOMA(Receita); CONT.DISTINTA(Pedido))** = 161 ÷ 4 = 40,25.",
+     "en": "Walkthrough: **DIVIDE(SUM(Revenue), DISTINCTCOUNT(Order))** = 161 ÷ 4 = 40.25."
+    }
+   ],
+   "explicacao": {
+    "pt": "Ticket médio = receita ÷ pedidos distintos.",
+    "en": "Average order value = revenue ÷ distinct orders."
+   },
+   "id": "contagem-distinta.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Somei os clientes de cada loja: **2 na A + 2 na B = 4**. Mas o total diz **3**. A medida está errada?",
+    "en": "I added up each store's customers: **2 in A + 2 in B = 4**. But the total says **3**. Is the measure wrong?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Não: a Ana comprou nas duas lojas. Ela conta em cada loja, mas uma vez só no total",
+      "en": "No: Ana bought at both stores. She counts in each store, but only once in the total"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Contagem distinta não se soma entre filtros: o total recalcula.",
+      "en": "Distinct counts don't add up across filters: the total recalculates."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim, o total deveria ser 4",
+      "en": "Yes, the total should be 4"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "4 contaria a Ana duas vezes.",
+      "en": "4 would count Ana twice."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim, deveria ser 6",
+      "en": "Yes, it should be 6"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "6 é o número de linhas.",
+      "en": "6 is the number of rows."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quem aparece nas duas lojas?",
+     "en": "Who appears in both stores?"
+    },
+    {
+     "pt": "A pergunta do total é: quantas pessoas diferentes compraram em qualquer loja?",
+     "en": "The total's question is: how many different people bought at any store?"
+    },
+    {
+     "pt": "Demonstração: A = {Ana, Bruno}, B = {Carla, Ana}. Juntando: **{Ana, Bruno, Carla} = 3**.",
+     "en": "Walkthrough: A = {Ana, Bruno}, B = {Carla, Ana}. Together: **{Ana, Bruno, Carla} = 3**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Por isso a medida é calculada em cada contexto, e não somando as linhas do visual.",
+    "en": "That's why the measure is calculated in each context, not by adding up the visual's rows."
+   },
+   "quem": "lia",
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Vendas",
+     "en": "Sales"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "pedido",
+      "pt": "Pedido",
+      "en": "Order",
+      "tipo": "texto"
+     },
+     {
+      "id": "cliente",
+      "pt": "Cliente",
+      "en": "Customer",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "receita",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "A",
+      "1001",
+      "Ana",
+      3,
+      30
+     ],
+     [
+      "A",
+      "1001",
+      "Ana",
+      1,
+      12
+     ],
+     [
+      "A",
+      "1002",
+      "Bruno",
+      2,
+      20
+     ],
+     [
+      "B",
+      "1003",
+      "Carla",
+      5,
+      60
+     ],
+     [
+      "B",
+      "1004",
+      "Ana",
+      1,
+      15
+     ],
+     [
+      "B",
+      "1004",
+      "Ana",
+      2,
+      24
+     ]
+    ]
+   },
+   "id": "contagem-distinta.3"
+  }
+ ],
+ "diario": {
+  "pt": "**CONT.DISTINTA** conta coisas diferentes. Ticket médio = receita ÷ pedidos distintos. Contagem distinta **não se soma** entre filtros.",
+  "en": "**DISTINCTCOUNT** counts different things. Average order value = revenue ÷ distinct orders. Distinct counts **don't add up** across filters."
+ }
+}

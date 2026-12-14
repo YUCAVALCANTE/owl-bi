@@ -1,0 +1,491 @@
+{
+ "id": "o-que-e-uma-linha",
+ "mundo": "02",
+ "tipo": "licao",
+ "minutos": 3,
+ "quem": "owl",
+ "titulo": {
+  "pt": "O que é uma linha?",
+  "en": "What is a row?"
+ },
+ "seo": {
+  "slug": "grao-da-tabela-granularidade-dados",
+  "titulo": {
+   "pt": "Grão da tabela (granularidade): o que cada linha representa (aula grátis)",
+   "en": "Table grain (granularity): what each row represents (free lesson)"
+  },
+  "descricao": {
+   "pt": "Antes de somar, descubra o grão: cada linha é uma venda, um item ou um dia? Entenda granularidade de dados com exercícios grátis, sem programar.",
+   "en": "Before adding things up, find the grain: is each row a sale, an item or a day? Understand data granularity with free exercises, no coding."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Antes de somar qualquer coisa, eu pergunto à tabela: **o que cada linha representa?** Uma venda? Um item de uma venda? Um dia de uma loja? Essa resposta é o **grão**.",
+    "en": "Before adding anything up, I ask the table: **what does each row represent?** A sale? One item of a sale? One day of one store? That answer is the **grain**."
+   },
+   "titulo": {
+    "pt": "Uma linha é o quê?",
+    "en": "A row is what?"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Grão",
+     "en": "Grain"
+    },
+    "def": {
+     "pt": "O que uma linha da tabela representa. Exemplo: “um item de um pedido”.",
+     "en": "What one row of the table represents. Example: “one item of an order”."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Olhe o pedido **101**: ele aparece em duas linhas, uma para o pão e outra para o café. Então aqui cada linha é **um item de um pedido**, não um pedido inteiro.",
+    "en": "Look at order **101**: it appears on two rows, one for the roll and one for the coffee. So here each row is **one item of an order**, not a whole order."
+   },
+   "titulo": {
+    "pt": "O pedido que aparece duas vezes",
+    "en": "The order that appears twice"
+   },
+   "bancada": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Itens vendidos",
+     "en": "Items sold"
+    },
+    "colunas": [
+     {
+      "id": "pedido",
+      "pt": "Pedido",
+      "en": "Order",
+      "tipo": "texto"
+     },
+     {
+      "id": "item",
+      "pt": "Item",
+      "en": "Item",
+      "tipo": "texto"
+     },
+     {
+      "id": "qtd",
+      "pt": "Qtd",
+      "en": "Qty",
+      "tipo": "num"
+     },
+     {
+      "id": "valor",
+      "pt": "Valor",
+      "en": "Amount",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "101",
+      {
+       "pt": "Pão francês",
+       "en": "French roll"
+      },
+      10,
+      8.0
+     ],
+     [
+      "101",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      1,
+      12.0
+     ],
+     [
+      "102",
+      {
+       "pt": "Bolo de fubá",
+       "en": "Cornmeal cake"
+      },
+      1,
+      25.0
+     ],
+     [
+      "103",
+      {
+       "pt": "Pão francês",
+       "en": "French roll"
+      },
+      6,
+      4.8
+     ],
+     [
+      "103",
+      {
+       "pt": "Sonho",
+       "en": "Custard doughnut"
+      },
+      2,
+      9.0
+     ],
+     [
+      "104",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      2,
+      24.0
+     ]
+    ]
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Nesta tabela, cada linha é…",
+    "en": "In this table, each row is…"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "um item de um pedido",
+      "en": "one item of an order"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o mesmo pedido pode ocupar várias linhas.",
+      "en": "Right: the same order can take several rows."
+     }
+    },
+    {
+     "texto": {
+      "pt": "um pedido inteiro",
+      "en": "a whole order"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O pedido 101 aparece em duas linhas, então a linha é menor que o pedido.",
+      "en": "Order 101 appears on two rows, so a row is smaller than an order."
+     }
+    },
+    {
+     "texto": {
+      "pt": "um dia de vendas",
+      "en": "a day of sales"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não há coluna de data, e os pedidos aparecem separados.",
+      "en": "There's no date column, and orders appear separately."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Procure um pedido que se repete.",
+     "en": "Look for an order that repeats."
+    },
+    {
+     "pt": "Se o mesmo pedido aparece duas vezes, o que muda entre as linhas?",
+     "en": "If the same order appears twice, what changes between the rows?"
+    },
+    {
+     "pt": "Demonstração: o 101 tem uma linha para o pão e outra para o café: **cada linha é um item de um pedido**.",
+     "en": "Walkthrough: 101 has one row for the roll and one for the coffee: **each row is one item of an order**."
+    }
+   ],
+   "explicacao": {
+    "pt": "O grão é a primeira coisa a descobrir numa tabela nova.",
+    "en": "The grain is the first thing to find out in a new table."
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Itens vendidos",
+     "en": "Items sold"
+    },
+    "colunas": [
+     {
+      "id": "pedido",
+      "pt": "Pedido",
+      "en": "Order",
+      "tipo": "texto"
+     },
+     {
+      "id": "item",
+      "pt": "Item",
+      "en": "Item",
+      "tipo": "texto"
+     },
+     {
+      "id": "qtd",
+      "pt": "Qtd",
+      "en": "Qty",
+      "tipo": "num"
+     },
+     {
+      "id": "valor",
+      "pt": "Valor",
+      "en": "Amount",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "101",
+      {
+       "pt": "Pão francês",
+       "en": "French roll"
+      },
+      10,
+      8.0
+     ],
+     [
+      "101",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      1,
+      12.0
+     ],
+     [
+      "102",
+      {
+       "pt": "Bolo de fubá",
+       "en": "Cornmeal cake"
+      },
+      1,
+      25.0
+     ],
+     [
+      "103",
+      {
+       "pt": "Pão francês",
+       "en": "French roll"
+      },
+      6,
+      4.8
+     ],
+     [
+      "103",
+      {
+       "pt": "Sonho",
+       "en": "Custard doughnut"
+      },
+      2,
+      9.0
+     ],
+     [
+      "104",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      2,
+      24.0
+     ]
+    ]
+   },
+   "id": "o-que-e-uma-linha.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quantos **pedidos** diferentes existem nesta tabela?",
+    "en": "How many different **orders** are in this table?"
+   },
+   "valor": 4,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 6,
+     "fb": {
+      "pt": "6 é o número de linhas. Os pedidos 101 e 103 têm duas linhas cada.",
+      "en": "6 is the number of rows. Orders 101 and 103 have two rows each."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Não conte as linhas: conte os números de pedido diferentes.",
+     "en": "Don't count rows: count the distinct order numbers."
+    },
+    {
+     "pt": "Os números são 101, 102, 103 e…",
+     "en": "The numbers are 101, 102, 103 and…"
+    },
+    {
+     "pt": "Demonstração: 101, 102, 103 e 104 = **4 pedidos**, em 6 linhas.",
+     "en": "Walkthrough: 101, 102, 103 and 104 = **4 orders**, in 6 rows."
+    }
+   ],
+   "explicacao": {
+    "pt": "6 linhas, 4 pedidos. Contar linhas aqui daria pedidos a mais.",
+    "en": "6 rows, 4 orders. Counting rows here would overstate orders."
+   },
+   "unidade": {
+    "pt": "pedidos",
+    "en": "orders"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Itens vendidos",
+     "en": "Items sold"
+    },
+    "colunas": [
+     {
+      "id": "pedido",
+      "pt": "Pedido",
+      "en": "Order",
+      "tipo": "texto"
+     },
+     {
+      "id": "item",
+      "pt": "Item",
+      "en": "Item",
+      "tipo": "texto"
+     },
+     {
+      "id": "qtd",
+      "pt": "Qtd",
+      "en": "Qty",
+      "tipo": "num"
+     },
+     {
+      "id": "valor",
+      "pt": "Valor",
+      "en": "Amount",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "101",
+      {
+       "pt": "Pão francês",
+       "en": "French roll"
+      },
+      10,
+      8.0
+     ],
+     [
+      "101",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      1,
+      12.0
+     ],
+     [
+      "102",
+      {
+       "pt": "Bolo de fubá",
+       "en": "Cornmeal cake"
+      },
+      1,
+      25.0
+     ],
+     [
+      "103",
+      {
+       "pt": "Pão francês",
+       "en": "French roll"
+      },
+      6,
+      4.8
+     ],
+     [
+      "103",
+      {
+       "pt": "Sonho",
+       "en": "Custard doughnut"
+      },
+      2,
+      9.0
+     ],
+     [
+      "104",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      2,
+      24.0
+     ]
+    ]
+   },
+   "id": "o-que-e-uma-linha.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Lia somou a coluna **Valor** e disse que é a receita desses pedidos. Está certo?",
+    "en": "Lia added up the **Amount** column and said it's the revenue of these orders. Is she right?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim: cada linha é um item com o seu valor, e somar os itens dá a receita",
+      "en": "Yes: each row is an item with its amount, and adding the items gives revenue"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. O grão de item permite somar valores; contar pedidos é que pede cuidado.",
+      "en": "Right. An item grain lets you add amounts; counting orders is what needs care."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: precisa somar só uma linha de cada pedido",
+      "en": "No: you should add only one row per order"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Assim você perderia o café do pedido 101.",
+      "en": "That way you'd lose the coffee in order 101."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não: valores nunca podem ser somados",
+      "en": "No: amounts can never be added"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Valores podem, sim, ser somados quando cada linha é uma parte diferente.",
+      "en": "Amounts can be added when each row is a different part."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Cada linha tem um valor diferente de algo diferente?",
+     "en": "Does each row have an amount for something different?"
+    },
+    {
+     "pt": "Pense no pedido 101: pão (R$ 8) e café (R$ 12).",
+     "en": "Think of order 101: roll ($8) and coffee ($12)."
+    },
+    {
+     "pt": "Demonstração: pedido 101 = 8 + 12 = 20. Somar todas as linhas dá a receita de todos os itens: **pode somar**.",
+     "en": "Walkthrough: order 101 = 8 + 12 = 20. Adding all rows gives the revenue of every item: **you can add**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Com o grão claro, você sabe o que pode somar e o que precisa contar diferente.",
+    "en": "With a clear grain, you know what can be added and what must be counted differently."
+   },
+   "quem": "lia",
+   "id": "o-que-e-uma-linha.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Grão** = o que uma linha representa. Descubra antes de somar ou contar.",
+  "en": "**Grain** = what a row represents. Find it before adding or counting."
+ }
+}

@@ -22,8 +22,9 @@ h1 { font-weight: 400; letter-spacing: -.01em; }
 h2 { font-weight: 400; }
 
 /* Owl respira, pisca, olha de lado e bate as asas de leve; as barras crescem */
-.owl { animation: respira 3.2s ease-in-out infinite; }
-@keyframes respira { 0%, 100% { transform: translate(242px, 168px); } 50% { transform: translate(242px, 164px); } }
+.mascote .owl { animation: respira 3.2s ease-in-out infinite; }
+@keyframes respira { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.mascote .palp { transform: scaleY(0); }
 .cabeca { transform-box: view-box; transform-origin: 0 -20px; animation: inclina 7s ease-in-out infinite; }
 @keyframes inclina { 0%, 40%, 100% { transform: rotate(0); } 50%, 62% { transform: rotate(-8deg); } 72%, 84% { transform: rotate(6deg); } }
 .olho { transform-box: fill-box; transform-origin: center; animation: pisca 4.6s infinite; }

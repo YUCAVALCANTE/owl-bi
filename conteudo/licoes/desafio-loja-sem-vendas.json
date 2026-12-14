@@ -1,0 +1,373 @@
+{
+ "id": "desafio-loja-sem-vendas",
+ "mundo": "04",
+ "tipo": "desafio",
+ "minutos": 7,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Desafio: a loja sem vendas",
+  "en": "Challenge: the store with no sales"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A rede abriu a **Loja C**, que ainda não vendeu nada. Monte o **Preço médio** de forma que ele continue certo no total **e** com a Loja C filtrada.",
+    "en": "The network opened **Store C**, which hasn't sold anything yet. Build **Average price** so it stays right in the total **and** with Store C filtered."
+   },
+   "bancada": {
+    "tipo": "medida",
+    "tabela": {
+     "pt": "Lojas",
+     "en": "Stores"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     },
+     {
+      "id": "receita",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Loja A",
+       "en": "Store A"
+      },
+      100,
+      10,
+      1000
+     ],
+     [
+      {
+       "pt": "Loja B",
+       "en": "Store B"
+      },
+      50,
+      20,
+      1000
+     ],
+     [
+      {
+       "pt": "Loja C",
+       "en": "Store C"
+      },
+      0,
+      null,
+      0
+     ]
+    ],
+    "alvo": {
+     "div": [
+      {
+       "f": "SOMA",
+       "c": "receita"
+      },
+      {
+       "f": "SOMA",
+       "c": "un"
+      }
+     ]
+    },
+    "nome": {
+     "pt": "Preço médio",
+     "en": "Average price"
+    },
+    "inicial": {
+     "f": "MEDIA",
+     "c": "preco"
+    },
+    "funcoes": [
+     "SOMA",
+     "MEDIA",
+     "CONTLINHAS"
+    ],
+    "filtro": "loja",
+    "razao": true,
+    "ok": {
+     "pt": "Total: R$ 13,33. Loja C: em branco, porque DIVIDIR não divide por zero unidades.",
+     "en": "Total: $13.33. Store C: blank, because DIVIDE doesn't divide by zero units."
+    },
+    "fb": {
+     "pt": "Lembre do KPI inflado: receita somada ÷ unidades somadas.",
+     "en": "Remember the inflated KPI: summed revenue ÷ summed units."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "É o mesmo problema do KPI inflado, com uma loja a mais.",
+     "en": "It's the same problem as the inflated KPI, with one more store."
+    },
+    {
+     "pt": "Use a divisão: SOMA da Receita ÷ SOMA das Unidades.",
+     "en": "Use the division: SUM of Revenue ÷ SUM of Units."
+    },
+    {
+     "pt": "Demonstração: **DIVIDIR(SOMA(Receita); SOMA(Unidades))** = 2.000 ÷ 150 no total; na Loja C, 0 ÷ 0 vira **em branco**.",
+     "en": "Walkthrough: **DIVIDE(SUM(Revenue), SUM(Units))** = 2,000 ÷ 150 in total; in Store C, 0 ÷ 0 becomes **blank**."
+    }
+   ],
+   "explicacao": {
+    "pt": "A Loja C não muda o total: soma zero em cima e zero embaixo.",
+    "en": "Store C doesn't change the total: it adds zero on top and zero at the bottom."
+   },
+   "id": "desafio-loja-sem-vendas.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Com o filtro na Loja C, DIVIDIR mostra **(em branco)**. Por que isso é melhor do que mostrar **0**?",
+    "en": "With the filter on Store C, DIVIDE shows **(blank)**. Why is that better than showing **0**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Zero diria “vendeu de graça”; em branco diz “não há vendas para calcular”",
+      "en": "Zero would say “sold for free”; blank says “there are no sales to calculate”"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Em branco é honesto: não existe preço médio sem unidades.",
+      "en": "Blank is honest: there's no average price without units."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque em branco é mais bonito",
+      "en": "Because blank looks nicer"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não é estética: é o que o número significa.",
+      "en": "It's not about looks: it's about what the number means."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque zero quebra o painel",
+      "en": "Because zero breaks the dashboard"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Zero não quebra; ele mente.",
+      "en": "Zero doesn't break it; it lies."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que significaria um preço médio de R$ 0?",
+     "en": "What would an average price of $0 mean?"
+    },
+    {
+     "pt": "Dá para calcular preço médio sem nenhuma unidade vendida?",
+     "en": "Can you calculate an average price with no units sold?"
+    },
+    {
+     "pt": "Demonstração: preço R$ 0 = produto grátis. Sem unidades, **não existe** preço médio: o certo é em branco.",
+     "en": "Walkthrough: price $0 = free product. With no units, there **is no** average price: blank is right."
+    }
+   ],
+   "explicacao": {
+    "pt": "Ausência de dado não é zero: o painel deve mostrar a diferença.",
+    "en": "Missing data isn't zero: the dashboard must show the difference."
+   },
+   "quem": "otavio",
+   "id": "desafio-loja-sem-vendas.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "E se alguém usar **MÉDIA(Preço)** só nas lojas que têm preço? Qual seria o “preço médio” no total? (Esse é o número errado que ia para a reunião.)",
+    "en": "And if someone uses **AVERAGE(Price)** only on stores that have a price? What would the total “average price” be? (That's the wrong number heading for the meeting.)"
+   },
+   "valor": 15,
+   "tol": 0.01,
+   "erros": [
+    {
+     "valor": 13.33,
+     "fb": {
+      "pt": "Esse é o valor certo. A pergunta é: quanto daria a medida errada, MÉDIA(Preço)?",
+      "en": "That's the right value. The question is: what would the wrong measure, AVERAGE(Price), give?"
+     }
+    },
+    {
+     "valor": 10,
+     "fb": {
+      "pt": "Você tratou a Loja C como preço zero: (10 + 20 + 0) ÷ 3. MÉDIA ignora o vazio.",
+      "en": "You treated Store C as price zero: (10 + 20 + 0) ÷ 3. AVERAGE ignores blanks."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "MÉDIA ignora o vazio da Loja C.",
+     "en": "AVERAGE ignores Store C's blank."
+    },
+    {
+     "pt": "Sobram os preços 10 e 20.",
+     "en": "Prices 10 and 20 remain."
+    },
+    {
+     "pt": "Demonstração: (10 + 20) ÷ 2 = **15**, contra os R$ 13,33 certos.",
+     "en": "Walkthrough: (10 + 20) ÷ 2 = **15**, against the correct $13.33."
+    }
+   ],
+   "explicacao": {
+    "pt": "R$ 15: o mesmo KPI inflado, agora você sabe reconhecer.",
+    "en": "$15: the same inflated KPI, now you know how to spot it."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Lojas",
+     "en": "Stores"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     },
+     {
+      "id": "receita",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Loja A",
+       "en": "Store A"
+      },
+      100,
+      10,
+      1000
+     ],
+     [
+      {
+       "pt": "Loja B",
+       "en": "Store B"
+      },
+      50,
+      20,
+      1000
+     ],
+     [
+      {
+       "pt": "Loja C",
+       "en": "Store C"
+      },
+      0,
+      null,
+      0
+     ]
+    ]
+   },
+   "id": "desafio-loja-sem-vendas.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Última etapa: escrever a definição no **dicionário de indicadores** do observatório. Qual fica?",
+    "en": "Last step: write the definition in the observatory's **indicator dictionary**. Which one goes in?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Preço médio por unidade = soma da receita ÷ soma das unidades vendidas; em branco quando não há unidades",
+      "en": "Average price per unit = sum of revenue ÷ sum of units sold; blank when there are no units"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Diz o cálculo, o grão (por unidade) e o caso limite. Rastreável.",
+      "en": "It states the calculation, the grain (per unit) and the edge case. Traceable."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Preço médio = média dos preços das lojas",
+      "en": "Average price = average of the stores' prices"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Essa é exatamente a definição do KPI inflado.",
+      "en": "That's exactly the inflated KPI's definition."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Preço médio = o número que aparece no painel",
+      "en": "Average price = the number that shows on the dashboard"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Definição circular: não diz como calcular nem quando não existe.",
+      "en": "A circular definition: it says neither how to calculate it nor when it doesn't exist."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Uma boa definição diz o cálculo e o que fazer no caso estranho.",
+     "en": "A good definition states the calculation and what to do in the odd case."
+    },
+    {
+     "pt": "Lembre do zero que vira em branco.",
+     "en": "Remember the zero that becomes blank."
+    },
+    {
+     "pt": "Demonstração: **soma da receita ÷ soma das unidades, em branco sem unidades**: qualquer pessoa refaz o número.",
+     "en": "Walkthrough: **sum of revenue ÷ sum of units, blank with no units**: anyone can redo the number."
+    }
+   ],
+   "explicacao": {
+    "pt": "Pergunta, dados limpos, modelo e medida que não engana: você fechou os quatro primeiros mundos do observatório.",
+    "en": "Question, clean data, model and an honest measure: you've closed the observatory's first four worlds."
+   },
+   "id": "desafio-loja-sem-vendas.4"
+  }
+ ],
+ "diario": {
+  "pt": "Medida robusta: razão com **DIVIDIR** (em branco sem denominador), certa em **todo** contexto e escrita no dicionário.",
+  "en": "Robust measure: a ratio with **DIVIDE** (blank with no denominator), right in **every** context and written in the dictionary."
+ }
+}

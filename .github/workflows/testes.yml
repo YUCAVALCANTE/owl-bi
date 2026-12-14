@@ -1,0 +1,52 @@
+name: Testes
+
+# Roda a cada envio e a cada pull request: confere se o jogo, a ementa, o conteúdo e as páginas de aula estão em dia
+# com os geradores, a sintaxe do JavaScript, confere cada bancada das lições com o motor de BI (medidas em todos os
+# filtros, duplicatas, chaves e estrelas), joga as 16 lições e os 4 desafios de ponta a ponta e faz a auditoria de
+# acessibilidade (axe, WCAG 2.2 AA) no computador, no celular e numa tela de 320 px.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  conteudo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Jogo, ementa, lições e aulas gerados a partir do conteúdo
+        run: |
+          python3 ferramentas/gerar_conteudo.py --conferir
+          python3 ferramentas/gerar_pagina.py --conferir
+          python3 scripts/gerar.py --conferir
+          python3 ferramentas/gerar_aulas.py --conferir
+      - name: Sintaxe do JavaScript
+        run: for f in js/*.js js/jogo/*.js testes/*.js testes/*.mjs ferramentas/*.mjs; do node --check "$f"; done
+      - name: Bancadas das lições conferidas com o motor de BI
+        run: node testes/conteudo.test.mjs
+      - name: Manifest e ruleset são JSON válido
+        run: |
+          python3 -m json.tool manifest.webmanifest > /dev/null
+          python3 -m json.tool docs/github/ruleset-owl-bi.json > /dev/null
+      - name: Contador comum da Code Fauna (cópia vazia para os testes locais)
+        # As páginas carregam /code-fauna/js/medicao.js, servido pelo hub em produção.
+        # Aqui o servidor local serve só este repositório, então criamos um arquivo vazio no mesmo caminho.
+        run: mkdir -p code-fauna/js && printf '// vazio nos testes\n' > code-fauna/js/medicao.js
+      - name: Navegador (ementa, jogo de ponta a ponta e acessibilidade)
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1 axe-core@4
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -fs http://localhost:8765/ >/dev/null && break; sleep 0.5; done
+          node testes/e2e.js http://localhost:8765/
+          node testes/jogo.mjs http://localhost:8765/
+          node testes/acessibilidade.mjs http://localhost:8765/

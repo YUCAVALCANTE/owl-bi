@@ -1,21 +1,40 @@
 # Owl.bi
 
-**See beyond the numbers.**
+**See beyond the numbers.** Curso de Business Intelligence grátis, jogando: https://yucavalcante.com/owl-bi/
 
-No Observatório Mercúrio, organizações chegam com perguntas e painéis cheios de números bonitos. Com a coruja Owl, você separa métrica de vaidade de indicador que move decisão, monta o modelo certo e defende uma recomendação com evidência.
+No Observatório Mercúrio, organizações chegam com perguntas e painéis cheios de números bonitos. Com a coruja **Owl**, você aprende a perguntar antes de calcular, separa métrica de vaidade de indicador que move decisão, acha a chave de cada tabela, caça duplicatas, monta o modelo estrela como uma constelação e escreve medidas que continuam certas em qualquer filtro. Serve para Power BI, Looker e Tableau. Português e inglês.
 
-Site da ementa: https://yucavalcante.com/owl-bi/
+Faz parte da [Code Fauna](https://yucavalcante.com/code-fauna/), coleção gratuita e open source de jogos para aprender tecnologia. O design do curso está no [GDD do Owl.bi](https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/owl-bi.md).
 
-O jogo ainda está em desenho. Este repositório guarda, por enquanto, o site com a ementa do curso (12 mundos, em português e inglês), montado a partir do [GDD do Owl.bi](https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/owl-bi.md) no repositório da [Code Fauna](https://yucavalcante.com/code-fauna/).
+## O que já dá para jogar
 
-## Como mexer no site
+Mundos 01 a 04 (16 lições + 4 desafios, uns 3 h): **Pergunta** (pergunta de negócio, vaidade × indicador, árvore de métricas, objetivo mensurável), **Dados** (linha e grão, chave, duplicatas, qualidade), **Modelo** (fato × dimensão, esquema estrela, o filtro desce, por que não uma tabela gigante) e **Medidas** (soma e contagem, média ponderada, contagem distinta, contexto de filtro). Os mundos 05 a 12 aparecem no céu como "em breve".
 
-- Textos (PT e EN), mundos, atos e personagens: `conteudo/site.json`.
-- Arte (mascote, fundo, personagens): `conteudo/arte/*.svg`; ícones dos mundos: `conteudo/icones.json`.
-- Cores, fontes e animações do jogo: `css/tema.css`. Estrutura comum: `css/estilo.css`.
-- Depois de mudar o conteúdo: `python3 scripts/gerar.py` (escreve o `index.html`; não edite o HTML à mão).
-- Acessibilidade: `python3 -m http.server 8000` e `node testes/acessibilidade.mjs` (precisa de `playwright` e `axe-core`). O CI roda as duas conferências em todo PR.
+Bancadas próprias do BI: árvore de métricas, busca de chave e caça a duplicatas com o total mudando, constelação estrela (escolher o fato e ligar cada dimensão pela coluna certa, deixando tabelas intrusas de fora) e montador de medidas com segmentador, conferido contra a resposta em **todos** os filtros.
+
+## Estrutura
+
+- `index.html` (o jogo, gerado por `ferramentas/gerar_pagina.py`) e `js/jogo/` (módulos ES, sem etapa de build). `js/jogo/bi.js` é o motor de medidas (puro, testado no Node); `js/jogo/bancadas-bi.js` desenha as bancadas.
+- `conteudo/` é gerado por `ferramentas/gerar_conteudo.py` (lições, desafios e os 12 mundos, PT e EN). Não edite os JSON à mão.
+- `ferramentas/arte.py`: a Owl, a Lia (morcega aprendiz), o Sr. Otávio (jabuti diretor), o ícone e os glifos, em SVG.
+- `ementa/` (site da ementa, gerado por `scripts/gerar.py` a partir de `conteudo/site.json`) e `aulas/` (16 páginas de aula para busca, `ferramentas/gerar_aulas.py`).
+- `supabase/esquema.sql`: tabela `progresso_bi` e a linha do certificado (sigla OBI), no projeto Supabase comum da Code Fauna.
+
+Depois de mudar conteúdo ou arte, rode os geradores (`gerar_conteudo.py`, `gerar_pagina.py`, `scripts/gerar.py`, `gerar_aulas.py`); o CI confere se está tudo em dia.
+
+## Testes
+
+```
+python3 -m http.server 8765        # na raiz (crie code-fauna/js/medicao.js vazio, como o CI)
+npm i --no-save playwright axe-core
+node testes/conteudo.test.mjs      # motor de BI e cada bancada do conteúdo
+node testes/e2e.js http://localhost:8765/
+node testes/jogo.mjs http://localhost:8765/            # joga as 20 missões de ponta a ponta
+node testes/acessibilidade.mjs http://localhost:8765/  # axe, WCAG 2.2 AA, computador, celular e 320 px
+```
+
+Acessibilidade em [ACESSIBILIDADE.md](ACESSIBILIDADE.md) e auditoria de interface em [AUDITORIA-UIUX.md](AUDITORIA-UIUX.md).
 
 ## Licenças
 
-Código sob AGPL-3.0 (`LICENSE`); conteúdo educacional e arte sob CC BY-NC-SA 4.0 (`LICENSE-CONTEUDO`). Nome e logo seguem a política de marca da Code Fauna.
+Código sob AGPL-3.0 (`LICENSE`); conteúdo educacional e arte sob CC BY-NC-SA 4.0 (`LICENSE-CONTEUDO`). O nome Owl.bi, a coruja Owl e a marca Code Fauna seguem a [política de marca da Code Fauna](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md).

@@ -1,0 +1,347 @@
+{
+ "id": "a-arvore-de-metricas",
+ "mundo": "01",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "A árvore de métricas",
+  "en": "The metric tree"
+ },
+ "seo": {
+  "slug": "arvore-de-metricas-kpi",
+  "titulo": {
+   "pt": "Árvore de métricas: como desdobrar um KPI (aula grátis)",
+   "en": "Metric tree: how to break down a KPI (free lesson)"
+  },
+  "descricao": {
+   "pt": "Receita = pedidos × ticket médio; pedidos = visitas × conversão. Monte uma árvore de métricas e descubra qual alavanca mexer, praticando grátis e do zero.",
+   "en": "Revenue = orders × average order value; orders = visits × conversion. Build a metric tree and find which lever to pull, practising for free from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Um objetivo grande, como a **receita**, é feito de pedaços menores. Receita = **pedidos × ticket médio**. E pedidos = **visitas × taxa de conversão**.",
+    "en": "A big goal, like **revenue**, is made of smaller pieces. Revenue = **orders × average order value**. And orders = **visits × conversion rate**."
+   },
+   "titulo": {
+    "pt": "Do grande para o pequeno",
+    "en": "From big to small"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Árvore de métricas",
+     "en": "Metric tree"
+    },
+    "def": {
+     "pt": "Desenho que desdobra o indicador principal nas métricas que o formam, como galhos de uma árvore.",
+     "en": "A diagram that breaks the main indicator down into the metrics that make it up, like branches of a tree."
+    }
+   },
+   "formula": {
+    "pt": "Receita = Pedidos × Ticket médio",
+    "en": "Revenue = Orders × Average order value"
+   }
+  },
+  {
+   "texto": {
+    "pt": "A árvore mostra **onde mexer**. Se a receita caiu, você desce pelos galhos: foram menos visitas? Menos conversão? Pedidos mais baratos? Cada galho é uma alavanca com dono.",
+    "en": "The tree shows **where to act**. If revenue fell, you go down the branches: fewer visits? Less conversion? Cheaper orders? Each branch is a lever with an owner."
+   },
+   "titulo": {
+    "pt": "Galhos são alavancas",
+    "en": "Branches are levers"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Ticket médio",
+     "en": "Average order value"
+    },
+    "def": {
+     "pt": "Quanto cada pedido vale, em média: receita ÷ número de pedidos.",
+     "en": "How much each order is worth on average: revenue ÷ number of orders."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "A loja online da padaria teve **2.000 visitas** na semana e **5%** viraram pedido. Quantos pedidos?",
+    "en": "The bakery's online shop had **2,000 visits** this week and **5%** turned into orders. How many orders?"
+   },
+   "valor": 100,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 10000,
+     "fb": {
+      "pt": "Você multiplicou por 5 em vez de 5%. Cinco por cento é 0,05.",
+      "en": "You multiplied by 5 instead of 5%. Five percent is 0.05."
+     }
+    },
+    {
+     "valor": 400,
+     "fb": {
+      "pt": "Essa seria uma divisão. A conversão multiplica as visitas.",
+      "en": "That would be a division. Conversion multiplies the visits."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Pedidos = visitas × conversão.",
+     "en": "Orders = visits × conversion."
+    },
+    {
+     "pt": "5% é o mesmo que 0,05.",
+     "en": "5% is the same as 0.05."
+    },
+    {
+     "pt": "Demonstração: 2.000 × 0,05 = **100** pedidos.",
+     "en": "Walkthrough: 2,000 × 0.05 = **100** orders."
+    }
+   ],
+   "explicacao": {
+    "pt": "2.000 visitas × 5% = 100 pedidos.",
+    "en": "2,000 visits × 5% = 100 orders."
+   },
+   "unidade": {
+    "pt": "pedidos",
+    "en": "orders"
+   },
+   "id": "a-arvore-de-metricas.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Esses **100 pedidos** tiveram ticket médio de **R$ 30**. Qual foi a receita da semana?",
+    "en": "Those **100 orders** had an average order value of **$30**. What was the week's revenue?"
+   },
+   "valor": 3000,
+   "tol": 0,
+   "erros": [],
+   "pistas": [
+    {
+     "pt": "Receita = pedidos × ticket médio.",
+     "en": "Revenue = orders × average order value."
+    },
+    {
+     "pt": "Multiplique 100 por 30.",
+     "en": "Multiply 100 by 30."
+    },
+    {
+     "pt": "Demonstração: 100 × 30 = **3.000**.",
+     "en": "Walkthrough: 100 × 30 = **3,000**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Receita = 100 × R$ 30 = R$ 3.000.",
+    "en": "Revenue = 100 × $30 = $3,000."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "id": "a-arvore-de-metricas.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Complete a árvore da receita da padaria.",
+    "en": "Complete the bakery's revenue tree."
+   },
+   "bancada": {
+    "tipo": "arvore",
+    "op": "×",
+    "raiz": {
+     "texto": {
+      "pt": "**Receita** da semana",
+      "en": "Weekly **revenue**"
+     },
+     "filhos": [
+      {
+       "vaga": "v1",
+       "filhos": [
+        {
+         "texto": {
+          "pt": "Visitas",
+          "en": "Visits"
+         }
+        },
+        {
+         "vaga": "v3"
+        }
+       ]
+      },
+      {
+       "vaga": "v2"
+      }
+     ]
+    },
+    "opcoes": [
+     {
+      "id": "pedidos",
+      "texto": {
+       "pt": "Pedidos",
+       "en": "Orders"
+      }
+     },
+     {
+      "id": "ticket",
+      "texto": {
+       "pt": "Ticket médio",
+       "en": "Average order value"
+      },
+      "fb": {
+       "pt": "O ticket médio multiplica os pedidos para dar a receita.",
+       "en": "Average order value multiplies orders to give revenue."
+      }
+     },
+     {
+      "id": "conversao",
+      "texto": {
+       "pt": "Taxa de conversão",
+       "en": "Conversion rate"
+      },
+      "fb": {
+       "pt": "A conversão multiplica as visitas para dar os pedidos.",
+       "en": "Conversion multiplies visits to give orders."
+      }
+     },
+     {
+      "id": "seguidores",
+      "texto": {
+       "pt": "Seguidores",
+       "en": "Followers"
+      },
+      "fb": {
+       "pt": "Seguidores não entram na conta da receita: é a métrica de vaidade da lista.",
+       "en": "Followers aren't part of the revenue maths: that's the vanity metric in the list."
+      }
+     }
+    ],
+    "solucao": {
+     "v1": "pedidos",
+     "v2": "ticket",
+     "v3": "conversao"
+    },
+    "ok": {
+     "pt": "Receita = Pedidos × Ticket médio, e Pedidos = Visitas × Conversão. Cada ramo é uma alavanca.",
+     "en": "Revenue = Orders × Average order value, and Orders = Visits × Conversion. Each branch is a lever."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "O que, multiplicado pelo ticket médio, dá a receita?",
+     "en": "What, multiplied by average order value, gives revenue?"
+    },
+    {
+     "pt": "Embaixo de Pedidos ficam Visitas e o que transforma visita em pedido.",
+     "en": "Under Orders go Visits and what turns a visit into an order."
+    },
+    {
+     "pt": "Demonstração: Receita → **Pedidos** × **Ticket médio**; Pedidos → Visitas × **Taxa de conversão**. Seguidores ficam de fora.",
+     "en": "Walkthrough: Revenue → **Orders** × **Average order value**; Orders → Visits × **Conversion rate**. Followers stay out."
+    }
+   ],
+   "explicacao": {
+    "pt": "Com a árvore, uma queda na receita vira uma pergunta precisa: qual galho caiu?",
+    "en": "With the tree, a drop in revenue becomes a precise question: which branch fell?"
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Se a conversão cair de 5% para 4% (e o resto ficar igual), a receita…",
+     "en": "If conversion drops from 5% to 4% (and everything else stays the same), revenue…"
+    },
+    "opcoes": [
+     {
+      "pt": "cai 20%",
+      "en": "falls 20%"
+     },
+     {
+      "pt": "cai 1%",
+      "en": "falls 1%"
+     },
+     {
+      "pt": "não muda",
+      "en": "doesn't change"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "4 é 80% de 5: os pedidos caem 20%, e a receita cai junto, porque tudo se multiplica.",
+     "en": "4 is 80% of 5: orders fall 20%, and revenue falls with them, because everything multiplies."
+    }
+   },
+   "id": "a-arvore-de-metricas.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A receita caiu este mês. Com a árvore na mão, onde você olha **primeiro**?",
+    "en": "Revenue fell this month. With the tree in hand, where do you look **first**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nos dois galhos de cima: caíram os pedidos ou o ticket médio?",
+      "en": "At the two top branches: did orders or average order value fall?"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: desça galho por galho até achar o que mudou.",
+      "en": "Right: go down branch by branch until you find what changed."
+     }
+    },
+    {
+     "texto": {
+      "pt": "No número de seguidores",
+      "en": "At the number of followers"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Seguidores nem estão na árvore da receita.",
+      "en": "Followers aren't even in the revenue tree."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Em todos os números ao mesmo tempo",
+      "en": "At every number at the same time"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A árvore existe para não precisar olhar tudo de uma vez.",
+      "en": "The tree exists so you don't have to look at everything at once."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A árvore vai do geral para o específico.",
+     "en": "The tree goes from general to specific."
+    },
+    {
+     "pt": "Comece pelos galhos logo abaixo da receita.",
+     "en": "Start with the branches right below revenue."
+    },
+    {
+     "pt": "Demonstração: receita caiu → pedidos caíram? Se sim, desça: visitas ou conversão? **Um nível por vez.**",
+     "en": "Walkthrough: revenue fell → did orders fall? If so, go down: visits or conversion? **One level at a time.**"
+    }
+   ],
+   "explicacao": {
+    "pt": "Desça a árvore um nível por vez: a causa aparece rápido.",
+    "en": "Go down the tree one level at a time: the cause shows up fast."
+   },
+   "id": "a-arvore-de-metricas.4"
+  }
+ ],
+ "diario": {
+  "pt": "Receita = Pedidos × Ticket médio; Pedidos = Visitas × Conversão. A árvore mostra **onde mexer**.",
+  "en": "Revenue = Orders × Average order value; Orders = Visits × Conversion. The tree shows **where to act**."
+ }
+}

@@ -3,38 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Gerado por scripts/gerar.py a partir de conteudo/. Não edite à mão. -->
-<title>Curso de Business Intelligence e Power BI grátis · Owl.bi</title>
-<meta name="description" content="Curso grátis de Business Intelligence, jogando e sem programar: 12 mundos de métricas, modelagem estrela, medidas, DAX, painéis e storytelling com dados. Em breve, em português e inglês.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Curso de BI grátis: Power BI, modelagem e métricas · Owl.bi</title>
+<meta name="description" content="Curso de Business Intelligence grátis, do zero e jogando: pergunta de negócio, árvore de métricas, chaves e duplicatas, modelo estrela (fato e dimensão) e medidas que não enganam. Serve para Power BI, Looker e Tableau.">
 <meta name="theme-color" content="#121829">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <link rel="canonical" href="https://yucavalcante.com/owl-bi/">
 <link rel="alternate" hreflang="pt-BR" href="https://yucavalcante.com/owl-bi/">
 <link rel="alternate" hreflang="en" href="https://yucavalcante.com/owl-bi/?lang=en">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Code Fauna">
-<meta property="og:title" content="Curso de Business Intelligence e Power BI grátis · Owl.bi">
-<meta property="og:description" content="Curso grátis de Business Intelligence, jogando e sem programar: 12 mundos de métricas, modelagem estrela, medidas, DAX, painéis e storytelling com dados. Em breve, em português e inglês.">
+<meta property="og:title" content="Owl.bi · curso de BI grátis, jogando">
+<meta property="og:description" content="Business Intelligence do zero, jogando: pergunta de negócio, árvore de métricas, modelo estrela e medidas que não enganam. Grátis, open source e bilíngue.">
 <meta property="og:url" content="https://yucavalcante.com/owl-bi/">
 <meta property="og:image" content="https://yucavalcante.com/owl-bi/img/capa.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image:alt" content="A coruja Owl, de cachecol azul com uma estrela dourada, num observatório noturno com constelações em forma de gráfico.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=1">
-<link rel="stylesheet" href="css/tema.css?v=1">
+<link rel="preload" href="fontes/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/jogo.css?v=1">
+<link rel="modulepreload" href="js/jogo/app.js">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Course",
- "name": "Curso de Business Intelligence e Power BI grátis · Owl.bi",
- "description": "Curso grátis de Business Intelligence, jogando e sem programar: 12 mundos de métricas, modelagem estrela, medidas, DAX, painéis e storytelling com dados. Em breve, em português e inglês.",
+ "name": "Curso de BI grátis do zero · Owl.bi",
+ "description": "Aprenda Business Intelligence e modelagem de dados jogando: pergunta de negócio, KPIs e árvore de métricas, chaves, granularidade e duplicatas, modelo estrela com fatos e dimensões, medidas e contexto de filtro, até inteligência de tempo, painéis, DAX e storytelling. 12 mundos, PT e EN.",
  "url": "https://yucavalcante.com/owl-bi/",
  "inLanguage": [
   "pt-BR",
@@ -44,13 +43,19 @@
  "educationalLevel": "Iniciante",
  "teaches": [
   "Business Intelligence",
-  "KPIs e métricas",
-  "modelagem dimensional",
-  "esquema estrela",
-  "DAX",
-  "painéis",
-  "storytelling com dados",
-  "governança de dados"
+  "Power BI",
+  "Modelagem de dados",
+  "Modelo estrela",
+  "Tabela fato",
+  "Tabela dimensão",
+  "Granularidade",
+  "KPI",
+  "Árvore de métricas",
+  "Métrica de vaidade",
+  "Medidas DAX",
+  "Contexto de filtro",
+  "Contagem distinta",
+  "Qualidade de dados"
  ],
  "image": "https://yucavalcante.com/owl-bi/img/capa.png",
  "provider": {
@@ -69,433 +74,339 @@
   "priceCurrency": "BRL",
   "category": "Free"
  },
+ "hasCourseInstance": {
+  "@type": "CourseInstance",
+  "courseMode": "Online",
+  "courseWorkload": "PT36H"
+ },
+ "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
  "syllabusSections": [
   {
    "@type": "Syllabus",
-   "name": "Mundo 1: Brief",
+   "name": "Mundo 01: Pergunta",
    "description": "Pergunta de negócio e árvore de métricas"
   },
   {
    "@type": "Syllabus",
-   "name": "Mundo 2: Data",
+   "name": "Mundo 02: Dados",
    "description": "Grão, chaves, qualidade e contexto"
   },
   {
    "@type": "Syllabus",
-   "name": "Mundo 3: Model",
+   "name": "Mundo 03: Modelo",
    "description": "Fatos, dimensões e esquema estrela"
   },
   {
    "@type": "Syllabus",
-   "name": "Mundo 4: Measures",
+   "name": "Mundo 04: Medidas",
    "description": "Soma, razões, distintos e contexto de filtro"
   },
   {
    "@type": "Syllabus",
-   "name": "Mundo 5: Time",
+   "name": "Mundo 05: Tempo",
    "description": "Calendário, YTD, MoM e YoY"
   },
   {
    "@type": "Syllabus",
-   "name": "Mundo 6: Dashboard",
+   "name": "Mundo 06: Painel",
    "description": "Visualização, hierarquia e acessibilidade"
   },
   {
    "@type": "Syllabus",
-   "name": "Mundo 7: DAX",
-   "description": "Medidas, contexto de linha e filtro, CALCULATE"
+   "name": "Mundo 07: DAX",
+   "description": "Medidas, contexto de linha e de filtro, CALCULATE"
   },
   {
    "@type": "Syllabus",
-   "name": "Mundo 8: Drivers",
+   "name": "Mundo 08: Fatores",
    "description": "Volume, preço, mix e decomposição"
   },
   {
    "@type": "Syllabus",
-   "name": "Mundo 9: Forecast",
-   "description": "Baseline, cenários e erro"
+   "name": "Mundo 09: Previsão",
+   "description": "Linha de base, cenários e erro"
   },
   {
    "@type": "Syllabus",
-   "name": "Mundo 10: Story",
+   "name": "Mundo 10: História",
    "description": "Storytelling, segmentação e recomendações"
   },
   {
    "@type": "Syllabus",
-   "name": "Mundo 11: Govern",
+   "name": "Mundo 11: Governança",
    "description": "Dicionário, segurança, linhagem e qualidade"
   },
   {
    "@type": "Syllabus",
-   "name": "Mundo 12: Intelligence",
+   "name": "Mundo 12: Inteligência",
    "description": "Caso empresarial integrador"
   }
  ]
 }
 </script>
+<script src="/code-fauna/js/medicao.js" defer></script>
 </head>
-<body data-titulo-pt="Curso de Business Intelligence e Power BI grátis · Owl.bi" data-titulo-en="Free Business Intelligence course · Owl.bi">
-<a class="skip" href="#principal"><span data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</span></a>
-<div class="fundo" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="noite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18213a"/><stop offset="1" stop-color="#121829"/></linearGradient></defs>
-<rect width="1440" height="900" fill="url(#noite)"/>
-<g stroke="#f4ead6" stroke-opacity=".035" stroke-width="1"><path d="M0 150H1440M0 300H1440M0 450H1440M0 600H1440M0 750H1440"/><path d="M180 0V900M360 0V900M540 0V900M720 0V900M900 0V900M1080 0V900M1260 0V900"/></g>
-<path d="M-20 640 L180 560 L360 600 L540 470 L720 520 L900 380 L1080 420 L1260 290 L1460 250" fill="none" stroke="#e6b347" stroke-opacity=".14" stroke-width="3"/>
-<path d="M-20 720 L180 690 L360 700 L540 640 L720 660 L900 600 L1080 610 L1260 540 L1460 520" fill="none" stroke="#6cc3d5" stroke-opacity=".12" stroke-width="2" stroke-dasharray="6 10"/>
-<g class="estrelas" fill="#f4ead6"><circle cx="90" cy="90" r="1.6" fill-opacity=".5"/><circle cx="320" cy="160" r="1.2" fill-opacity=".4"/><circle cx="610" cy="70" r="1.8" fill-opacity=".5"/><circle cx="880" cy="190" r="1.3" fill-opacity=".4"/><circle cx="1160" cy="100" r="1.7" fill-opacity=".5"/><circle cx="1360" cy="200" r="1.2" fill-opacity=".4"/><circle cx="220" cy="340" r="1.2" fill-opacity=".3"/><circle cx="1000" cy="300" r="1.4" fill-opacity=".35"/></g>
-<g fill="#e6b347" fill-opacity=".5"><circle cx="540" cy="470" r="4"/><circle cx="900" cy="380" r="4"/><circle cx="1260" cy="290" r="4"/></g>
-</svg></div>
-
-<header class="topo">
-  <div class="topo-in">
-    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna" data-aria-pt="Voltar para a Code Fauna" data-aria-en="Back to Code Fauna"><span aria-hidden="true">&lt;</span><span class="voltar-tx" aria-hidden="true"> Code Fauna</span></a>
-    <a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="32" height="32"><span>Owl<b>.bi</b></span></a>
-    <nav aria-label="Seções" data-aria-pt="Seções" data-aria-en="Sections"><a href="#jornada"><span data-pt="Jornada" data-en="Journey">Jornada</span></a><a href="#ementa"><span data-pt="Ementa" data-en="Syllabus">Ementa</span></a><a href="#missao"><span data-pt="Missão" data-en="Mission">Missão</span></a><a href="#personagens"><span data-pt="Personagens" data-en="Characters">Personagens</span></a><a href="#projeto"><span data-pt="Projeto" data-en="Project">Projeto</span></a></nav>
-    <div class="ajustes">
-      <button type="button" class="ajuste" data-ajuste="movimento" aria-pressed="false" aria-label="Pausar animações" data-aria-pt="Pausar animações" data-aria-en="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
-      <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="pt" aria-pressed="true">PT</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
-    </div>
-  </div>
-</header>
-
-<main id="principal">
-  <section class="hero" id="inicio" aria-labelledby="titulo">
-    <div class="wrap hero-in">
-      <div class="hero-txt">
-        <p class="kicker"><a href="/code-fauna/">Code Fauna</a> / <span data-pt="Business Intelligence" data-en="Business Intelligence">Business Intelligence</span></p>
-        <h1 id="titulo">Owl<span>.bi</span></h1>
-        <p class="slogan" lang="en">See beyond the numbers.</p>
-        <p class="lead" data-pt="No Observatório Mercúrio, organizações chegam com perguntas e painéis cheios de números bonitos. Com a coruja Owl, você separa métrica de vaidade de indicador que move decisão, monta o modelo certo e defende uma recomendação com evidência." data-en="At the Mercury Observatory, organisations arrive with questions and dashboards full of pretty numbers. With Owl, you tell vanity metrics apart from indicators that drive decisions, build the right model and defend a recommendation with evidence.">No Observatório Mercúrio, organizações chegam com perguntas e painéis cheios de números bonitos. Com a coruja Owl, você separa métrica de vaidade de indicador que move decisão, monta o modelo certo e defende uma recomendação com evidência.</p>
-        <div class="hero-acoes">
-          <a class="btn primario" href="#ementa"><span data-pt="Ver a ementa" data-en="See the syllabus">Ver a ementa</span></a>
-          <span class="status"><i aria-hidden="true"></i><span data-pt="Em desenho · jogo ainda não disponível" data-en="In design · game not available yet">Em desenho · jogo ainda não disponível</span></span>
-        </div>
-        <ul class="stats"><li><b>12</b><span data-pt="mundos" data-en="worlds">mundos</span></li><li><b>4</b><span data-pt="atos" data-en="acts">atos</span></li><li><b>PT/EN</b><span data-pt="bilíngue" data-en="bilingual">bilíngue</span></li><li><b>0</b><span data-pt="custo" data-en="cost">custo</span></li></ul>
-      </div>
-      <div class="hero-arte">
-        <div class="mascote"><svg viewBox="0 0 440 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="owl-t"><title id="owl-t">Owl, a coruja analista, observa um painel de barras numa noite estrelada</title>
-<defs>
- <radialGradient id="ceu" cx="50%" cy="40%" r="62%"><stop offset="0" stop-color="#2d3a5c"/><stop offset=".7" stop-color="#1f2945"/><stop offset="1" stop-color="#172038"/></radialGradient>
- <clipPath id="ceuc"><circle cx="220" cy="214" r="176"/></clipPath>
- <linearGradient id="barra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc3d5"/><stop offset="1" stop-color="#3f8597"/></linearGradient>
- <linearGradient id="barra-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c76a"/><stop offset="1" stop-color="#c8922e"/></linearGradient>
-</defs>
-<circle cx="220" cy="214" r="190" fill="none" stroke="#e6b347" stroke-opacity=".2" stroke-width="2" stroke-dasharray="4 10" class="orbita"/>
-<circle cx="220" cy="214" r="176" fill="url(#ceu)" stroke="#e6b347" stroke-opacity=".4" stroke-width="3"/>
-<g clip-path="url(#ceuc)">
- <g class="estrelas" fill="#f4ead6"><circle cx="96" cy="120" r="2.4"/><circle cx="140" cy="84" r="1.6"/><circle cx="318" cy="96" r="2"/><circle cx="352" cy="150" r="1.6"/><circle cx="78" cy="196" r="1.6"/><circle cx="260" cy="62" r="1.8"/><circle cx="372" cy="230" r="2.2"/></g>
- <circle cx="330" cy="118" r="26" fill="#f4ead6" fill-opacity=".9"/><circle cx="342" cy="110" r="24" fill="#253052"/>
- <path d="M64 236 L118 198 L170 214 L232 150 L300 172 L380 120" fill="none" stroke="#f4ead6" stroke-opacity=".28" stroke-width="2" stroke-dasharray="3 7" class="trilha"/>
- <g fill="#f4ead6" fill-opacity=".55"><circle cx="118" cy="198" r="3.5"/><circle cx="170" cy="214" r="3.5"/><circle cx="232" cy="150" r="3.5"/><circle cx="300" cy="172" r="3.5"/></g>
- <path d="M40 360 H400" stroke="#f4ead6" stroke-opacity=".25" stroke-width="3"/>
- <g class="barras">
-  <rect class="b b1" x="76" y="290" width="44" height="70" rx="6" fill="url(#barra)"/>
-  <rect class="b b2" x="134" y="262" width="44" height="98" rx="6" fill="url(#barra)"/>
-  <rect class="b b3" x="306" y="276" width="44" height="84" rx="6" fill="url(#barra)"/>
- </g>
- <rect x="194" y="236" width="96" height="124" rx="8" fill="url(#barra-o)" stroke="#121829" stroke-width="4"/>
- <text x="242" y="300" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="700" fill="#121829">+12%</text>
-</g>
-<g class="owl" transform="translate(242 168)">
- <ellipse cx="0" cy="66" rx="58" ry="8" fill="#000" fill-opacity=".25"/>
- <g class="asa a-esq"><path d="M-46 -10 C-74 10 -72 50 -40 66 C-46 36 -44 14 -30 -4z" fill="#5b4a7a" stroke="#121829" stroke-width="5" stroke-linejoin="round"/></g>
- <g class="asa a-dir"><path d="M46 -10 C74 10 72 50 40 66 C46 36 44 14 30 -4z" fill="#5b4a7a" stroke="#121829" stroke-width="5" stroke-linejoin="round"/></g>
- <path d="M-46 -6 C-52 40 -34 70 0 70 C34 70 52 40 46 -6 C40 -40 -40 -40 -46 -6z" fill="#7a679c" stroke="#121829" stroke-width="5"/>
- <path d="M-26 14 C-28 46 -14 60 0 60 C14 60 28 46 26 14 C18 4 -18 4 -26 14z" fill="#efe2c4"/>
- <g fill="none" stroke="#b39a6c" stroke-width="3" stroke-linecap="round"><path d="M-12 26q4 4 8 0M4 26q4 4 8 0M-16 40q4 4 8 0M0 40q4 4 8 0M-6 52q4 4 8 0"/></g>
- <g class="cabeca">
-  <path d="M-50 -60 L-38 -96 L-20 -70z M50 -60 L38 -96 L20 -70z" fill="#7a679c" stroke="#121829" stroke-width="5" stroke-linejoin="round"/>
-  <ellipse cx="0" cy="-48" rx="56" ry="44" fill="#7a679c" stroke="#121829" stroke-width="5"/>
-  <path d="M-48 -50 C-48 -76 -6 -80 0 -58 C6 -80 48 -76 48 -50 C48 -22 6 -14 0 -30 C-6 -14 -48 -22 -48 -50z" fill="#efe2c4"/>
-  <g class="olhos">
-   <g class="olho"><circle cx="-22" cy="-50" r="19" fill="#fff8e6" stroke="#121829" stroke-width="4"/><circle class="pupila" cx="-20" cy="-49" r="10" fill="#121829"/><circle cx="-16" cy="-54" r="3.5" fill="#fff8e6"/></g>
-   <g class="olho"><circle cx="22" cy="-50" r="19" fill="#fff8e6" stroke="#121829" stroke-width="4"/><circle class="pupila" cx="24" cy="-49" r="10" fill="#121829"/><circle cx="28" cy="-54" r="3.5" fill="#fff8e6"/></g>
+<body>
+<a class="pular" href="#app">Pular para o conteúdo / Skip to content</a>
+<svg class="simbolos" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+    <radialGradient id="owl-iris" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFD27A"/><stop offset=".55" stop-color="#F2A33A"/><stop offset="1" stop-color="#D9701C"/></radialGradient>
+    <symbol id="owl" viewBox="0 0 240 240"><g class="owl">
+  <ellipse class="sombra-chao" cx="120" cy="229" rx="70" ry="6" fill="#1B1A26" opacity=".28"/>
+  <g class="owl-corpo">
+    <g class="owl-asa a1">
+      <path d="M78 128C56 140 50 178 62 208C68 220 82 222 90 212C84 190 84 160 92 136Z" fill="#7A4B2A"/>
+      <path d="M74 150C68 168 68 190 74 206M82 140C76 160 76 186 82 210" stroke="#5A3520" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
+      <path d="M64 176l10 2M63 190l11 1M66 203l10-1" stroke="#D29A63" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    </g>
+    <g class="owl-asa a2">
+      <path d="M162 128C184 140 190 178 178 208C172 220 158 222 150 212C156 190 156 160 148 136Z" fill="#7A4B2A"/>
+      <path d="M166 150C172 168 172 190 166 206M158 140C164 160 164 186 158 210" stroke="#5A3520" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
+      <path d="M176 176l-10 2M177 190l-11 1M174 203l-10-1" stroke="#D29A63" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    </g>
+    <path d="M120 112C86 112 72 146 74 178C76 206 94 222 120 222S164 206 166 178C168 146 154 112 120 112Z" fill="#B9814F"/>
+    <path d="M150 124C162 140 168 162 164 184C160 204 148 216 130 220C150 206 158 186 158 164C158 150 155 136 150 124Z" fill="#7A4B2A" opacity=".35"/>
+    <path d="M84 150q5 4 10 0M80 166q5 4 10 0M82 184q5 4 10 0M146 150q5 4 10 0M150 166q5 4 10 0M148 184q5 4 10 0" stroke="#7A4B2A" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/>
+    <path d="M120 136C98 136 90 160 92 184C94 204 104 214 120 214S146 204 148 184C150 160 142 136 120 136Z" fill="#F1DDB6"/>
+    <path d="M103 150q5 4.5 10 0M127 150q5 4.5 10 0M94 163q5 4.5 10 0M115 163q5 4.5 10 0M136 163q5 4.5 10 0M101 176q5 4.5 10 0M123 176q5 4.5 10 0M93 189q5 4.5 10 0M115 189q5 4.5 10 0M137 189q5 4.5 10 0M104 201q5 4.5 10 0M126 201q5 4.5 10 0" stroke="#7A4B2A" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".75"/>
+    <g class="owl-lenco">
+      <path d="M88 130C104 142 136 142 152 130L150 142C134 152 106 152 90 142Z" fill="#24396A"/>
+      <path d="M110 146L104 168L118 158Z M130 146L136 168L122 158Z" fill="#24396A"/>
+      <path d="M120 140l3.2 6.6 7.2.9-5.3 5 1.4 7.1-6.5-3.5-6.5 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="#E6B347" stroke="#B9862A" stroke-width="1.2" stroke-linejoin="round"/>
+    </g>
   </g>
-  <g fill="none" stroke="#e6b347" stroke-width="4"><circle cx="-22" cy="-50" r="24"/><circle cx="22" cy="-50" r="24"/><path d="M-1 -52 h2"/></g>
-  <path d="M-8 -30 L0 -16 L8 -30z" fill="#e6b347" stroke="#121829" stroke-width="3.5" stroke-linejoin="round"/>
- </g>
- <g fill="#e6b347" stroke="#121829" stroke-width="3"><path d="M-22 64 l-6 8 M-16 66 l0 9 M-10 64 l6 8" fill="none" stroke="#e6b347" stroke-width="5" stroke-linecap="round"/><path d="M10 64 l-6 8 M16 66 l0 9 M22 64 l6 8" fill="none" stroke="#e6b347" stroke-width="5" stroke-linecap="round"/></g>
-</g>
-<g class="faiscas" fill="#e6b347"><circle cx="96" cy="250" r="4"/><circle cx="370" cy="290" r="3"/><circle cx="128" cy="150" r="3"/></g>
-</svg></div>
-        <figure class="widget" aria-label="Painel da loja · simulado" data-aria-pt="Painel da loja · simulado" data-aria-en="Store dashboard · simulated">
-          <figcaption><span data-pt="Painel da loja · simulado" data-en="Store dashboard · simulated">Painel da loja · simulado</span><span class="w-luzes" aria-hidden="true"><i></i><i></i><i></i></span></figcaption>
-          <ul class="w-kpis"><li style="--v:86"><span class="k-nome" data-pt="Receita" data-en="Revenue">Receita</span><span class="k-barra" aria-hidden="true"><i></i></span><b>R$ 2.000</b></li><li style="--v:64"><span class="k-nome" data-pt="Volume" data-en="Volume">Volume</span><span class="k-barra" aria-hidden="true"><i></i></span><b>150 un.</b></li><li style="--v:48"><span class="k-nome" data-pt="Preço médio" data-en="Avg. price">Preço médio</span><span class="k-barra" aria-hidden="true"><i></i></span><b>R$ 13,33</b></li></ul><ol class="w-linhas"><li class="w-info"><time>Q3</time><b>KPI</b><span data-pt="receita ÷ linhas = R$ 15? grão errado" data-en="revenue ÷ rows = R$ 15? wrong grain">receita ÷ linhas = R$ 15? grão errado</span></li><li class="w-ok"><time>Q3</time><b>OK</b><span data-pt="Σ receita ÷ Σ volume = R$ 13,33" data-en="Σ revenue ÷ Σ volume = R$ 13.33">Σ receita ÷ Σ volume = R$ 13,33</span></li><li class="w-info"><time>Q4</time><b>YoY</b><span data-pt="+12% contra o mesmo trimestre" data-en="+12% vs the same quarter">+12% contra o mesmo trimestre</span></li><li class="w-info"><time>Q4</time><b>MIX</b><span data-pt="metade da alta veio do preço" data-en="half of the rise came from price">metade da alta veio do preço</span></li><li class="w-alerta"><time>Q4</time><b>ALERTA</b><span data-pt="loja C sem vendas: divisão por zero" data-en="store C with no sales: divide by zero">loja C sem vendas: divisão por zero</span></li><li class="w-ok"><time>Q4</time><b>NOTA</b><span data-pt="recomendação: rever preço da loja B" data-en="recommendation: review store B pricing">recomendação: rever preço da loja B</span></li></ol>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="sobre" class="bloco faixa">
-    <div class="wrap sobre">
-      <div class="revela"><p class="rotulo" data-pt="Sobre o curso" data-en="About the course">Sobre o curso</p><p class="sobre-txt" data-pt="Sepia.lab ensina a investigar; Mole.sql, a consultar. Owl.bi junta as duas coisas na decisão de negócio: perguntas claras, indicadores bem definidos e painéis que contam a verdade." data-en="Sepia.lab teaches you to investigate; Mole.sql, to query. Owl.bi brings both to business decisions: clear questions, well-defined indicators and dashboards that tell the truth.">Sepia.lab ensina a investigar; Mole.sql, a consultar. Owl.bi junta as duas coisas na decisão de negócio: perguntas claras, indicadores bem definidos e painéis que contam a verdade.</p></div>
-      <dl class="revela">
-        <div><dt data-pt="Para quem é" data-en="Who it is for">Para quem é</dt><dd data-pt="Quem trabalha ou quer trabalhar com dados no negócio. Não precisa programar: basta aritmética e saber ler uma tabela." data-en="People who work, or want to work, with data in business. No coding needed: arithmetic and reading a table are enough.">Quem trabalha ou quer trabalhar com dados no negócio. Não precisa programar: basta aritmética e saber ler uma tabela.</dd></div>
-        <div><dt data-pt="Lugar na coleção" data-en="Place in the collection">Lugar na coleção</dt><dd data-pt="Code Fauna Studio: formação profissional independente, sem trilha obrigatória. Combina bem com Sepia.lab e Mole.sql." data-en="Code Fauna Studio: independent professional training, no required track. Pairs well with Sepia.lab and Mole.sql.">Code Fauna Studio: formação profissional independente, sem trilha obrigatória. Combina bem com Sepia.lab e Mole.sql.</dd></div>
-        <div><dt data-pt="Número no portfólio" data-en="Portfolio number">Número no portfólio</dt><dd>Nº 25 · Code Fauna Studio</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="jornada" class="bloco">
-    <div class="wrap">
-      <h2><small><span data-pt="A jornada" data-en="The journey">A jornada</span></small><span data-pt="Quatro atos, da pergunta à decisão" data-en="Four acts, from question to decision">Quatro atos, da pergunta à decisão</span></h2>
-      <p class="intro" data-pt="Cada caso é de uma organização fictícia e termina com uma decisão documentada. A dificuldade cresce pela complexidade do problema, nunca pela pressa." data-en="Every case comes from a fictional organisation and ends with a documented decision. Difficulty grows with the complexity of the problem, never with speed.">Cada caso é de uma organização fictícia e termina com uma decisão documentada. A dificuldade cresce pela complexidade do problema, nunca pela pressa.</p>
-      <ol class="atos"><li class="revela"><span class="num">01</span><h3 data-pt="Perguntar" data-en="Ask">Perguntar</h3><p data-pt="Transformar um pedido vago em objetivo mensurável, conhecer os dados e montar o modelo." data-en="Turn a vague request into a measurable goal, get to know the data and build the model.">Transformar um pedido vago em objetivo mensurável, conhecer os dados e montar o modelo.</p><span class="a-mundos">Brief, Data, Model</span></li><li class="revela"><span class="num">02</span><h3 data-pt="Medir" data-en="Measure">Medir</h3><p data-pt="Definir medidas que não enganam, comparar períodos justos e desenhar um painel para decidir." data-en="Define measures that don&#x27;t mislead, compare fair periods and design a dashboard for decisions.">Definir medidas que não enganam, comparar períodos justos e desenhar um painel para decidir.</p><span class="a-mundos">Measures, Time, Dashboard</span></li><li class="revela"><span class="num">03</span><h3 data-pt="Explicar" data-en="Explain">Explicar</h3><p data-pt="Entender o contexto das medidas, decompor uma variação e projetar o futuro com limites." data-en="Understand measure context, break down a change and project the future with its limits.">Entender o contexto das medidas, decompor uma variação e projetar o futuro com limites.</p><span class="a-mundos">DAX, Drivers, Forecast</span></li><li class="revela"><span class="num">04</span><h3 data-pt="Decidir" data-en="Decide">Decidir</h3><p data-pt="Contar a história certa, garantir definições rastreáveis e defender uma decisão de negócio." data-en="Tell the right story, keep definitions traceable and defend a business decision.">Contar a história certa, garantir definições rastreáveis e defender uma decisão de negócio.</p><span class="a-mundos">Story, Govern, Intelligence</span></li></ol>
-    </div>
-  </section>
-
-  <section id="ementa" class="bloco">
-    <div class="wrap">
-      <h2><small><span data-pt="Ementa" data-en="Syllabus">Ementa</span></small><span data-pt="12 mundos, do primeiro passo à entrega" data-en="12 worlds, from first step to delivery">12 mundos, do primeiro passo à entrega</span></h2>
-      <p class="intro" data-pt="Cada mundo tem introdução, prática guiada, um desafio independente e uma situação nova para aplicar o que aprendeu. A ordem é sugerida: um diagnóstico no começo pode indicar por onde entrar. Abra um mundo para ver a missão." data-en="Each world has an introduction, guided practice, an independent challenge and a new situation to apply what you learned. The order is a suggestion: a diagnostic at the start can point you to where to begin. Open a world to see its mission.">Cada mundo tem introdução, prática guiada, um desafio independente e uma situação nova para aplicar o que aprendeu. A ordem é sugerida: um diagnóstico no começo pode indicar por onde entrar. Abra um mundo para ver a missão.</p>
-      <div class="filtros" role="group" aria-label="Filtrar por ato" data-aria-pt="Filtrar por ato" data-aria-en="Filter by act"><button type="button" data-filtro="todos" aria-pressed="true"><span data-pt="Todos" data-en="All">Todos</span></button><button type="button" data-filtro="1" aria-pressed="false"><span data-pt="Ato 1 · Perguntar" data-en="Act 1 · Ask">Ato 1 · Perguntar</span></button><button type="button" data-filtro="2" aria-pressed="false"><span data-pt="Ato 2 · Medir" data-en="Act 2 · Measure">Ato 2 · Medir</span></button><button type="button" data-filtro="3" aria-pressed="false"><span data-pt="Ato 3 · Explicar" data-en="Act 3 · Explain">Ato 3 · Explicar</span></button><button type="button" data-filtro="4" aria-pressed="false"><span data-pt="Ato 4 · Decidir" data-en="Act 4 · Decide">Ato 4 · Decidir</span></button></div>
-      <ol class="mundos" id="lista-mundos">
-        <li class="mundo" data-ato="1" style="--i:0">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">01</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx='24' cy='24' r='17'/><circle cx='24' cy='24' r='10'/><circle cx='24' cy='24' r='3'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 1: " data-en="World 1: ">Mundo 1: </span></span><h3 class="m-nome" lang="en">Brief</h3><span class="m-comp" data-pt="Pergunta de negócio e árvore de métricas" data-en="Business question and metric tree">Pergunta de negócio e árvore de métricas</span></span>
-              <span class="m-ato" data-pt="Ato 1" data-en="Act 1">Ato 1</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Traduzir uma demanda vaga em objetivo mensurável." data-en="Turn a vague request into a measurable goal.">Traduzir uma demanda vaga em objetivo mensurável.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Partir de uma pergunta de negócio e chegar às métricas que a respondem." data-en="Start from a business question and reach the metrics that answer it.">Partir de uma pergunta de negócio e chegar às métricas que a respondem.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="1" style="--i:1">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">02</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x='6' y='9' width='36' height='30' rx='3'/><path d='M6 18h36M6 27h36M18 9v30M30 9v30'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 2: " data-en="World 2: ">Mundo 2: </span></span><h3 class="m-nome" lang="en">Data</h3><span class="m-comp" data-pt="Grão, chaves, qualidade e contexto" data-en="Grain, keys, quality and context">Grão, chaves, qualidade e contexto</span></span>
-              <span class="m-ato" data-pt="Ato 1" data-en="Act 1">Ato 1</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Detectar duplicação numa tabela de vendas." data-en="Spot duplication in a sales table.">Detectar duplicação numa tabela de vendas.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Dizer o que cada linha representa e achar problemas antes de somar." data-en="Say what each row represents and find problems before adding things up.">Dizer o que cada linha representa e achar problemas antes de somar.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="1" style="--i:2">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">03</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x='18' y='18' width='12' height='12' rx='2'/><rect x='4' y='4' width='10' height='9' rx='2'/><rect x='34' y='4' width='10' height='9' rx='2'/><rect x='4' y='35' width='10' height='9' rx='2'/><rect x='34' y='35' width='10' height='9' rx='2'/><path d='M14 13l4 5M34 13l-4 5M14 35l4-5M34 35l-4-5'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 3: " data-en="World 3: ">Mundo 3: </span></span><h3 class="m-nome" lang="en">Model</h3><span class="m-comp" data-pt="Fatos, dimensões e esquema estrela" data-en="Facts, dimensions and star schema">Fatos, dimensões e esquema estrela</span></span>
-              <span class="m-ato" data-pt="Ato 1" data-en="Act 1">Ato 1</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Montar um modelo dimensional para as vendas." data-en="Build a dimensional model for sales.">Montar um modelo dimensional para as vendas.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Separar fatos de dimensões e ligar tudo num esquema estrela." data-en="Separate facts from dimensions and connect them in a star schema.">Separar fatos de dimensões e ligar tudo num esquema estrela.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="2" style="--i:3">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">04</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M36 10H12l13 14-13 14h24'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 4: " data-en="World 4: ">Mundo 4: </span></span><h3 class="m-nome" lang="en">Measures</h3><span class="m-comp" data-pt="Soma, razões, distintos e contexto de filtro" data-en="Sums, ratios, distinct counts and filter context">Soma, razões, distintos e contexto de filtro</span></span>
-              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Definir KPIs e as medidas que os calculam." data-en="Define KPIs and the measures behind them.">Definir KPIs e as medidas que os calculam.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Escrever medidas que continuam certas quando o filtro muda." data-en="Write measures that stay correct when the filter changes.">Escrever medidas que continuam certas quando o filtro muda.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="2" style="--i:4">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">05</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x='6' y='10' width='36' height='32' rx='4'/><path d='M6 19h36M16 6v8M32 6v8M14 27h4M22 27h4M30 27h4M14 34h4M22 34h4'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 5: " data-en="World 5: ">Mundo 5: </span></span><h3 class="m-nome" lang="en">Time</h3><span class="m-comp" data-pt="Calendário, YTD, MoM e YoY" data-en="Calendar, YTD, MoM and YoY">Calendário, YTD, MoM e YoY</span></span>
-              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Comparar períodos equivalentes sem distorcer o resultado." data-en="Compare equivalent periods without distorting the result.">Comparar períodos equivalentes sem distorcer o resultado.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Montar uma tabela calendário e comparar acumulados e períodos anteriores." data-en="Build a calendar table and compare running totals and previous periods.">Montar uma tabela calendário e comparar acumulados e períodos anteriores.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="2" style="--i:5">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">06</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x='5' y='7' width='38' height='34' rx='4'/><path d='M12 33V25M19 33V18M26 33V22M33 33V14'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 6: " data-en="World 6: ">Mundo 6: </span></span><h3 class="m-nome" lang="en">Dashboard</h3><span class="m-comp" data-pt="Visualização, hierarquia e acessibilidade" data-en="Visualisation, hierarchy and accessibility">Visualização, hierarquia e acessibilidade</span></span>
-              <span class="m-ato" data-pt="Ato 2" data-en="Act 2">Ato 2</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Construir um painel feito para tomar decisões." data-en="Build a dashboard made for making decisions.">Construir um painel feito para tomar decisões.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Escolher o gráfico certo e organizar o painel para quem vai decidir." data-en="Choose the right chart and lay out the dashboard for whoever decides.">Escolher o gráfico certo e organizar o painel para quem vai decidir.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="3" style="--i:6">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">07</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M18 10c-4 0-5 3-5 6v22M8 20h12'/><path d='m25 22 13 14M38 22 25 36'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 7: " data-en="World 7: ">Mundo 7: </span></span><h3 class="m-nome" lang="en">DAX</h3><span class="m-comp" data-pt="Medidas, contexto de linha e filtro, CALCULATE" data-en="Measures, row and filter context, CALCULATE">Medidas, contexto de linha e filtro, CALCULATE</span></span>
-              <span class="m-ato" data-pt="Ato 3" data-en="Act 3">Ato 3</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Interpretar medidas num laboratório interativo." data-en="Interpret measures in an interactive lab.">Interpretar medidas num laboratório interativo.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Prever o resultado de uma medida DAX antes de rodar e explicar por quê." data-en="Predict a DAX measure&#x27;s result before running it and explain why.">Prever o resultado de uma medida DAX antes de rodar e explicar por quê.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="3" style="--i:7">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">08</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M6 40h36'/><rect x='8' y='14' width='6' height='26'/><rect x='17' y='14' width='6' height='9'/><rect x='26' y='23' width='6' height='7'/><rect x='35' y='30' width='6' height='10'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 8: " data-en="World 8: ">Mundo 8: </span></span><h3 class="m-nome" lang="en">Drivers</h3><span class="m-comp" data-pt="Volume, preço, mix e decomposição" data-en="Volume, price, mix and decomposition">Volume, preço, mix e decomposição</span></span>
-              <span class="m-ato" data-pt="Ato 3" data-en="Act 3">Ato 3</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Explicar de onde veio a variação da receita." data-en="Explain where the change in revenue came from.">Explicar de onde veio a variação da receita.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Decompor uma variação em volume, preço e mix e mostrar numa cascata." data-en="Break a change into volume, price and mix and show it in a waterfall.">Decompor uma variação em volume, preço e mix e mostrar numa cascata.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="3" style="--i:8">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">09</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M6 36 17 26l8 6 17-18'/><path d='M34 14h8v8'/><path d='M6 42h36' stroke-dasharray='3 4'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 9: " data-en="World 9: ">Mundo 9: </span></span><h3 class="m-nome" lang="en">Forecast</h3><span class="m-comp" data-pt="Baseline, cenários e erro" data-en="Baseline, scenarios and error">Baseline, cenários e erro</span></span>
-              <span class="m-ato" data-pt="Ato 3" data-en="Act 3">Ato 3</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Apresentar uma projeção deixando claros os limites." data-en="Present a forecast with its limits made clear.">Apresentar uma projeção deixando claros os limites.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Projetar com uma linha de base, montar cenários e comunicar o erro." data-en="Forecast from a baseline, build scenarios and communicate the error.">Projetar com uma linha de base, montar cenários e comunicar o erro.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="4" style="--i:9">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">10</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M8 10h32v22H22l-9 7v-7H8z'/><path d='M15 18h18M15 24h11'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 10: " data-en="World 10: ">Mundo 10: </span></span><h3 class="m-nome" lang="en">Story</h3><span class="m-comp" data-pt="Storytelling, segmentação e recomendações" data-en="Storytelling, segmentation and recommendations">Storytelling, segmentação e recomendações</span></span>
-              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Escrever uma síntese executiva de uma página." data-en="Write a one-page executive summary.">Escrever uma síntese executiva de uma página.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Contar o que os dados mostram e transformar isso em recomendação." data-en="Tell what the data shows and turn it into a recommendation.">Contar o que os dados mostram e transformar isso em recomendação.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="4" style="--i:10">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">11</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><rect x='10' y='21' width='28' height='21' rx='4'/><path d='M16 21v-6a8 8 0 0 1 16 0v6M24 29v6'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 11: " data-en="World 11: ">Mundo 11: </span></span><h3 class="m-nome" lang="en">Govern</h3><span class="m-comp" data-pt="Dicionário, segurança, linhagem e qualidade" data-en="Dictionary, security, lineage and quality">Dicionário, segurança, linhagem e qualidade</span></span>
-              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Publicar a definição rastreável de um indicador." data-en="Publish a traceable definition of an indicator.">Publicar a definição rastreável de um indicador.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Documentar de onde vem cada número e quem pode ver o quê." data-en="Document where each number comes from and who can see what.">Documentar de onde vem cada número e quem pode ver o quê.</span></p>
-            </div>
-          </details>
-        </li>
-        <li class="mundo" data-ato="4" style="--i:11">
-          <details>
-            <summary>
-              <span class="m-num" aria-hidden="true">12</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d='M17 30a12 12 0 1 1 14 0v5H17z'/><path d='M19 40h10M21 44h6'/></svg>
-              <span class="m-txt"><span class="sr"><span data-pt="Mundo 12: " data-en="World 12: ">Mundo 12: </span></span><h3 class="m-nome" lang="en">Intelligence</h3><span class="m-comp" data-pt="Caso empresarial integrador" data-en="Integrating business case">Caso empresarial integrador</span></span>
-              <span class="m-ato" data-pt="Ato 4" data-en="Act 4">Ato 4</span>
-              <span class="m-abrir" aria-hidden="true"></span>
-            </summary>
-            <div class="m-corpo">
-              <p><b><span data-pt="Missão prática" data-en="Hands-on mission">Missão prática</span></b><span data-pt="Construir um painel e defender uma decisão diante da diretoria." data-en="Build a dashboard and defend a decision before the board.">Construir um painel e defender uma decisão diante da diretoria.</span></p>
-              <p><b><span data-pt="Você sai sabendo" data-en="You leave able to">Você sai sabendo</span></b><span data-pt="Levar um caso do pedido vago à decisão defendida, sozinho." data-en="Take a case from a vague request to a defended decision, on your own.">Levar um caso do pedido vago à decisão defendida, sozinho.</span></p>
-            </div>
-          </details>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="missao" class="bloco">
-    <div class="wrap">
-      <h2><small><span data-pt="Ciclo de jogo" data-en="Game loop">Ciclo de jogo</span></small><span data-pt="Como funciona uma missão" data-en="How a mission works">Como funciona uma missão</span></h2>
-      <ol class="ciclo"><li class="revela"><span class="c-n">01</span><b data-pt="Observar" data-en="Observe">Observar</b><span data-pt="Ler o pedido e achar a pergunta de verdade." data-en="Read the request and find the real question.">Ler o pedido e achar a pergunta de verdade.</span></li><li class="revela"><span class="c-n">02</span><b data-pt="Prever" data-en="Predict">Prever</b><span data-pt="Anotar o número que você espera ver." data-en="Write down the number you expect to see.">Anotar o número que você espera ver.</span></li><li class="revela"><span class="c-n">03</span><b data-pt="Construir" data-en="Build">Construir</b><span data-pt="Montar o modelo, a medida ou o gráfico." data-en="Build the model, the measure or the chart.">Montar o modelo, a medida ou o gráfico.</span></li><li class="revela"><span class="c-n">04</span><b data-pt="Testar" data-en="Test">Testar</b><span data-pt="Conferir o resultado com os critérios." data-en="Check the result against the criteria.">Conferir o resultado com os critérios.</span></li><li class="revela"><span class="c-n">05</span><b data-pt="Refletir" data-en="Reflect">Refletir</b><span data-pt="Explicar o erro, a alternativa e o limite." data-en="Explain the mistake, the alternative and the limit.">Explicar o erro, a alternativa e o limite.</span></li><li class="revela"><span class="c-n">06</span><b data-pt="Transferir" data-en="Transfer">Transferir</b><span data-pt="Resolver um caso novo com menos ajuda." data-en="Solve a new case with less help.">Resolver um caso novo com menos ajuda.</span></li></ol>
-
-      <div class="demo revela">
-        <div class="demo-cab"><span class="demo-tag"><span data-pt="Missão de exemplo" data-en="Sample mission">Missão de exemplo</span></span><h3 data-pt="O KPI inflado" data-en="The inflated KPI">O KPI inflado</h3></div>
-        <div class="demo-grade">
-          <div class="demo-passo"><h4 data-pt="A situação" data-en="The situation">A situação</h4><p data-pt="A loja A vende 100 unidades a R$ 10; a loja B vende 50 a R$ 20. Um painel divide a receita pelo número de linhas, como se cada linha fosse uma venda, e mostra preço médio de R$ 15." data-en="Store A sells 100 units at R$ 10; store B sells 50 at R$ 20. A dashboard divides revenue by the number of rows, as if each row were a sale, and shows an average price of R$ 15.">A loja A vende 100 unidades a R$ 10; a loja B vende 50 a R$ 20. Um painel divide a receita pelo número de linhas, como se cada linha fosse uma venda, e mostra preço médio de R$ 15.</p></div>
-          <div class="demo-passo"><h4 data-pt="O que você faz" data-en="What you do">O que você faz</h4><p data-pt="Você escolhe o grão certo e calcula o preço médio ponderado, comparando com a média simples dos preços." data-en="You pick the right grain and compute the weighted average price, comparing it with the simple average of prices.">Você escolhe o grão certo e calcula o preço médio ponderado, comparando com a média simples dos preços.</p></div>
-          <div class="demo-passo ok"><h4 data-pt="Como sabe que acertou" data-en="How you know you got it">Como sabe que acertou</h4><p data-pt="Receita total de R$ 2.000 e volume de 150: preço médio por unidade de R$ 13,33, e não R$ 15. A medida soma a receita e divide pela soma do volume." data-en="Total revenue of R$ 2,000 and volume of 150: an average price per unit of R$ 13.33, not R$ 15. The measure sums revenue and divides by the summed volume.">Receita total de R$ 2.000 e volume de 150: preço médio por unidade de R$ 13,33, e não R$ 15. A medida soma a receita e divide pela soma do volume.</p></div>
-          <div class="demo-passo"><h4 data-pt="E se mudar?" data-en="What if it changes?">E se mudar?</h4><p data-pt="Entra uma loja sem nenhuma venda. A medida precisa lidar com divisão por zero e com dado ausente sem quebrar o painel." data-en="A store with no sales at all joins. The measure has to handle division by zero and missing data without breaking the dashboard.">Entra uma loja sem nenhuma venda. A medida precisa lidar com divisão por zero e com dado ausente sem quebrar o painel.</p></div>
-        </div>
-        <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<path d="M24 170H240" stroke="#f4ead6" stroke-opacity=".4" stroke-width="3"/>
-<rect x="40" y="70" width="54" height="100" rx="6" fill="#6cc3d5"/><text x="67" y="62" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#f4ead6">A ×100</text>
-<rect x="112" y="120" width="54" height="50" rx="6" fill="#6cc3d5" fill-opacity=".7"/><text x="139" y="112" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#f4ead6">B ×50</text>
-<g class="errado"><rect x="176" y="28" width="74" height="30" rx="6" fill="#d9906b"/><text x="213" y="48" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#121829">R$ 15</text><path d="M180 43H246" stroke="#121829" stroke-width="3"/></g>
-<g class="certo"><rect x="176" y="70" width="74" height="30" rx="6" fill="#e6b347"/><text x="213" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="700" fill="#121829">R$ 13,33</text></g>
-<g class="selo" transform="translate(213 136)"><circle r="22" fill="#6cc3d5" stroke="#121829" stroke-width="4"/><path d="m-9 0 6 6 12-13" fill="none" stroke="#121829" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
-</svg>
-      </div>
-    </div>
-  </section>
-
-  <section id="personagens" class="bloco">
-    <div class="wrap">
-      <h2><small><span data-pt="Personagens" data-en="Characters">Personagens</span></small><span data-pt="Quem está com você no observatório" data-en="Who is with you at the observatory">Quem está com você no observatório</span></h2>
-      <ul class="pers"><li class="revela" style="--c:#e6b347">
-          <div class="p-rosto"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 24 L20 6 L30 18z M66 24 L60 6 L50 18z" fill="#7a679c" stroke="#121829" stroke-width="3" stroke-linejoin="round"/><ellipse cx="40" cy="42" rx="30" ry="30" fill="#7a679c" stroke="#121829" stroke-width="3.5"/><path d="M14 36 C14 22 36 20 40 32 C44 20 66 22 66 36 C66 52 44 54 40 46 C36 54 14 52 14 36z" fill="#efe2c4"/><circle cx="28" cy="36" r="9" fill="#fff8e6" stroke="#121829" stroke-width="2.5"/><circle cx="52" cy="36" r="9" fill="#fff8e6" stroke="#121829" stroke-width="2.5"/><circle cx="29" cy="37" r="4.5" fill="#121829"/><circle cx="53" cy="37" r="4.5" fill="#121829"/><g fill="none" stroke="#e6b347" stroke-width="2.5"><circle cx="28" cy="36" r="12"/><circle cx="52" cy="36" r="12"/></g><path d="M36 48 L40 56 L44 48z" fill="#e6b347" stroke="#121829" stroke-width="2"/></svg></div>
-          <h3>Owl</h3><p class="p-papel" data-pt="Guia · analista-chefe" data-en="Guide · lead analyst">Guia · analista-chefe</p><p data-pt="Enxerga longe e pergunta antes de calcular: qual decisão este número vai mudar? Orienta, mas deixa o raciocínio com você." data-en="Sees far and asks before calculating: which decision will this number change? She guides, but leaves the reasoning to you.">Enxerga longe e pergunta antes de calcular: qual decisão este número vai mudar? Orienta, mas deixa o raciocínio com você.</p>
-        </li><li class="revela" style="--c:#6cc3d5">
-          <div class="p-rosto"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 74c2-16 12-24 26-24s24 8 26 24z" fill="#6cc3d5" stroke="#121829" stroke-width="3"/><path d="M18 34c0-16 10-24 22-24s22 8 22 24c0 6-2 10-4 12H22c-2-2-4-6-4-12z" fill="#3b2a24"/><circle cx="40" cy="36" r="17" fill="#d9a77f" stroke="#121829" stroke-width="3"/><path d="M23 30c6-10 26-12 34 0-8-4-24-4-34 0z" fill="#3b2a24"/><circle cx="34" cy="37" r="2.6" fill="#121829"/><circle cx="46" cy="37" r="2.6" fill="#121829"/><path d="M35 45c3 2 7 2 10 0" fill="none" stroke="#121829" stroke-width="2.5" stroke-linecap="round"/><rect x="50" y="56" width="18" height="14" rx="2" fill="#f4ead6" stroke="#121829" stroke-width="2"/><path d="M53 66v-3M58 66v-6M63 66v-8" stroke="#e6b347" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-          <h3>Lia</h3><p class="p-papel" data-pt="Aprendiz · analista júnior" data-en="Apprentice · junior analyst">Aprendiz · analista júnior</p><p data-pt="Adora um gráfico bonito e às vezes confia nele rápido demais. As hipóteses incompletas dela são o ponto de partida dos casos." data-en="Loves a pretty chart and sometimes trusts it too quickly. Her half-finished hypotheses are where each case starts.">Adora um gráfico bonito e às vezes confia nele rápido demais. As hipóteses incompletas dela são o ponto de partida dos casos.</p>
-        </li><li class="revela" style="--c:#d9906b">
-          <div class="p-rosto"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 74c2-16 12-24 28-24s26 8 28 24z" fill="#3a4466" stroke="#121829" stroke-width="3"/><path d="M34 52l6 10 6-10" fill="#f4ead6" stroke="#121829" stroke-width="2"/><path d="M38 56l2 14 2-14z" fill="#d9906b"/><circle cx="40" cy="34" r="18" fill="#c48e66" stroke="#121829" stroke-width="3"/><path d="M22 30c2-12 32-14 36 0-2-4-10-6-18-6s-16 2-18 6z" fill="#cfcfd6"/><g fill="none" stroke="#121829" stroke-width="2.5"><circle cx="33" cy="35" r="6"/><circle cx="47" cy="35" r="6"/><path d="M39 35h2"/></g><circle cx="33" cy="35" r="2" fill="#121829"/><circle cx="47" cy="35" r="2" fill="#121829"/><path d="M33 44c4-2 10-2 14 0" fill="none" stroke="#cfcfd6" stroke-width="4" stroke-linecap="round"/></svg></div>
-          <h3>Sr. Otávio</h3><p class="p-papel" data-pt="Mentor de campo · diretor" data-en="Field mentor · director">Mentor de campo · diretor</p><p data-pt="Já viu muito painel enganar reunião. Questiona cada resultado: comparado com o quê? Esse aumento veio de onde?" data-en="Has seen plenty of dashboards mislead a meeting. He questions every result: compared to what? Where did that rise come from?">Já viu muito painel enganar reunião. Questiona cada resultado: comparado com o quê? Esse aumento veio de onde?</p>
-        </li></ul>
-    </div>
-  </section>
-
-  <section id="projeto" class="bloco">
-    <div class="wrap final">
-      <div class="revela">
-        <h2><small><span data-pt="Projeto final" data-en="Final project">Projeto final</span></small><span data-pt="Um painel que aguenta perguntas" data-en="A dashboard that stands up to questions">Um painel que aguenta perguntas</span></h2>
-        <p data-pt="Construir um painel de performance comercial fictício, com dicionário de dados, esquema estrela, análise da variação e uma nota executiva com a recomendação." data-en="Build a fictional sales performance dashboard, with a data dictionary, a star schema, a variance analysis and an executive note with the recommendation.">Construir um painel de performance comercial fictício, com dicionário de dados, esquema estrela, análise da variação e uma nota executiva com a recomendação.</p>
-        <ul class="rubrica"><li class="revela" style="--peso:20"><b data-pt="Compreensão" data-en="Understanding">Compreensão</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">20%</span><span class="r-ev" data-pt="Explica conceitos e pré-condições." data-en="Explains concepts and preconditions.">Explica conceitos e pré-condições.</span></li><li class="revela" style="--peso:30"><b data-pt="Aplicação" data-en="Application">Aplicação</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">30%</span><span class="r-ev" data-pt="Resolve a tarefa e valida o resultado." data-en="Solves the task and validates the result.">Resolve a tarefa e valida o resultado.</span></li><li class="revela" style="--peso:30"><b data-pt="Transferência" data-en="Transfer">Transferência</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">30%</span><span class="r-ev" data-pt="Adapta o método a um problema que não viu." data-en="Adapts the method to a problem it has not seen.">Adapta o método a um problema que não viu.</span></li><li class="revela" style="--peso:20"><b data-pt="Justificativa" data-en="Justification">Justificativa</b><span class="r-barra" aria-hidden="true"><i></i></span><span class="r-peso">20%</span><span class="r-ev" data-pt="Comunica limites, escolhas e riscos." data-en="Communicates limits, choices and risks.">Comunica limites, escolhas e riscos.</span></li></ul>
-        <p class="nota" data-pt="Domínio pede 80% ou mais na rubrica, com todos os critérios essenciais. XP não compensa erro crítico. Quem conclui recebe certificado de curso livre." data-en="Mastery takes 80% or more on the rubric, with every essential criterion met. XP never makes up for a critical mistake. Finishing earns a free-course certificate.">Domínio pede 80% ou mais na rubrica, com todos os critérios essenciais. XP não compensa erro crítico. Quem conclui recebe certificado de curso livre.</p>
-      </div>
-      <div class="revela mvp">
-        <h2><small><span data-pt="Primeira versão" data-en="First version">Primeira versão</span></small><span data-pt="Por onde o jogo começa" data-en="Where the game starts">Por onde o jogo começa</span></h2>
-        <p data-pt="O primeiro recorte traz os quatro mundos de base, com diagnóstico inicial, um desafio de transferência, revisão espaçada e feedback em português e inglês. Power BI é uma aplicação opcional, nunca um requisito de licença." data-en="The first slice brings the four foundation worlds, with an initial diagnostic, a transfer challenge, spaced review and feedback in Portuguese and English. Power BI is an optional application, never a licence requirement.">O primeiro recorte traz os quatro mundos de base, com diagnóstico inicial, um desafio de transferência, revisão espaçada e feedback em português e inglês. Power BI é uma aplicação opcional, nunca um requisito de licença.</p>
-        <ul class="chips"><li lang="en">Brief</li><li lang="en">Data</li><li lang="en">Model</li><li lang="en">Measures</li></ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="principios" class="bloco">
-    <div class="wrap">
-      <h2><small><span data-pt="Princípios" data-en="Principles">Princípios</span></small><span data-pt="Números honestos, para todo mundo" data-en="Honest numbers, for everyone">Números honestos, para todo mundo</span></h2>
-      <ul class="princ"><li class="revela"><b data-pt="Dados fictícios" data-en="Fictional data">Dados fictícios</b><span data-pt="Organizações e números inventados. Nada de dado confidencial de empresa real." data-en="Made-up organisations and numbers. No confidential data from real companies.">Organizações e números inventados. Nada de dado confidencial de empresa real.</span></li><li class="revela"><b data-pt="Sem ferramenta paga" data-en="No paid tool">Sem ferramenta paga</b><span data-pt="O jogo ensina o raciocínio de BI no navegador. Power BI e similares são opcionais." data-en="The game teaches BI reasoning in the browser. Power BI and the like are optional.">O jogo ensina o raciocínio de BI no navegador. Power BI e similares são opcionais.</span></li><li class="revela"><b data-pt="Sem pressa artificial" data-en="No artificial rush">Sem pressa artificial</b><span data-pt="Sem cronômetro, sem ranking obrigatório, sem perder progresso por ficar dias fora." data-en="No timer, no mandatory ranking, no lost progress for being away for days.">Sem cronômetro, sem ranking obrigatório, sem perder progresso por ficar dias fora.</span></li><li class="revela"><b data-pt="Acessível" data-en="Accessible">Acessível</b><span data-pt="Todo gráfico tem alternativa em texto, contraste conferido e feedback que não depende só de cor." data-en="Every chart has a text alternative, checked contrast and feedback that never relies on colour alone.">Todo gráfico tem alternativa em texto, contraste conferido e feedback que não depende só de cor.</span></li></ul>
-    </div>
-  </section>
-</main>
-
-<footer class="rodape">
-  <div class="wrap rodape-in">
-    <p><a class="marca" href="#inicio"><img src="img/favicon.svg" alt="" width="28" height="28"><span>Owl<b>.bi</b></span></a></p>
-    <p data-pt="Owl.bi faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho: esta ementa vem do documento de design e pode mudar." data-en="Owl.bi is part of Code Fauna, a free and open source collection of games to learn technology. The game is still being designed: this syllabus comes from the design document and may change.">Owl.bi faz parte da Code Fauna, uma coleção gratuita e open source de jogos para aprender tecnologia. O jogo ainda está em desenho: esta ementa vem do documento de design e pode mudar.</p>
-    <p class="links"><a href="/code-fauna/"><span data-pt="Todos os jogos da Code Fauna" data-en="All Code Fauna games">Todos os jogos da Code Fauna</span></a><a href="https://github.com/YUCAVALCANTE/code-fauna/blob/main/docs/gdd/owl-bi.md"><span data-pt="Documento de design (GDD)" data-en="Design document (GDD)">Documento de design (GDD)</span></a><a href="/code-fauna/privacidade/"><span data-pt="Privacidade" data-en="Privacy">Privacidade</span></a><a href="/code-fauna/termos/"><span data-pt="Termos de uso" data-en="Terms of use">Termos de uso</span></a></p>
-    <p class="licenca" data-pt="Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0." data-en="Code under AGPL-3.0, content and art under CC BY-NC-SA 4.0.">Código sob AGPL-3.0, conteúdo e arte sob CC BY-NC-SA 4.0.</p>
+  <g class="owl-pes" fill="#E9B44C" stroke="#B9862A" stroke-width="1.4">
+    <path d="M100 214c-4 8-6 12-4 16h5l2-8 2 8h5l2-8 2 8h5c2-4 0-8-4-16z"/>
+    <path d="M140 214c4 8 6 12 4 16h-5l-2-8-2 8h-5l-2-8-2 8h-5c-2-4 0-8 4-16z"/>
+  </g>
+  <g class="owl-cabeca">
+    <g class="owl-tufo t1"><path d="M70 66C62 44 64 26 70 14C78 30 90 44 98 58Z" fill="#B9814F"/><path d="M72 56C68 42 69 30 72 22M80 56C77 46 77 38 78 32" stroke="#7A4B2A" stroke-width="2.6" stroke-linecap="round" fill="none"/></g>
+    <g class="owl-tufo t2"><path d="M170 66C178 44 176 26 170 14C162 30 150 44 142 58Z" fill="#B9814F"/><path d="M168 56C172 42 171 30 168 22M160 56C163 46 163 38 162 32" stroke="#7A4B2A" stroke-width="2.6" stroke-linecap="round" fill="none"/></g>
+    <path d="M120 38C80 38 58 60 58 90C58 120 84 140 120 140S182 120 182 90C182 60 160 38 120 38Z" fill="#B9814F"/>
+    <path d="M166 56C178 70 182 90 176 108C170 124 156 134 140 138C160 124 170 106 170 88C170 76 168 66 166 56Z" fill="#7A4B2A" opacity=".3"/>
+    <path d="M108 48l3 3 3-3M126 48l3 3 3-3M117 44l3 3 3-3M98 54l2.6 2.6 2.6-2.6M137 54l2.6 2.6 2.6-2.6" stroke="#7A4B2A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".7"/>
+    <path d="M84 50C96 42 108 40 118 40" stroke="#D29A63" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>
+    <path d="M120 66C112 54 94 52 82 60C68 70 66 92 74 106C82 120 102 126 114 118C118 116 120 112 120 112C120 112 122 116 126 118C138 126 158 120 166 106C174 92 172 70 158 60C146 52 128 54 120 66Z" fill="#7A4B2A"/>
+    <path d="M120 70C112 60 97 58 87 65C76 73 74 91 80 103C87 115 103 120 113 113C117 110 120 106 120 106C120 106 123 110 127 113C137 120 153 115 160 103C166 91 164 73 153 65C143 58 128 60 120 70Z" fill="#F6E6C4"/>
+    <g class="owl-olhos">
+      <circle cx="99" cy="88" r="17" fill="#FFF7E4"/><circle cx="141" cy="88" r="17" fill="#FFF7E4"/>
+      <g class="pupilas">
+        <circle cx="99" cy="89" r="13" fill="url(#owl-iris)"/><circle cx="141" cy="89" r="13" fill="url(#owl-iris)"/>
+        <circle cx="99" cy="90" r="7.4" fill="#1B1A26"/><circle cx="141" cy="90" r="7.4" fill="#1B1A26"/>
+        <circle cx="103.5" cy="84.5" r="3.6" fill="#fff"/><circle cx="145.5" cy="84.5" r="3.6" fill="#fff"/>
+        <circle cx="95.5" cy="94" r="1.6" fill="#fff" opacity=".8"/><circle cx="137.5" cy="94" r="1.6" fill="#fff" opacity=".8"/>
+      </g>
+      <circle cx="99" cy="88" r="17" fill="none" stroke="#5A3520" stroke-width="2.4"/><circle cx="141" cy="88" r="17" fill="none" stroke="#5A3520" stroke-width="2.4"/>
+      <g class="palpebras" fill="#B9814F"><rect class="palp" x="81" y="70" width="36" height="0" rx="4"/><rect class="palp" x="123" y="70" width="36" height="0" rx="4"/></g>
+    </g>
+    <g class="owl-sobrancelha"><path d="M80 70C88 62 102 62 112 70" stroke="#F6E6C4" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M128 70C138 62 152 62 160 70" stroke="#F6E6C4" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+    <path d="M114 104C116 100 124 100 126 104L121.5 116C121 117.5 119 117.5 118.5 116Z" fill="#4A3A2E"/>
+    <path d="M116 104.5C118 102.6 122 102.6 124 104.5" stroke="#8A7563" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <ellipse cx="82" cy="110" rx="7" ry="4" fill="#E9967A" opacity=".45"/><ellipse cx="158" cy="110" rx="7" ry="4" fill="#E9967A" opacity=".45"/>
+  </g>
+</g></symbol>
+    <symbol id="retrato-owl" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="#22305A" stroke="#E6B347" stroke-width="2.5"/><clipPath id="corte-retrato-owl"><circle cx="60" cy="60" r="55.5"/></clipPath><g clip-path="url(#corte-retrato-owl)"><svg x="4" y="6" width="112" height="112" viewBox="52 16 136 136"><use href="#owl" width="240" height="240"/></svg></g></symbol>
+    <symbol id="retrato-lia" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="#2B2550" stroke="#9C8BD0" stroke-width="2.5"/><clipPath id="corte-retrato-lia"><circle cx="60" cy="60" r="55.5"/></clipPath><g clip-path="url(#corte-retrato-lia)"><svg x="4" y="8" width="112" height="112" viewBox="0 0 120 120"><g class="lia">
+  <path d="M10 92C14 70 26 64 40 72C36 60 44 52 52 60L60 98L68 60C76 52 84 60 80 72C94 64 106 70 110 92C100 86 92 90 88 98C82 92 74 94 70 102H50C46 94 38 92 32 98C28 90 20 86 10 92Z" fill="#5B4B86"/>
+  <path d="M40 72L48 96M80 72L72 96" stroke="#3E3266" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M36 50L30 16L56 38Z" fill="#7A69A8"/><path d="M39 44L36 25L50 38Z" fill="#E9A3B8"/>
+  <path d="M84 50L90 16L64 38Z" fill="#7A69A8"/><path d="M81 44L84 25L70 38Z" fill="#E9A3B8"/>
+  <ellipse cx="60" cy="62" rx="28" ry="26" fill="#7A69A8"/>
+  <ellipse cx="60" cy="72" rx="16" ry="11" fill="#C9BCE6"/>
+  <circle cx="49" cy="58" r="8" fill="#fff"/><circle cx="71" cy="58" r="8" fill="#fff"/>
+  <circle cx="50" cy="59.5" r="5" fill="#1B1A26"/><circle cx="72" cy="59.5" r="5" fill="#1B1A26"/>
+  <circle cx="52" cy="57" r="1.8" fill="#fff"/><circle cx="74" cy="57" r="1.8" fill="#fff"/>
+  <path d="M56 70Q60 74 64 70" stroke="#1B1A26" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M57.5 71.5l1 3 1.5-3M60.5 71.5l1.5 3 1-3" fill="#fff"/>
+  <ellipse cx="42" cy="68" rx="5" ry="3" fill="#E9A3B8" opacity=".75"/><ellipse cx="78" cy="68" rx="5" ry="3" fill="#E9A3B8" opacity=".75"/>
+  <rect x="78" y="86" width="26" height="20" rx="3" fill="#F4EAD6" stroke="#1B1A26" stroke-width="1.6"/>
+  <path d="M83 101v-4M89 101v-7M95 101v-10M100 101v-6" stroke="#6CC3D5" stroke-width="3" stroke-linecap="round"/>
+</g></svg></g></symbol>
+    <symbol id="retrato-otavio" viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="#26324A" stroke="#D9906B" stroke-width="2.5"/><clipPath id="corte-retrato-otavio"><circle cx="60" cy="60" r="55.5"/></clipPath><g clip-path="url(#corte-retrato-otavio)"><svg x="4" y="8" width="112" height="112" viewBox="0 0 120 120"><g class="otavio">
+  <path d="M30 112C30 96 42 86 60 86S90 96 90 112Z" fill="#3A4466"/>
+  <path d="M52 88L60 104L68 88Z" fill="#F4EAD6"/><path d="M57 92L60 108L63 92Z" fill="#D9906B"/>
+  <path d="M22 86C22 60 40 46 60 46S98 60 98 86Z" fill="#7C8A4A"/>
+  <path d="M60 50L72 58V72L60 80L48 72V58Z M34 64L46 60L48 72L40 82L28 80Z M86 64L74 60L72 72L80 82L92 80Z" fill="#A3AE63" stroke="#56612E" stroke-width="2"/>
+  <path d="M50 52C50 60 54 66 60 66S70 60 70 52Z" fill="#8F9A5C"/>
+  <path d="M53 58Q60 61 67 58M54 62Q60 64.5 66 62" stroke="#6B7540" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <path d="M40 40C40 26 49 20 60 20S80 26 80 40C80 50 72 56 60 56S40 50 40 40Z" fill="#A4AE6E"/>
+  <path d="M52 25l3 2.5M60 23v3.2M68 25l-3 2.5M47 30l3 1.5M73 30l-3 1.5" stroke="#6B7540" stroke-width="1.8" stroke-linecap="round"/>
+  <g fill="none" stroke="#1B1A26" stroke-width="2.2"><circle cx="52" cy="40" r="6"/><circle cx="68" cy="40" r="6"/><path d="M58 40h4"/></g>
+  <circle cx="52" cy="41" r="2.2" fill="#1B1A26"/><circle cx="68" cy="41" r="2.2" fill="#1B1A26"/>
+  <path d="M50 49Q60 53 70 49" stroke="#1B1A26" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <ellipse cx="45" cy="46" rx="3.6" ry="2.2" fill="#E9967A" opacity=".5"/><ellipse cx="75" cy="46" rx="3.6" ry="2.2" fill="#E9967A" opacity=".5"/>
+</g></svg></g></symbol>
+    <symbol id="g01" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/><path d="M16 2v4M16 26v4M2 16h4M26 16h4"/></g></symbol>
+    <symbol id="g02" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="20" rx="2"/><path d="M4 12h24M4 19h24M13 6v20"/><path d="M18 15.5h6" stroke-width="3"/></g></symbol>
+    <symbol id="g03" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="3.4" fill="currentColor"/><circle cx="16" cy="4.5" r="2"/><circle cx="27" cy="12" r="2"/><circle cx="23" cy="26" r="2"/><circle cx="9" cy="26" r="2"/><circle cx="5" cy="12" r="2"/><path d="M16 12.6V6.5M19.2 15l5.9-2.3M18 18.8l3.9 5.4M14 18.8l-3.9 5.4M12.8 15L6.9 12.7"/></g></symbol>
+    <symbol id="g04" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6H8l9 10-9 10h16"/></g></symbol>
+    <symbol id="g05" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="24" height="22" rx="2"/><path d="M4 12h24M10 3v6M22 3v6"/><path d="M9 17h3M15 17h3M21 17h3M9 22h3M15 22h3" /></g></symbol>
+    <symbol id="g06" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22" rx="2"/><path d="M8 22v-5M13 22v-9M18 22v-7"/><circle cx="24" cy="12" r="3"/></g></symbol>
+    <symbol id="g07" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 24c4 0 4-16 8-16s2 8 6 8 3-8 8-8"/><path d="M4 28h24"/></g></symbol>
+    <symbol id="g08" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 26V12h6v14M13 26V6h6v20M22 26V16h6v10"/></g></symbol>
+    <symbol id="g09" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24l7-6 6 4 11-12"/><path d="M17 22l11-6" stroke-dasharray="2 3"/><path d="M28 10v6h-6"/></g></symbol>
+    <symbol id="g10" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h20v14H14l-6 6v-6H6z"/><path d="M10 11h12M10 15h8"/></g></symbol>
+    <symbol id="g11" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 7-8"/></g></symbol>
+    <symbol id="g12" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L16 21.6l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z"/></g></symbol>
+    <symbol id="icone-app" viewBox="0 0 64 64"><defs><radialGradient id="owl-iris" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFD27A"/><stop offset=".55" stop-color="#F2A33A"/><stop offset="1" stop-color="#D9701C"/></radialGradient></defs>
+<rect width="64" height="64" rx="14" fill="#121829"/>
+<circle cx="50" cy="12" r="1.2" fill="#F4EAD6"/><circle cx="10" cy="16" r="1" fill="#F4EAD6" opacity=".7"/><circle cx="56" cy="30" r=".9" fill="#F4EAD6" opacity=".6"/>
+<path d="M10 56V46M16 56V40M48 56V42M54 56V36" stroke="#E6B347" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+<svg x="6" y="4" width="52" height="52" viewBox="56 10 128 128"><g class="owl-icone">
+  <ellipse class="sombra-chao" cx="120" cy="229" rx="70" ry="6" fill="#1B1A26" opacity=".28"/>
+  <g class="owl-corpo">
+    <g class="owl-asa a1">
+      <path d="M78 128C56 140 50 178 62 208C68 220 82 222 90 212C84 190 84 160 92 136Z" fill="#7A4B2A"/>
+      <path d="M74 150C68 168 68 190 74 206M82 140C76 160 76 186 82 210" stroke="#5A3520" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
+      <path d="M64 176l10 2M63 190l11 1M66 203l10-1" stroke="#D29A63" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    </g>
+    <g class="owl-asa a2">
+      <path d="M162 128C184 140 190 178 178 208C172 220 158 222 150 212C156 190 156 160 148 136Z" fill="#7A4B2A"/>
+      <path d="M166 150C172 168 172 190 166 206M158 140C164 160 164 186 158 210" stroke="#5A3520" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
+      <path d="M176 176l-10 2M177 190l-11 1M174 203l-10-1" stroke="#D29A63" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    </g>
+    <path d="M120 112C86 112 72 146 74 178C76 206 94 222 120 222S164 206 166 178C168 146 154 112 120 112Z" fill="#B9814F"/>
+    <path d="M150 124C162 140 168 162 164 184C160 204 148 216 130 220C150 206 158 186 158 164C158 150 155 136 150 124Z" fill="#7A4B2A" opacity=".35"/>
+    <path d="M84 150q5 4 10 0M80 166q5 4 10 0M82 184q5 4 10 0M146 150q5 4 10 0M150 166q5 4 10 0M148 184q5 4 10 0" stroke="#7A4B2A" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/>
+    <path d="M120 136C98 136 90 160 92 184C94 204 104 214 120 214S146 204 148 184C150 160 142 136 120 136Z" fill="#F1DDB6"/>
+    <path d="M103 150q5 4.5 10 0M127 150q5 4.5 10 0M94 163q5 4.5 10 0M115 163q5 4.5 10 0M136 163q5 4.5 10 0M101 176q5 4.5 10 0M123 176q5 4.5 10 0M93 189q5 4.5 10 0M115 189q5 4.5 10 0M137 189q5 4.5 10 0M104 201q5 4.5 10 0M126 201q5 4.5 10 0" stroke="#7A4B2A" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".75"/>
+    <g class="owl-lenco">
+      <path d="M88 130C104 142 136 142 152 130L150 142C134 152 106 152 90 142Z" fill="#24396A"/>
+      <path d="M110 146L104 168L118 158Z M130 146L136 168L122 158Z" fill="#24396A"/>
+      <path d="M120 140l3.2 6.6 7.2.9-5.3 5 1.4 7.1-6.5-3.5-6.5 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="#E6B347" stroke="#B9862A" stroke-width="1.2" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g class="owl-pes" fill="#E9B44C" stroke="#B9862A" stroke-width="1.4">
+    <path d="M100 214c-4 8-6 12-4 16h5l2-8 2 8h5l2-8 2 8h5c2-4 0-8-4-16z"/>
+    <path d="M140 214c4 8 6 12 4 16h-5l-2-8-2 8h-5l-2-8-2 8h-5c-2-4 0-8 4-16z"/>
+  </g>
+  <g class="owl-cabeca">
+    <g class="owl-tufo t1"><path d="M70 66C62 44 64 26 70 14C78 30 90 44 98 58Z" fill="#B9814F"/><path d="M72 56C68 42 69 30 72 22M80 56C77 46 77 38 78 32" stroke="#7A4B2A" stroke-width="2.6" stroke-linecap="round" fill="none"/></g>
+    <g class="owl-tufo t2"><path d="M170 66C178 44 176 26 170 14C162 30 150 44 142 58Z" fill="#B9814F"/><path d="M168 56C172 42 171 30 168 22M160 56C163 46 163 38 162 32" stroke="#7A4B2A" stroke-width="2.6" stroke-linecap="round" fill="none"/></g>
+    <path d="M120 38C80 38 58 60 58 90C58 120 84 140 120 140S182 120 182 90C182 60 160 38 120 38Z" fill="#B9814F"/>
+    <path d="M166 56C178 70 182 90 176 108C170 124 156 134 140 138C160 124 170 106 170 88C170 76 168 66 166 56Z" fill="#7A4B2A" opacity=".3"/>
+    <path d="M108 48l3 3 3-3M126 48l3 3 3-3M117 44l3 3 3-3M98 54l2.6 2.6 2.6-2.6M137 54l2.6 2.6 2.6-2.6" stroke="#7A4B2A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".7"/>
+    <path d="M84 50C96 42 108 40 118 40" stroke="#D29A63" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>
+    <path d="M120 66C112 54 94 52 82 60C68 70 66 92 74 106C82 120 102 126 114 118C118 116 120 112 120 112C120 112 122 116 126 118C138 126 158 120 166 106C174 92 172 70 158 60C146 52 128 54 120 66Z" fill="#7A4B2A"/>
+    <path d="M120 70C112 60 97 58 87 65C76 73 74 91 80 103C87 115 103 120 113 113C117 110 120 106 120 106C120 106 123 110 127 113C137 120 153 115 160 103C166 91 164 73 153 65C143 58 128 60 120 70Z" fill="#F6E6C4"/>
+    <g class="owl-olhos">
+      <circle cx="99" cy="88" r="17" fill="#FFF7E4"/><circle cx="141" cy="88" r="17" fill="#FFF7E4"/>
+      <g class="pupilas">
+        <circle cx="99" cy="89" r="13" fill="url(#owl-iris)"/><circle cx="141" cy="89" r="13" fill="url(#owl-iris)"/>
+        <circle cx="99" cy="90" r="7.4" fill="#1B1A26"/><circle cx="141" cy="90" r="7.4" fill="#1B1A26"/>
+        <circle cx="103.5" cy="84.5" r="3.6" fill="#fff"/><circle cx="145.5" cy="84.5" r="3.6" fill="#fff"/>
+        <circle cx="95.5" cy="94" r="1.6" fill="#fff" opacity=".8"/><circle cx="137.5" cy="94" r="1.6" fill="#fff" opacity=".8"/>
+      </g>
+      <circle cx="99" cy="88" r="17" fill="none" stroke="#5A3520" stroke-width="2.4"/><circle cx="141" cy="88" r="17" fill="none" stroke="#5A3520" stroke-width="2.4"/>
+      <g class="palpebras" fill="#B9814F"><rect class="palp" x="81" y="70" width="36" height="0" rx="4"/><rect class="palp" x="123" y="70" width="36" height="0" rx="4"/></g>
+    </g>
+    <g class="owl-sobrancelha"><path d="M80 70C88 62 102 62 112 70" stroke="#F6E6C4" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M128 70C138 62 152 62 160 70" stroke="#F6E6C4" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+    <path d="M114 104C116 100 124 100 126 104L121.5 116C121 117.5 119 117.5 118.5 116Z" fill="#4A3A2E"/>
+    <path d="M116 104.5C118 102.6 122 102.6 124 104.5" stroke="#8A7563" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <ellipse cx="82" cy="110" rx="7" ry="4" fill="#E9967A" opacity=".45"/><ellipse cx="158" cy="110" rx="7" ry="4" fill="#E9967A" opacity=".45"/>
+  </g>
+</g></svg>
+</symbol>
+</defs></svg>
+<template id="tpl-owl"><svg viewBox="0 0 240 240"><g class="owl" id="v">
+  <ellipse class="sombra-chao" cx="120" cy="229" rx="70" ry="6" fill="#1B1A26" opacity=".28"/>
+  <g class="owl-corpo">
+    <g class="owl-asa a1">
+      <path d="M78 128C56 140 50 178 62 208C68 220 82 222 90 212C84 190 84 160 92 136Z" fill="#7A4B2A"/>
+      <path d="M74 150C68 168 68 190 74 206M82 140C76 160 76 186 82 210" stroke="#5A3520" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
+      <path d="M64 176l10 2M63 190l11 1M66 203l10-1" stroke="#D29A63" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    </g>
+    <g class="owl-asa a2">
+      <path d="M162 128C184 140 190 178 178 208C172 220 158 222 150 212C156 190 156 160 148 136Z" fill="#7A4B2A"/>
+      <path d="M166 150C172 168 172 190 166 206M158 140C164 160 164 186 158 210" stroke="#5A3520" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
+      <path d="M176 176l-10 2M177 190l-11 1M174 203l-10-1" stroke="#D29A63" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    </g>
+    <path d="M120 112C86 112 72 146 74 178C76 206 94 222 120 222S164 206 166 178C168 146 154 112 120 112Z" fill="#B9814F"/>
+    <path d="M150 124C162 140 168 162 164 184C160 204 148 216 130 220C150 206 158 186 158 164C158 150 155 136 150 124Z" fill="#7A4B2A" opacity=".35"/>
+    <path d="M84 150q5 4 10 0M80 166q5 4 10 0M82 184q5 4 10 0M146 150q5 4 10 0M150 166q5 4 10 0M148 184q5 4 10 0" stroke="#7A4B2A" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/>
+    <path d="M120 136C98 136 90 160 92 184C94 204 104 214 120 214S146 204 148 184C150 160 142 136 120 136Z" fill="#F1DDB6"/>
+    <path d="M103 150q5 4.5 10 0M127 150q5 4.5 10 0M94 163q5 4.5 10 0M115 163q5 4.5 10 0M136 163q5 4.5 10 0M101 176q5 4.5 10 0M123 176q5 4.5 10 0M93 189q5 4.5 10 0M115 189q5 4.5 10 0M137 189q5 4.5 10 0M104 201q5 4.5 10 0M126 201q5 4.5 10 0" stroke="#7A4B2A" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".75"/>
+    <g class="owl-lenco">
+      <path d="M88 130C104 142 136 142 152 130L150 142C134 152 106 152 90 142Z" fill="#24396A"/>
+      <path d="M110 146L104 168L118 158Z M130 146L136 168L122 158Z" fill="#24396A"/>
+      <path d="M120 140l3.2 6.6 7.2.9-5.3 5 1.4 7.1-6.5-3.5-6.5 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="#E6B347" stroke="#B9862A" stroke-width="1.2" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g class="owl-pes" fill="#E9B44C" stroke="#B9862A" stroke-width="1.4">
+    <path d="M100 214c-4 8-6 12-4 16h5l2-8 2 8h5l2-8 2 8h5c2-4 0-8-4-16z"/>
+    <path d="M140 214c4 8 6 12 4 16h-5l-2-8-2 8h-5l-2-8-2 8h-5c-2-4 0-8 4-16z"/>
+  </g>
+  <g class="owl-cabeca">
+    <g class="owl-tufo t1"><path d="M70 66C62 44 64 26 70 14C78 30 90 44 98 58Z" fill="#B9814F"/><path d="M72 56C68 42 69 30 72 22M80 56C77 46 77 38 78 32" stroke="#7A4B2A" stroke-width="2.6" stroke-linecap="round" fill="none"/></g>
+    <g class="owl-tufo t2"><path d="M170 66C178 44 176 26 170 14C162 30 150 44 142 58Z" fill="#B9814F"/><path d="M168 56C172 42 171 30 168 22M160 56C163 46 163 38 162 32" stroke="#7A4B2A" stroke-width="2.6" stroke-linecap="round" fill="none"/></g>
+    <path d="M120 38C80 38 58 60 58 90C58 120 84 140 120 140S182 120 182 90C182 60 160 38 120 38Z" fill="#B9814F"/>
+    <path d="M166 56C178 70 182 90 176 108C170 124 156 134 140 138C160 124 170 106 170 88C170 76 168 66 166 56Z" fill="#7A4B2A" opacity=".3"/>
+    <path d="M108 48l3 3 3-3M126 48l3 3 3-3M117 44l3 3 3-3M98 54l2.6 2.6 2.6-2.6M137 54l2.6 2.6 2.6-2.6" stroke="#7A4B2A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".7"/>
+    <path d="M84 50C96 42 108 40 118 40" stroke="#D29A63" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>
+    <path d="M120 66C112 54 94 52 82 60C68 70 66 92 74 106C82 120 102 126 114 118C118 116 120 112 120 112C120 112 122 116 126 118C138 126 158 120 166 106C174 92 172 70 158 60C146 52 128 54 120 66Z" fill="#7A4B2A"/>
+    <path d="M120 70C112 60 97 58 87 65C76 73 74 91 80 103C87 115 103 120 113 113C117 110 120 106 120 106C120 106 123 110 127 113C137 120 153 115 160 103C166 91 164 73 153 65C143 58 128 60 120 70Z" fill="#F6E6C4"/>
+    <g class="owl-olhos">
+      <circle cx="99" cy="88" r="17" fill="#FFF7E4"/><circle cx="141" cy="88" r="17" fill="#FFF7E4"/>
+      <g class="pupilas">
+        <circle cx="99" cy="89" r="13" fill="url(#owl-iris)"/><circle cx="141" cy="89" r="13" fill="url(#owl-iris)"/>
+        <circle cx="99" cy="90" r="7.4" fill="#1B1A26"/><circle cx="141" cy="90" r="7.4" fill="#1B1A26"/>
+        <circle cx="103.5" cy="84.5" r="3.6" fill="#fff"/><circle cx="145.5" cy="84.5" r="3.6" fill="#fff"/>
+        <circle cx="95.5" cy="94" r="1.6" fill="#fff" opacity=".8"/><circle cx="137.5" cy="94" r="1.6" fill="#fff" opacity=".8"/>
+      </g>
+      <circle cx="99" cy="88" r="17" fill="none" stroke="#5A3520" stroke-width="2.4"/><circle cx="141" cy="88" r="17" fill="none" stroke="#5A3520" stroke-width="2.4"/>
+      <g class="palpebras" fill="#B9814F"><rect class="palp" x="81" y="70" width="36" height="0" rx="4"/><rect class="palp" x="123" y="70" width="36" height="0" rx="4"/></g>
+    </g>
+    <g class="owl-sobrancelha"><path d="M80 70C88 62 102 62 112 70" stroke="#F6E6C4" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M128 70C138 62 152 62 160 70" stroke="#F6E6C4" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+    <path d="M114 104C116 100 124 100 126 104L121.5 116C121 117.5 119 117.5 118.5 116Z" fill="#4A3A2E"/>
+    <path d="M116 104.5C118 102.6 122 102.6 124 104.5" stroke="#8A7563" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <ellipse cx="82" cy="110" rx="7" ry="4" fill="#E9967A" opacity=".45"/><ellipse cx="158" cy="110" rx="7" ry="4" fill="#E9967A" opacity=".45"/>
+  </g>
+</g></svg></template>
+<header id="topo" class="topo"></header>
+<main id="app" tabindex="-1">
+  <div class="envelope carregando">
+    <h1>Owl.bi: curso de Business Intelligence grátis, jogando</h1>
+    <p>Aprenda BI e modelagem de dados no Observatório Mercúrio, com a coruja Owl: transformar um pedido vago numa pergunta de negócio, separar métrica de vaidade de indicador, montar a árvore de métricas, achar a chave de uma tabela, caçar duplicatas, desenhar o modelo estrela (fato no centro, dimensões em volta) e escrever medidas que continuam certas em qualquer filtro. Gratuito, open source, em português e inglês, e serve para Power BI, Looker e Tableau. Abrindo o observatório…</p>
+    <h2>Para quem é</h2>
+    <p>Para quem usa planilhas e quer começar em BI, ou já monta painéis e quer entender modelagem de verdade. A primeira lição leva dois minutos e não pede nenhum conhecimento antes.</p>
+    <h2>Os 12 mundos</h2>
+    <ol>
+      <li><strong>Mundo 01 · Pergunta</strong>: Pergunta de negócio e árvore de métricas</li>
+      <li><strong>Mundo 02 · Dados</strong>: Grão, chaves, qualidade e contexto</li>
+      <li><strong>Mundo 03 · Modelo</strong>: Fatos, dimensões e esquema estrela</li>
+      <li><strong>Mundo 04 · Medidas</strong>: Soma, razões, distintos e contexto de filtro</li>
+      <li>Mundo 05 · Tempo (em breve): Calendário, YTD, MoM e YoY</li>
+      <li>Mundo 06 · Painel (em breve): Visualização, hierarquia e acessibilidade</li>
+      <li>Mundo 07 · DAX (em breve): Medidas, contexto de linha e de filtro, CALCULATE</li>
+      <li>Mundo 08 · Fatores (em breve): Volume, preço, mix e decomposição</li>
+      <li>Mundo 09 · Previsão (em breve): Linha de base, cenários e erro</li>
+      <li>Mundo 10 · História (em breve): Storytelling, segmentação e recomendações</li>
+      <li>Mundo 11 · Governança (em breve): Dicionário, segurança, linhagem e qualidade</li>
+      <li>Mundo 12 · Inteligência (em breve): Caso empresarial integrador</li>
+    </ol>
+    <h2>Aulas abertas</h2>
+    <ul>
+      <li><a href="aulas/pergunta-de-negocio-business-intelligence/">Pergunta de negócio em BI</a></li>
+      <li><a href="aulas/metrica-de-vaidade-vs-metrica-acionavel/">Métrica de vaidade vs. métrica acionável</a></li>
+      <li><a href="aulas/arvore-de-metricas-kpi/">Árvore de métricas</a></li>
+      <li><a href="aulas/objetivo-mensuravel-meta-kpi/">Como escrever um objetivo mensurável com KPI e meta (aula grátis)</a></li>
+      <li><a href="aulas/grao-da-tabela-granularidade-dados/">Grão da tabela (granularidade)</a></li>
+      <li><a href="aulas/chave-primaria-o-que-e/">O que é chave primária</a></li>
+      <li><a href="aulas/dados-duplicados-como-encontrar/">Dados duplicados</a></li>
+      <li><a href="aulas/qualidade-de-dados-problemas-comuns/">Qualidade de dados</a></li>
+      <li><a href="aulas/tabela-fato-e-dimensao/">Tabela fato e tabela dimensão</a></li>
+      <li><a href="aulas/esquema-estrela-star-schema-power-bi/">Esquema estrela (star schema) no Power BI</a></li>
+      <li><a href="aulas/relacionamento-um-para-muitos-power-bi/">Relacionamento um para muitos e direção do filtro (aula grátis)</a></li>
+      <li><a href="aulas/por-que-usar-esquema-estrela-tabela-unica/">Esquema estrela ou tabela única? Por que modelar (aula grátis)</a></li>
+      <li><a href="aulas/medidas-power-bi-soma-contagem/">Medidas no Power BI</a></li>
+      <li><a href="aulas/media-ponderada-preco-medio-kpi/">Preço médio certo</a></li>
+      <li><a href="aulas/contagem-distinta-distinctcount-ticket-medio/">Contagem distinta (DISTINCTCOUNT) e ticket médio certo (aula grátis)</a></li>
+      <li><a href="aulas/contexto-de-filtro-dax-power-bi/">Contexto de filtro no DAX e no Power BI, explicado do zero (aula grátis)</a></li>
+    </ul>
+    <p><a href="ementa/">Ver a ementa completa / See the full syllabus</a></p>
+    <noscript><p>O jogo precisa de JavaScript ligado. / The game needs JavaScript enabled.</p></noscript>
   </div>
-</footer>
-<script src="js/site.js?v=1"></script>
+</main>
+<div id="anuncio" class="visualmente-oculto" aria-live="polite"></div>
+<script type="module" src="js/jogo/app.js"></script>
 </body>
 </html>

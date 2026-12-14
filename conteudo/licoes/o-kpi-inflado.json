@@ -1,0 +1,435 @@
+{
+ "id": "o-kpi-inflado",
+ "mundo": "04",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "O KPI inflado",
+  "en": "The inflated KPI"
+ },
+ "seo": {
+  "slug": "media-ponderada-preco-medio-kpi",
+  "titulo": {
+   "pt": "Preço médio certo: média ponderada vs. média simples (aula grátis)",
+   "en": "The right average price: weighted vs. simple average (free lesson)"
+  },
+  "descricao": {
+   "pt": "Loja A vende 100 a R$ 10, loja B vende 50 a R$ 20: o preço médio é R$ 13,33, não R$ 15. Aprenda média ponderada e razões em BI, com exercícios grátis.",
+   "en": "Store A sells 100 at $10, store B sells 50 at $20: the average price is $13.33, not $15. Learn weighted averages and ratios in BI, with free exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Caso clássico do observatório. **Loja A** vendeu 100 unidades a R$ 10. **Loja B** vendeu 50 unidades a R$ 20. O painel diz: preço médio **R$ 15**. Ele calculou a média dos dois preços.",
+    "en": "A classic observatory case. **Store A** sold 100 units at $10. **Store B** sold 50 units at $20. The dashboard says: average price **$15**. It averaged the two prices."
+   },
+   "titulo": {
+    "pt": "O painel que exagerou",
+    "en": "The dashboard that exaggerated"
+   },
+   "bancada": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Lojas",
+     "en": "Stores"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     },
+     {
+      "id": "receita",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Loja A",
+       "en": "Store A"
+      },
+      100,
+      10,
+      1000
+     ],
+     [
+      {
+       "pt": "Loja B",
+       "en": "Store B"
+      },
+      50,
+      20,
+      1000
+     ]
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "Mas a loja A vendeu o dobro de unidades! O preço médio **por unidade** é a receita total dividida pelas unidades: R$ 2.000 ÷ 150 = **R$ 13,33**. É a **média ponderada**: cada preço pesa pelo que vendeu.",
+    "en": "But store A sold twice as many units! The average price **per unit** is total revenue divided by units: $2,000 ÷ 150 = **$13.33**. It's the **weighted average**: each price weighs by how much it sold."
+   },
+   "titulo": {
+    "pt": "Cada preço com o seu peso",
+    "en": "Each price with its weight"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Média ponderada",
+     "en": "Weighted average"
+    },
+    "def": {
+     "pt": "Média em que cada valor pesa pela sua quantidade. Em BI: soma do numerador ÷ soma do denominador.",
+     "en": "An average where each value weighs by its quantity. In BI: sum of numerator ÷ sum of denominator."
+    }
+   },
+   "formula": {
+    "pt": "Preço médio = DIVIDIR(SOMA(Lojas[Receita]); SOMA(Lojas[Unidades]))",
+    "en": "Average price = DIVIDE(SUM(Stores[Revenue]), SUM(Stores[Units]))"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual é a **receita total** das duas lojas?",
+    "en": "What is the **total revenue** of both stores?"
+   },
+   "valor": 2000,
+   "tol": 0,
+   "erros": [],
+   "pistas": [
+    {
+     "pt": "Receita de cada loja = unidades × preço.",
+     "en": "Each store's revenue = units × price."
+    },
+    {
+     "pt": "A: 100 × 10. B: 50 × 20.",
+     "en": "A: 100 × 10. B: 50 × 20."
+    },
+    {
+     "pt": "Demonstração: 1.000 + 1.000 = **2.000**.",
+     "en": "Walkthrough: 1,000 + 1,000 = **2,000**."
+    }
+   ],
+   "explicacao": {
+    "pt": "R$ 2.000 de receita, em 150 unidades.",
+    "en": "$2,000 in revenue, across 150 units."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Lojas",
+     "en": "Stores"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     },
+     {
+      "id": "receita",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Loja A",
+       "en": "Store A"
+      },
+      100,
+      10,
+      1000
+     ],
+     [
+      {
+       "pt": "Loja B",
+       "en": "Store B"
+      },
+      50,
+      20,
+      1000
+     ]
+    ]
+   },
+   "id": "o-kpi-inflado.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual é o **preço médio por unidade**? (Use duas casas decimais.)",
+    "en": "What is the **average price per unit**? (Use two decimal places.)"
+   },
+   "valor": 13.33,
+   "tol": 0.01,
+   "erros": [
+    {
+     "valor": 15,
+     "fb": {
+      "pt": "Essa é a média simples dos preços. Cada loja vendeu quantidades diferentes: divida a receita total pelas unidades.",
+      "en": "That's the simple average of the prices. The stores sold different amounts: divide total revenue by units."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Preço médio por unidade = receita total ÷ unidades totais.",
+     "en": "Average price per unit = total revenue ÷ total units."
+    },
+    {
+     "pt": "2.000 ÷ 150.",
+     "en": "2,000 ÷ 150."
+    },
+    {
+     "pt": "Demonstração: 2.000 ÷ 150 = **13,33**. A média simples (10 + 20) ÷ 2 = 15 ignora que a loja A vendeu o dobro.",
+     "en": "Walkthrough: 2,000 ÷ 150 = **13.33**. The simple average (10 + 20) ÷ 2 = 15 ignores that store A sold twice as much."
+    }
+   ],
+   "explicacao": {
+    "pt": "R$ 13,33, não R$ 15: o painel inflava o preço em 12,5%.",
+    "en": "$13.33, not $15: the dashboard inflated the price by 12.5%."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Lojas",
+     "en": "Stores"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     },
+     {
+      "id": "receita",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Loja A",
+       "en": "Store A"
+      },
+      100,
+      10,
+      1000
+     ],
+     [
+      {
+       "pt": "Loja B",
+       "en": "Store B"
+      },
+      50,
+      20,
+      1000
+     ]
+    ]
+   },
+   "id": "o-kpi-inflado.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Conserte a medida do painel. Ela usa **MÉDIA(Preço)**: veja que ela até acerta com cada loja filtrada, e erra no total. Faça a razão certa.",
+    "en": "Fix the dashboard measure. It uses **AVERAGE(Price)**: notice it's even right with each store filtered, and wrong in the total. Build the right ratio."
+   },
+   "bancada": {
+    "tipo": "medida",
+    "tabela": {
+     "pt": "Lojas",
+     "en": "Stores"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     },
+     {
+      "id": "receita",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Loja A",
+       "en": "Store A"
+      },
+      100,
+      10,
+      1000
+     ],
+     [
+      {
+       "pt": "Loja B",
+       "en": "Store B"
+      },
+      50,
+      20,
+      1000
+     ]
+    ],
+    "alvo": {
+     "div": [
+      {
+       "f": "SOMA",
+       "c": "receita"
+      },
+      {
+       "f": "SOMA",
+       "c": "un"
+      }
+     ]
+    },
+    "nome": {
+     "pt": "Preço médio",
+     "en": "Average price"
+    },
+    "inicial": {
+     "f": "MEDIA",
+     "c": "preco"
+    },
+    "funcoes": [
+     "SOMA",
+     "MEDIA"
+    ],
+    "filtro": "loja",
+    "razao": true,
+    "ok": {
+     "pt": "DIVIDIR(SOMA(Receita); SOMA(Unidades)): R$ 13,33 no total e o preço certo em cada loja.",
+     "en": "DIVIDE(SUM(Revenue), SUM(Units)): $13.33 in total and the right price in each store."
+    },
+    "fb": {
+     "pt": "Use “Dividir por outra medida”: SOMA da Receita no numerador e SOMA das Unidades no denominador.",
+     "en": "Use “Divide by another measure”: SUM of Revenue on top and SUM of Units at the bottom."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "O total precisa pesar cada loja pelas unidades.",
+     "en": "The total has to weigh each store by its units."
+    },
+    {
+     "pt": "Toque em “Dividir por outra medida”.",
+     "en": "Tap “Divide by another measure”."
+    },
+    {
+     "pt": "Demonstração: numerador **SOMA(Receita)**, denominador **SOMA(Unidades)** = 2.000 ÷ 150 = 13,33.",
+     "en": "Walkthrough: numerator **SUM(Revenue)**, denominator **SUM(Units)** = 2,000 ÷ 150 = 13.33."
+    }
+   ],
+   "explicacao": {
+    "pt": "Razão em BI: some o de cima, some o de baixo, depois divida. Nunca tire a média de médias.",
+    "en": "Ratios in BI: add the top, add the bottom, then divide. Never average averages."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Com o filtro só na **Loja A**, a medida MÉDIA(Preço) mostra…",
+     "en": "With the filter on **Store A** only, the AVERAGE(Price) measure shows…"
+    },
+    "opcoes": [
+     {
+      "pt": "R$ 10, o preço certo da loja A",
+      "en": "$10, store A's right price"
+     },
+     {
+      "pt": "R$ 15",
+      "en": "$15"
+     },
+     {
+      "pt": "R$ 13,33",
+      "en": "$13.33"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "Com uma loja só, média e média ponderada coincidem. O erro só aparece no total: por isso ele engana tanto.",
+     "en": "With a single store, average and weighted average match. The error only shows in the total: that's why it fools people so well."
+    }
+   },
+   "id": "o-kpi-inflado.3"
+  }
+ ],
+ "diario": {
+  "pt": "Preço médio = **soma da receita ÷ soma das unidades** (R$ 13,33), não a média dos preços (R$ 15). Não tire média de médias.",
+  "en": "Average price = **sum of revenue ÷ sum of units** ($13.33), not the average of prices ($15). Don't average averages."
+ }
+}

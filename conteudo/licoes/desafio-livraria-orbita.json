@@ -1,0 +1,326 @@
+{
+ "id": "desafio-livraria-orbita",
+ "mundo": "01",
+ "tipo": "desafio",
+ "minutos": 6,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Desafio: a Livraria Órbita",
+  "en": "Challenge: Orbit Bookshop"
+ },
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Novo pedido no observatório. A Livraria Órbita escreve: “queremos mais gente lendo, façam um painel”. Qual é a melhor **pergunta de negócio**?",
+    "en": "New request at the observatory. Orbit Bookshop writes: “we want more people reading, make a dashboard”. What's the best **business question**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "O clube de leitura está trazendo leitores que voltam todo mês?",
+      "en": "Is the reading club bringing in readers who come back every month?"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Ela leva a uma decisão: manter, mudar ou ampliar o clube.",
+      "en": "It leads to a decision: keep, change or expand the club."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quantos livros existem no mundo?",
+      "en": "How many books exist in the world?"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Curioso, mas nada que a livraria possa decidir.",
+      "en": "Curious, but nothing the bookshop can decide on."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quantas pessoas curtiram a página da livraria?",
+      "en": "How many people liked the bookshop's page?"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Curtir não é ler: é métrica de vaidade.",
+      "en": "Liking isn't reading: it's a vanity metric."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual pergunta termina numa escolha da livraria?",
+     "en": "Which question ends in a choice the bookshop can make?"
+    },
+    {
+     "pt": "Ler mais tem a ver com pessoas que voltam para pegar livros.",
+     "en": "Reading more is about people who come back for books."
+    },
+    {
+     "pt": "Demonstração: **“o clube traz leitores que voltam?”** leva a manter ou mudar o clube. As outras não mudam nada.",
+     "en": "Walkthrough: **“does the club bring readers who come back?”** leads to keeping or changing the club. The others change nothing."
+    }
+   ],
+   "explicacao": {
+    "pt": "A pergunta certa já aponta para o indicador: leitores que voltam.",
+    "en": "The right question already points to the indicator: returning readers."
+   },
+   "id": "desafio-livraria-orbita.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Separe as métricas da livraria em **vaidade** e **acionáveis**.",
+    "en": "Sort the bookshop's metrics into **vanity** and **actionable**."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "vaidade",
+      "texto": {
+       "pt": "Vaidade",
+       "en": "Vanity"
+      }
+     },
+     {
+      "id": "acao",
+      "texto": {
+       "pt": "Acionável",
+       "en": "Actionable"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Livros cadastrados no acervo desde a fundação",
+       "en": "Books catalogued since the bookshop was founded"
+      },
+      "certa": "vaidade",
+      "fb": {
+       "pt": "O acervo só cresce; não diz se alguém está lendo.",
+       "en": "The catalogue only grows; it doesn't say whether anyone is reading."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Leitores que voltaram no mês (%)",
+       "en": "Readers who came back this month (%)"
+      },
+      "certa": "acao"
+     },
+     {
+      "texto": {
+       "pt": "Livros emprestados por leitor ativo, por mês",
+       "en": "Books borrowed per active reader, per month"
+      },
+      "certa": "acao"
+     },
+     {
+      "texto": {
+       "pt": "Curtidas na página",
+       "en": "Page likes"
+      },
+      "certa": "vaidade",
+      "fb": {
+       "pt": "Curtidas não emprestam livros.",
+       "en": "Likes don't borrow books."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Teste da metade em cada uma.",
+     "en": "Half test on each one."
+    },
+    {
+     "pt": "O que é acumulado, e o que é taxa por mês?",
+     "en": "What's cumulative, and what's a monthly rate?"
+    },
+    {
+     "pt": "Demonstração: **acervo** e **curtidas** são vaidade; **leitores que voltaram** e **livros por leitor** são acionáveis.",
+     "en": "Walkthrough: **catalogue** and **likes** are vanity; **returning readers** and **books per reader** are actionable."
+    }
+   ],
+   "explicacao": {
+    "pt": "Totais e curtidas impressionam; taxas por mês orientam.",
+    "en": "Totals and likes impress; monthly rates guide."
+   },
+   "id": "desafio-livraria-orbita.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a árvore de **livros emprestados por mês**. Repare que um dos galhos **soma** em vez de multiplicar.",
+    "en": "Build the tree for **books borrowed per month**. Notice that one branch **adds up** instead of multiplying."
+   },
+   "bancada": {
+    "tipo": "arvore",
+    "op": "×",
+    "raiz": {
+     "texto": {
+      "pt": "**Livros emprestados** no mês",
+      "en": "**Books borrowed** this month"
+     },
+     "filhos": [
+      {
+       "vaga": "v1",
+       "op": "+",
+       "filhos": [
+        {
+         "vaga": "v3"
+        },
+        {
+         "texto": {
+          "pt": "Leitores novos",
+          "en": "New readers"
+         }
+        }
+       ]
+      },
+      {
+       "vaga": "v2"
+      }
+     ]
+    },
+    "opcoes": [
+     {
+      "id": "ativos",
+      "texto": {
+       "pt": "Leitores ativos no mês",
+       "en": "Active readers this month"
+      }
+     },
+     {
+      "id": "porleitor",
+      "texto": {
+       "pt": "Livros por leitor",
+       "en": "Books per reader"
+      },
+      "fb": {
+       "pt": "Livros por leitor multiplica os leitores ativos.",
+       "en": "Books per reader multiplies the active readers."
+      }
+     },
+     {
+      "id": "voltaram",
+      "texto": {
+       "pt": "Leitores que voltaram",
+       "en": "Returning readers"
+      },
+      "fb": {
+       "pt": "Quem voltou soma com os novos para dar os ativos.",
+       "en": "Returning readers add to new ones to give the active readers."
+      }
+     },
+     {
+      "id": "curtidas",
+      "texto": {
+       "pt": "Curtidas na página",
+       "en": "Page likes"
+      },
+      "fb": {
+       "pt": "Curtidas não entram na conta dos empréstimos.",
+       "en": "Likes don't enter the loans maths."
+      }
+     }
+    ],
+    "solucao": {
+     "v1": "ativos",
+     "v2": "porleitor",
+     "v3": "voltaram"
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Livros emprestados = quantas pessoas × quantos livros cada uma.",
+     "en": "Books borrowed = how many people × how many books each."
+    },
+    {
+     "pt": "Leitores ativos são os que voltaram mais os novos.",
+     "en": "Active readers are the returning ones plus the new ones."
+    },
+    {
+     "pt": "Demonstração: Livros → **Leitores ativos** × **Livros por leitor**; Leitores ativos → **Leitores que voltaram** + Leitores novos.",
+     "en": "Walkthrough: Books → **Active readers** × **Books per reader**; Active readers → **Returning readers** + New readers."
+    }
+   ],
+   "explicacao": {
+    "pt": "Árvores misturam multiplicação e soma: o importante é que cada galho componha o de cima.",
+    "en": "Trees mix multiplication and addition: what matters is that each branch builds the one above."
+   },
+   "id": "desafio-livraria-orbita.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual objetivo a livraria deve assumir?",
+    "en": "Which goal should the bookshop adopt?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Aumentar os leitores que voltam de 30% para 40% do total até o fim do semestre",
+      "en": "Raise returning readers from 30% to 40% of the total by the end of the semester"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Métrica acionável, partida, meta e prazo. Perfeito.",
+      "en": "Actionable metric, start, target and deadline. Perfect."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Chegar a 10 mil curtidas",
+      "en": "Reach 10,000 likes"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Tem número, mas a métrica é de vaidade.",
+      "en": "It has a number, but the metric is vanity."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Fazer as pessoas lerem mais",
+      "en": "Get people to read more"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É o desejo, não um objetivo que se mede.",
+      "en": "That's the wish, not a goal you can measure."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Lembre das quatro peças.",
+     "en": "Remember the four pieces."
+    },
+    {
+     "pt": "A métrica também precisa ser acionável.",
+     "en": "The metric also has to be actionable."
+    },
+    {
+     "pt": "Demonstração: **leitores que voltam, de 30% para 40%, até o fim do semestre**: acionável e completo.",
+     "en": "Walkthrough: **returning readers, from 30% to 40%, by the end of the semester**: actionable and complete."
+    }
+   ],
+   "explicacao": {
+    "pt": "Pergunta, métricas acionáveis, árvore e objetivo: o briefing está pronto para virar dados.",
+    "en": "Question, actionable metrics, tree and goal: the brief is ready to become data."
+   },
+   "quem": "otavio",
+   "id": "desafio-livraria-orbita.4"
+  }
+ ],
+ "diario": {
+  "pt": "Briefing completo: pergunta de negócio → métricas acionáveis → árvore → objetivo mensurável.",
+  "en": "Complete brief: business question → actionable metrics → tree → measurable goal."
+ }
+}

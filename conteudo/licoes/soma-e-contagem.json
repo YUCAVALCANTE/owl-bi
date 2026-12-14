@@ -1,0 +1,559 @@
+{
+ "id": "soma-e-contagem",
+ "mundo": "04",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Soma e contagem",
+  "en": "Sums and counts"
+ },
+ "seo": {
+  "slug": "medidas-power-bi-soma-contagem",
+  "titulo": {
+   "pt": "Medidas no Power BI: SOMA, CONT.LINHAS e contagem (aula grátis)",
+   "en": "Power BI measures: SUM, COUNTROWS and counts (free lesson)"
+  },
+  "descricao": {
+   "pt": "Uma medida responde a uma pergunta e se recalcula a cada filtro. Pratique SOMA, CONT.LINHAS e contagem distinta num montador de medidas, grátis e do zero.",
+   "en": "A measure answers a question and recalculates with every filter. Practise SUM, COUNTROWS and distinct counts in a measure builder, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Com o modelo pronto, chegou a hora das **medidas**: cálculos com nome que respondem a uma pergunta. “Receita” é a soma da coluna Receita de Vendas, e ela se recalcula sozinha quando você filtra uma loja.",
+    "en": "With the model ready, it's time for **measures**: named calculations that answer a question. “Revenue” is the sum of the Sales Revenue column, and it recalculates by itself when you filter a store."
+   },
+   "titulo": {
+    "pt": "Um cálculo com nome",
+    "en": "A named calculation"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Medida",
+     "en": "Measure"
+    },
+    "def": {
+     "pt": "Cálculo com nome (Receita, Pedidos, Ticket médio) que se recalcula para cada filtro do painel.",
+     "en": "A named calculation (Revenue, Orders, Average order value) that recalculates for each dashboard filter."
+    }
+   },
+   "formula": {
+    "pt": "Receita = SOMA(Vendas[Receita])",
+    "en": "Revenue = SUM(Sales[Revenue])"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Três funções resolvem muita coisa: **SOMA** soma uma coluna, **CONT.LINHAS** conta as linhas e **CONT.DISTINTA** conta valores diferentes. Lembra do grão? Aqui um pedido pode ter várias linhas.",
+    "en": "Three functions solve a lot: **SUM** adds up a column, **COUNTROWS** counts rows and **DISTINCTCOUNT** counts different values. Remember the grain? Here one order can have several rows."
+   },
+   "titulo": {
+    "pt": "Somar e contar",
+    "en": "Adding and counting"
+   },
+   "bancada": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Vendas",
+     "en": "Sales"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "pedido",
+      "pt": "Pedido",
+      "en": "Order",
+      "tipo": "texto"
+     },
+     {
+      "id": "cliente",
+      "pt": "Cliente",
+      "en": "Customer",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "receita",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "A",
+      "1001",
+      "Ana",
+      3,
+      30
+     ],
+     [
+      "A",
+      "1001",
+      "Ana",
+      1,
+      12
+     ],
+     [
+      "A",
+      "1002",
+      "Bruno",
+      2,
+      20
+     ],
+     [
+      "B",
+      "1003",
+      "Carla",
+      5,
+      60
+     ],
+     [
+      "B",
+      "1004",
+      "Ana",
+      1,
+      15
+     ],
+     [
+      "B",
+      "1004",
+      "Ana",
+      2,
+      24
+     ]
+    ]
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a medida **Receita**. Ela começa contando linhas; troque a função e a coluna até ela somar a receita. Depois teste o segmentador de lojas.",
+    "en": "Build the **Revenue** measure. It starts out counting rows; change the function and column until it adds up revenue. Then try the store slicer."
+   },
+   "bancada": {
+    "tipo": "medida",
+    "tabela": {
+     "pt": "Vendas",
+     "en": "Sales"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "pedido",
+      "pt": "Pedido",
+      "en": "Order",
+      "tipo": "texto"
+     },
+     {
+      "id": "cliente",
+      "pt": "Cliente",
+      "en": "Customer",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "receita",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "A",
+      "1001",
+      "Ana",
+      3,
+      30
+     ],
+     [
+      "A",
+      "1001",
+      "Ana",
+      1,
+      12
+     ],
+     [
+      "A",
+      "1002",
+      "Bruno",
+      2,
+      20
+     ],
+     [
+      "B",
+      "1003",
+      "Carla",
+      5,
+      60
+     ],
+     [
+      "B",
+      "1004",
+      "Ana",
+      1,
+      15
+     ],
+     [
+      "B",
+      "1004",
+      "Ana",
+      2,
+      24
+     ]
+    ],
+    "alvo": {
+     "f": "SOMA",
+     "c": "receita"
+    },
+    "nome": {
+     "pt": "Receita",
+     "en": "Revenue"
+    },
+    "inicial": {
+     "f": "CONTLINHAS"
+    },
+    "funcoes": [
+     "SOMA",
+     "MEDIA",
+     "CONTLINHAS",
+     "CONTDISTINTA"
+    ],
+    "filtro": "loja",
+    "razao": false,
+    "ok": {
+     "pt": "SOMA(Vendas[Receita]): 161 no total, 62 na loja A e 99 na B. A mesma medida serve para todos os filtros.",
+     "en": "SUM(Sales[Revenue]): 161 in total, 62 in store A and 99 in B. The same measure works for every filter."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Receita é um valor que se soma.",
+     "en": "Revenue is a value that gets added up."
+    },
+    {
+     "pt": "Escolha a função SOMA e a coluna Receita.",
+     "en": "Choose the SUM function and the Revenue column."
+    },
+    {
+     "pt": "Demonstração: **SOMA(Vendas[Receita])** = 30 + 12 + 20 + 60 + 15 + 24 = 161.",
+     "en": "Walkthrough: **SUM(Sales[Revenue])** = 30 + 12 + 20 + 60 + 15 + 24 = 161."
+    }
+   ],
+   "explicacao": {
+    "pt": "Escreva a medida uma vez; o filtro escolhe as linhas.",
+    "en": "Write the measure once; the filter picks the rows."
+   },
+   "id": "soma-e-contagem.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Agora a medida **Pedidos**: quantos pedidos diferentes houve? Cuidado com o grão.",
+    "en": "Now the **Orders** measure: how many different orders were there? Mind the grain."
+   },
+   "bancada": {
+    "tipo": "medida",
+    "tabela": {
+     "pt": "Vendas",
+     "en": "Sales"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "pedido",
+      "pt": "Pedido",
+      "en": "Order",
+      "tipo": "texto"
+     },
+     {
+      "id": "cliente",
+      "pt": "Cliente",
+      "en": "Customer",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "receita",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "A",
+      "1001",
+      "Ana",
+      3,
+      30
+     ],
+     [
+      "A",
+      "1001",
+      "Ana",
+      1,
+      12
+     ],
+     [
+      "A",
+      "1002",
+      "Bruno",
+      2,
+      20
+     ],
+     [
+      "B",
+      "1003",
+      "Carla",
+      5,
+      60
+     ],
+     [
+      "B",
+      "1004",
+      "Ana",
+      1,
+      15
+     ],
+     [
+      "B",
+      "1004",
+      "Ana",
+      2,
+      24
+     ]
+    ],
+    "alvo": {
+     "f": "CONTDISTINTA",
+     "c": "pedido"
+    },
+    "nome": {
+     "pt": "Pedidos",
+     "en": "Orders"
+    },
+    "inicial": {
+     "f": "CONTLINHAS"
+    },
+    "funcoes": [
+     "SOMA",
+     "MEDIA",
+     "CONTLINHAS",
+     "CONTDISTINTA"
+    ],
+    "filtro": "loja",
+    "razao": false,
+    "ok": {
+     "pt": "CONT.DISTINTA(Vendas[Pedido]) = 4. CONT.LINHAS daria 6, porque os pedidos 1001 e 1004 têm duas linhas.",
+     "en": "DISTINCTCOUNT(Sales[Order]) = 4. COUNTROWS would give 6, because orders 1001 and 1004 have two rows."
+    },
+    "fb": {
+     "pt": "Contar linhas conta itens. Para pedidos, conte os números de pedido diferentes.",
+     "en": "Counting rows counts items. For orders, count the different order numbers."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Um pedido pode ter mais de uma linha?",
+     "en": "Can an order have more than one row?"
+    },
+    {
+     "pt": "Você quer contar números de pedido diferentes.",
+     "en": "You want to count different order numbers."
+    },
+    {
+     "pt": "Demonstração: **CONT.DISTINTA(Vendas[Pedido])**: 1001, 1002, 1003 e 1004 = 4.",
+     "en": "Walkthrough: **DISTINCTCOUNT(Sales[Order])**: 1001, 1002, 1003 and 1004 = 4."
+    }
+   ],
+   "explicacao": {
+    "pt": "O grão decide a função: linha não é pedido quando o pedido tem vários itens.",
+    "en": "The grain decides the function: a row isn't an order when the order has several items."
+   },
+   "id": "soma-e-contagem.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual a diferença entre **CONT.LINHAS(Vendas)** e **CONT.DISTINTA(Vendas[Cliente])**?",
+    "en": "What's the difference between **COUNTROWS(Sales)** and **DISTINCTCOUNT(Sales[Customer])**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A primeira conta compras (linhas); a segunda conta pessoas diferentes",
+      "en": "The first counts purchases (rows); the second counts different people"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A Ana aparece três vezes, mas é uma cliente.",
+      "en": "Ana appears three times, but she's one customer."
+     }
+    },
+    {
+     "texto": {
+      "pt": "São iguais",
+      "en": "They're the same"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Se um cliente compra várias vezes, os números diferem.",
+      "en": "If a customer buys several times, the numbers differ."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A segunda soma os clientes",
+      "en": "The second adds up the customers"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nomes não se somam; a contagem distinta conta quantos são.",
+      "en": "Names don't add up; a distinct count counts how many there are."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantas linhas tem a Ana?",
+     "en": "How many rows does Ana have?"
+    },
+    {
+     "pt": "Contar linhas conta cada compra dela; contar distintos conta ela uma vez.",
+     "en": "Counting rows counts each purchase; counting distinct counts her once."
+    },
+    {
+     "pt": "Demonstração: 6 linhas, mas só **3 clientes** (Ana, Bruno, Carla).",
+     "en": "Walkthrough: 6 rows, but only **3 customers** (Ana, Bruno, Carla)."
+    }
+   ],
+   "explicacao": {
+    "pt": "CONT.LINHAS conta acontecimentos; CONT.DISTINTA conta coisas diferentes.",
+    "en": "COUNTROWS counts events; DISTINCTCOUNT counts different things."
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Vendas",
+     "en": "Sales"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "pedido",
+      "pt": "Pedido",
+      "en": "Order",
+      "tipo": "texto"
+     },
+     {
+      "id": "cliente",
+      "pt": "Cliente",
+      "en": "Customer",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "receita",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "A",
+      "1001",
+      "Ana",
+      3,
+      30
+     ],
+     [
+      "A",
+      "1001",
+      "Ana",
+      1,
+      12
+     ],
+     [
+      "A",
+      "1002",
+      "Bruno",
+      2,
+      20
+     ],
+     [
+      "B",
+      "1003",
+      "Carla",
+      5,
+      60
+     ],
+     [
+      "B",
+      "1004",
+      "Ana",
+      1,
+      15
+     ],
+     [
+      "B",
+      "1004",
+      "Ana",
+      2,
+      24
+     ]
+    ]
+   },
+   "id": "soma-e-contagem.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Medida** = cálculo com nome que se recalcula por filtro. SOMA soma; CONT.LINHAS conta linhas; CONT.DISTINTA conta valores diferentes.",
+  "en": "**Measure** = named calculation that recalculates per filter. SUM adds; COUNTROWS counts rows; DISTINCTCOUNT counts different values."
+ }
+}

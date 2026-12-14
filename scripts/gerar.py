@@ -119,7 +119,7 @@ princ_html = "".join(f'<li class="revela">{T(p["t"], "b")}{T(p["d"], "span")}</l
 
 course = {
     "@context": "https://schema.org", "@type": "Course", "name": S["seo"]["titulo"]["pt"],
-    "description": S["seo"]["desc"]["pt"], "url": URL, "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True,
+    "description": S["seo"]["desc"]["pt"], "url": URL + "ementa/", "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True,
     "educationalLevel": "Iniciante", "teaches": S["seo"]["ensina"], "image": URL + "img/capa.png",
     "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
     "author": {"@type": "Person", "name": "Yury Cavalcante", "url": "https://yucavalcante.com/"},
@@ -187,8 +187,9 @@ pagina = f'''<!doctype html>
         <p class="slogan" lang="en">{e(S["slogan"])}</p>
         {T(S["hero"]["lead"], "p", "lead")}
         <div class="hero-acoes">
-          <a class="btn primario" href="#ementa">{T(L("Ver a ementa", "See the syllabus"))}</a>
-          <span class="status"><i aria-hidden="true"></i>{T(L("Em desenho · jogo ainda não disponível", "In design · game not available yet"))}</span>
+          <a class="btn primario" href="../">{T(L("Jogar agora", "Play now"))}</a>
+          <a class="btn" href="#ementa">{T(L("Ver a ementa", "See the syllabus"))}</a>
+          <span class="status"><i aria-hidden="true"></i>{T(L("Mundos 01 a 04 jogáveis · grátis", "Worlds 01 to 04 playable · free"))}</span>
         </div>
         <ul class="stats">{stats_html}</ul>
       </div>
@@ -283,11 +284,21 @@ pagina = f'''<!doctype html>
 </html>
 '''
 
-arq = RAIZ / "index.html"
+# A ementa mora em /ementa/; o endereço raiz é o jogo (ferramentas/gerar_pagina.py).
+for ant, novo in [('href="img/', 'href="../img/'), ('src="img/', 'src="../img/'), ('href="css/', 'href="../css/'),
+                  ('src="js/', 'src="../js/'), ('href="manifest', 'href="../manifest')]:
+    pagina = pagina.replace(ant, novo)
+for ant in [f'<link rel="canonical" href="{URL}">', f'<link rel="alternate" hreflang="pt-BR" href="{URL}">',
+            f'<meta property="og:url" content="{URL}">']:
+    pagina = pagina.replace(ant, ant.replace(URL, URL + "ementa/"))
+pagina = pagina.replace(f'hreflang="en" href="{URL}?lang=en"', f'hreflang="en" href="{URL}ementa/?lang=en"')
+
+arq = RAIZ / "ementa" / "index.html"
 if "--conferir" in sys.argv:
     if not arq.exists() or arq.read_text(encoding="utf-8") != pagina:
-        sys.exit("index.html desatualizado: rode python3 scripts/gerar.py")
-    print("index.html em dia com conteudo/.")
+        sys.exit("ementa/index.html desatualizado: rode python3 scripts/gerar.py")
+    print("ementa/index.html em dia com conteudo/.")
 else:
+    arq.parent.mkdir(exist_ok=True)
     arq.write_text(pagina, encoding="utf-8")
-    print(f"index.html gerado: {n_mundos} mundos, {n_atos} atos.")
+    print(f"ementa/index.html gerado: {n_mundos} mundos, {n_atos} atos.")

@@ -1,0 +1,269 @@
+{
+ "id": "por-que-nao-uma-tabela-gigante",
+ "mundo": "03",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Por que não uma tabela gigante?",
+  "en": "Why not one giant table?"
+ },
+ "seo": {
+  "slug": "por-que-usar-esquema-estrela-tabela-unica",
+  "titulo": {
+   "pt": "Esquema estrela ou tabela única? Por que modelar (aula grátis)",
+   "en": "Star schema or one flat table? Why model (free lesson)"
+  },
+  "descricao": {
+   "pt": "Uma tabela gigante repete descrições em cada linha, fica inconsistente e difícil de manter. Entenda por que o esquema estrela é o padrão em BI, com exercícios grátis.",
+   "en": "One giant table repeats descriptions on every row, becomes inconsistent and hard to maintain. Understand why the star schema is the BI standard, with free exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Por que separar em várias tabelas? Junta tudo numa só e pronto!",
+    "en": "Why split into several tables? Just put everything in one!"
+   },
+   "quem": "lia"
+  },
+  {
+   "texto": {
+    "pt": "Na tabela gigante, cada venda carrega o nome do produto, a categoria, a cidade e o gerente da loja. Com 100 mil vendas, “Recife” fica escrito 30 mil vezes. Se o gerente muda, são milhares de linhas para trocar, e basta esquecer uma para os números brigarem.",
+    "en": "In the giant table, every sale carries the product name, the category, the store's city and manager. With 100,000 sales, “Recife” is written 30,000 times. If the manager changes, that's thousands of rows to update, and forgetting one is enough for the numbers to disagree."
+   },
+   "titulo": {
+    "pt": "A tabela gigante",
+    "en": "The giant table"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Tabela achatada",
+     "en": "Flat table"
+    },
+    "def": {
+     "pt": "Uma tabela só com fatos e descrições misturados, repetindo as descrições em cada linha.",
+     "en": "A single table mixing facts and descriptions, repeating the descriptions on every row."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Na estrela, cada descrição mora **uma vez** na sua dimensão, e o fato guarda só chaves e números. As ferramentas de BI são feitas para esse desenho: ficam mais rápidas e as medidas, mais simples.",
+    "en": "In the star, each description lives **once** in its dimension, and the fact keeps only keys and numbers. BI tools are built for this design: they get faster and measures get simpler."
+   },
+   "titulo": {
+    "pt": "Cada coisa no seu lugar",
+    "en": "Everything in its place"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A loja L1 mudou de gerente. Na **tabela gigante**, com 5.000 vendas dessa loja, quantas linhas você precisa atualizar? E na **estrela**?",
+    "en": "Store L1 changed manager. In the **giant table**, with 5,000 sales from that store, how many rows do you need to update? And in the **star**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "5.000 na tabela gigante; 1 na estrela (a linha da L1 em Lojas)",
+      "en": "5,000 in the giant table; 1 in the star (L1's row in Stores)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Na estrela, o gerente mora numa linha só.",
+      "en": "In the star, the manager lives in a single row."
+     }
+    },
+    {
+     "texto": {
+      "pt": "1 nas duas",
+      "en": "1 in both"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Na gigante, o gerente está escrito em cada venda da loja.",
+      "en": "In the giant table, the manager is written on every sale of the store."
+     }
+    },
+    {
+     "texto": {
+      "pt": "5.000 nas duas",
+      "en": "5,000 in both"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Na estrela, as vendas guardam só a LojaId, não o gerente.",
+      "en": "In the star, sales keep only the StoreId, not the manager."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Onde o nome do gerente está escrito em cada modelo?",
+     "en": "Where is the manager's name written in each model?"
+    },
+    {
+     "pt": "Na estrela, Vendas só tem LojaId.",
+     "en": "In the star, Sales only has StoreId."
+    },
+    {
+     "pt": "Demonstração: gigante = gerente em **cada uma das 5.000 vendas**; estrela = gerente **uma vez** em Lojas.",
+     "en": "Walkthrough: giant = manager on **each of the 5,000 sales**; star = manager **once** in Stores."
+    }
+   ],
+   "explicacao": {
+    "pt": "Guardar cada descrição uma vez evita trabalho e inconsistência.",
+    "en": "Storing each description once avoids work and inconsistency."
+   },
+   "id": "por-que-nao-uma-tabela-gigante.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Cada frase descreve a **estrela** ou a **tabela gigante**?",
+    "en": "Does each sentence describe the **star** or the **giant table**?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "estrela",
+      "texto": {
+       "pt": "Estrela",
+       "en": "Star"
+      }
+     },
+     {
+      "id": "gigante",
+      "texto": {
+       "pt": "Tabela gigante",
+       "en": "Giant table"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Cada descrição fica guardada uma vez só",
+       "en": "Each description is stored only once"
+      },
+      "certa": "estrela"
+     },
+     {
+      "texto": {
+       "pt": "Repete o nome da cidade em cada venda",
+       "en": "Repeats the city name on every sale"
+      },
+      "certa": "gigante"
+     },
+     {
+      "texto": {
+       "pt": "Mudar um gerente muda uma linha",
+       "en": "Changing a manager changes one row"
+      },
+      "certa": "estrela"
+     },
+     {
+      "texto": {
+       "pt": "Fácil aparecer “SP” numa linha e “São Paulo” em outra",
+       "en": "Easy for “NY” to appear on one row and “New York” on another"
+      },
+      "certa": "gigante",
+      "fb": {
+       "pt": "Com a mesma descrição escrita mil vezes, alguma sai diferente.",
+       "en": "With the same description written a thousand times, one comes out different."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Onde as descrições se repetem?",
+     "en": "Where do descriptions repeat?"
+    },
+    {
+     "pt": "Repetição traz retrabalho e inconsistência.",
+     "en": "Repetition brings rework and inconsistency."
+    },
+    {
+     "pt": "Demonstração: “uma vez só” e “muda uma linha” = **estrela**; “repete a cidade” e “SP/São Paulo” = **gigante**.",
+     "en": "Walkthrough: “only once” and “changes one row” = **star**; “repeats the city” and “NY/New York” = **giant**."
+    }
+   ],
+   "explicacao": {
+    "pt": "A estrela troca repetição por chaves: menos trabalho, menos erro.",
+    "en": "The star swaps repetition for keys: less work, fewer errors."
+   },
+   "id": "por-que-nao-uma-tabela-gigante.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Existe também o **floco de neve**: a dimensão Produtos se divide em Produtos → Categorias → Departamentos. Para um painel de BI, o que costuma ser melhor?",
+    "en": "There's also the **snowflake**: the Products dimension splits into Products → Categories → Departments. For a BI dashboard, what's usually better?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Manter a estrela: juntar categoria e departamento dentro de Produtos",
+      "en": "Keep the star: put category and department inside Products"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Menos tabelas e menos saltos deixam o modelo mais simples e rápido.",
+      "en": "Fewer tables and fewer hops make the model simpler and faster."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Dividir cada dimensão no máximo de tabelas possível",
+      "en": "Split every dimension into as many tables as possible"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Cada divisão a mais é um salto a mais para o filtro.",
+      "en": "Each extra split is one more hop for the filter."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Voltar para a tabela gigante",
+      "en": "Go back to the giant table"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A gigante tem os problemas de repetição que você acabou de ver.",
+      "en": "The giant table has the repetition problems you just saw."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Pense em quantos saltos o filtro faz até o fato.",
+     "en": "Think about how many hops the filter makes to reach the fact."
+    },
+    {
+     "pt": "O guia de modelagem do Power BI recomenda estrela.",
+     "en": "The Power BI modelling guide recommends a star."
+    },
+    {
+     "pt": "Demonstração: Produtos com as colunas Categoria e Departamento = **uma dimensão, um salto**. Isso é a estrela.",
+     "en": "Walkthrough: Products with Category and Department columns = **one dimension, one hop**. That's the star."
+    }
+   ],
+   "explicacao": {
+    "pt": "Para BI, a regra é estrela: dimensões largas, fato estreito.",
+    "en": "For BI, the rule is star: wide dimensions, narrow fact."
+   },
+   "quem": "otavio",
+   "id": "por-que-nao-uma-tabela-gigante.3"
+  }
+ ],
+ "diario": {
+  "pt": "Estrela > tabela gigante: cada descrição mora **uma vez** na sua dimensão; o fato guarda só **chaves e números**.",
+  "en": "Star > giant table: each description lives **once** in its dimension; the fact keeps only **keys and numbers**."
+ }
+}
