@@ -1,0 +1,648 @@
+{
+ "id": "desafio-exportacao-cometa",
+ "mundo": "02",
+ "tipo": "desafio",
+ "minutos": 7,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Desafio: a exportação da Cometa",
+  "en": "Challenge: the Comet export"
+ },
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Loja Cometa vende instrumentos de astronomia. Nesta exportação, qual é o **grão**?",
+    "en": "Comet Store sells astronomy gear. In this export, what is the **grain**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Um item de uma venda",
+      "en": "One item of a sale"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A V201 tem duas linhas: telescópio e tripé.",
+      "en": "V201 has two rows: telescope and tripod."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma venda inteira",
+      "en": "A whole sale"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A V201 ocupa duas linhas, uma por item.",
+      "en": "V201 takes two rows, one per item."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Um cliente",
+      "en": "A customer"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nem há coluna de cliente nesta tabela.",
+      "en": "There isn't even a customer column in this table."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Procure uma venda em mais de uma linha com itens diferentes.",
+     "en": "Look for a sale on more than one row with different items."
+    },
+    {
+     "pt": "Compare as duas linhas da V201.",
+     "en": "Compare the two V201 rows."
+    },
+    {
+     "pt": "Demonstração: V201 = telescópio + tripé, em duas linhas: **cada linha é um item de uma venda**.",
+     "en": "Walkthrough: V201 = telescope + tripod, on two rows: **each row is one item of a sale**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Grão de item: a mesma VendaId pode aparecer várias vezes sem ser duplicata.",
+    "en": "Item grain: the same SaleId can appear several times without being a duplicate."
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Exportação da Loja Cometa",
+     "en": "Comet Store export"
+    },
+    "colunas": [
+     {
+      "id": "id",
+      "pt": "VendaId",
+      "en": "SaleId",
+      "tipo": "texto"
+     },
+     {
+      "id": "item",
+      "pt": "Item",
+      "en": "Item",
+      "tipo": "texto"
+     },
+     {
+      "id": "qtd",
+      "pt": "Qtd",
+      "en": "Qty",
+      "tipo": "num"
+     },
+     {
+      "id": "valor",
+      "pt": "Valor",
+      "en": "Amount",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "V201",
+      {
+       "pt": "Telescópio",
+       "en": "Telescope"
+      },
+      1,
+      900
+     ],
+     [
+      "V201",
+      {
+       "pt": "Tripé",
+       "en": "Tripod"
+      },
+      1,
+      150
+     ],
+     [
+      "V202",
+      {
+       "pt": "Mapa celeste",
+       "en": "Star chart"
+      },
+      2,
+      60
+     ],
+     [
+      "V203",
+      {
+       "pt": "Telescópio",
+       "en": "Telescope"
+      },
+      1,
+      900
+     ],
+     [
+      "V202",
+      {
+       "pt": "Mapa celeste",
+       "en": "Star chart"
+      },
+      2,
+      60
+     ],
+     [
+      "V204",
+      {
+       "pt": "Binóculo",
+       "en": "Binoculars"
+      },
+      1,
+      300
+     ],
+     [
+      "V204",
+      {
+       "pt": "Binóculo",
+       "en": "Binoculars"
+      },
+      1,
+      300
+     ],
+     [
+      "V205",
+      {
+       "pt": "Mapa celeste",
+       "en": "Star chart"
+      },
+      1,
+      30
+     ]
+    ]
+   },
+   "id": "desafio-exportacao-cometa.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Agora marque as linhas **duplicadas**. Atenção: com grão de item, VendaId repetida **não basta**. Duplicata é a linha inteira igual a outra.",
+    "en": "Now mark the **duplicate** rows. Careful: with an item grain, a repeated SaleId **isn't enough**. A duplicate is a whole row equal to another."
+   },
+   "bancada": {
+    "tipo": "linhas",
+    "modo": "marcar",
+    "tabela": {
+     "pt": "Exportação da Loja Cometa",
+     "en": "Comet Store export"
+    },
+    "colunas": [
+     {
+      "id": "id",
+      "pt": "VendaId",
+      "en": "SaleId",
+      "tipo": "texto"
+     },
+     {
+      "id": "item",
+      "pt": "Item",
+      "en": "Item",
+      "tipo": "texto"
+     },
+     {
+      "id": "qtd",
+      "pt": "Qtd",
+      "en": "Qty",
+      "tipo": "num"
+     },
+     {
+      "id": "valor",
+      "pt": "Valor",
+      "en": "Amount",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "V201",
+      {
+       "pt": "Telescópio",
+       "en": "Telescope"
+      },
+      1,
+      900
+     ],
+     [
+      "V201",
+      {
+       "pt": "Tripé",
+       "en": "Tripod"
+      },
+      1,
+      150
+     ],
+     [
+      "V202",
+      {
+       "pt": "Mapa celeste",
+       "en": "Star chart"
+      },
+      2,
+      60
+     ],
+     [
+      "V203",
+      {
+       "pt": "Telescópio",
+       "en": "Telescope"
+      },
+      1,
+      900
+     ],
+     [
+      "V202",
+      {
+       "pt": "Mapa celeste",
+       "en": "Star chart"
+      },
+      2,
+      60
+     ],
+     [
+      "V204",
+      {
+       "pt": "Binóculo",
+       "en": "Binoculars"
+      },
+      1,
+      300
+     ],
+     [
+      "V204",
+      {
+       "pt": "Binóculo",
+       "en": "Binoculars"
+      },
+      1,
+      300
+     ],
+     [
+      "V205",
+      {
+       "pt": "Mapa celeste",
+       "en": "Star chart"
+      },
+      1,
+      30
+     ]
+    ],
+    "alvo": [
+     4,
+     6
+    ],
+    "total": {
+     "c": "valor",
+     "rotulo": {
+      "pt": "Receita do painel",
+      "en": "Dashboard revenue"
+     }
+    },
+    "fb": {
+     "pt": "A V201 tem dois itens diferentes (telescópio e tripé): não é duplicata. Procure linhas idênticas em tudo.",
+     "en": "V201 has two different items (telescope and tripod): not a duplicate. Look for rows identical in everything."
+    },
+    "ok": {
+     "pt": "A segunda V202 (mapa celeste ×2) e a segunda V204 (binóculo) eram cópias.",
+     "en": "The second V202 (star chart ×2) and the second V204 (binoculars) were copies."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Compare linha por linha: VendaId, item, quantidade e valor.",
+     "en": "Compare row by row: SaleId, item, quantity and amount."
+    },
+    {
+     "pt": "A V202 e a V204 aparecem duas vezes com tudo igual.",
+     "en": "V202 and V204 appear twice with everything equal."
+    },
+    {
+     "pt": "Demonstração: marque a **segunda V202** (linha 5) e a **segunda V204** (linha 7). A V201 fica: são itens diferentes.",
+     "en": "Walkthrough: mark the **second V202** (row 5) and the **second V204** (row 7). V201 stays: they're different items."
+    }
+   ],
+   "explicacao": {
+    "pt": "A chave desta tabela é a combinação venda + item, não a VendaId sozinha.",
+    "en": "This table's key is the sale + item combination, not SaleId alone."
+   },
+   "id": "desafio-exportacao-cometa.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Sem as duplicatas, qual é a **receita real**?",
+    "en": "Without the duplicates, what is the **real revenue**?"
+   },
+   "valor": 2340,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 2700,
+     "fb": {
+      "pt": "Esse total ainda tem as duas cópias.",
+      "en": "That total still has the two copies."
+     }
+    },
+    {
+     "valor": 2190,
+     "fb": {
+      "pt": "Você tirou também o tripé da V201, que é um item de verdade.",
+      "en": "You also removed V201's tripod, which is a real item."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O total com duplicatas é 2.700.",
+     "en": "The total with duplicates is 2,700."
+    },
+    {
+     "pt": "Tire uma V202 (60) e uma V204 (300).",
+     "en": "Remove one V202 (60) and one V204 (300)."
+    },
+    {
+     "pt": "Demonstração: 2.700 − 60 − 300 = **2.340**.",
+     "en": "Walkthrough: 2,700 − 60 − 300 = **2,340**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Receita real: 2.340.",
+    "en": "Real revenue: 2,340."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Exportação da Loja Cometa",
+     "en": "Comet Store export"
+    },
+    "colunas": [
+     {
+      "id": "id",
+      "pt": "VendaId",
+      "en": "SaleId",
+      "tipo": "texto"
+     },
+     {
+      "id": "item",
+      "pt": "Item",
+      "en": "Item",
+      "tipo": "texto"
+     },
+     {
+      "id": "qtd",
+      "pt": "Qtd",
+      "en": "Qty",
+      "tipo": "num"
+     },
+     {
+      "id": "valor",
+      "pt": "Valor",
+      "en": "Amount",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "V201",
+      {
+       "pt": "Telescópio",
+       "en": "Telescope"
+      },
+      1,
+      900
+     ],
+     [
+      "V201",
+      {
+       "pt": "Tripé",
+       "en": "Tripod"
+      },
+      1,
+      150
+     ],
+     [
+      "V202",
+      {
+       "pt": "Mapa celeste",
+       "en": "Star chart"
+      },
+      2,
+      60
+     ],
+     [
+      "V203",
+      {
+       "pt": "Telescópio",
+       "en": "Telescope"
+      },
+      1,
+      900
+     ],
+     [
+      "V202",
+      {
+       "pt": "Mapa celeste",
+       "en": "Star chart"
+      },
+      2,
+      60
+     ],
+     [
+      "V204",
+      {
+       "pt": "Binóculo",
+       "en": "Binoculars"
+      },
+      1,
+      300
+     ],
+     [
+      "V204",
+      {
+       "pt": "Binóculo",
+       "en": "Binoculars"
+      },
+      1,
+      300
+     ],
+     [
+      "V205",
+      {
+       "pt": "Mapa celeste",
+       "en": "Star chart"
+      },
+      1,
+      30
+     ]
+    ]
+   },
+   "id": "desafio-exportacao-cometa.3"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "E o **ticket médio por venda**, sem duplicatas (receita ÷ número de vendas diferentes)?",
+    "en": "And the **average sale value**, without duplicates (revenue ÷ number of distinct sales)?"
+   },
+   "valor": 468,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 390,
+     "fb": {
+      "pt": "Você dividiu por 6 linhas. Uma venda pode ter vários itens: divida pelas 5 vendas.",
+      "en": "You divided by 6 rows. One sale can have several items: divide by the 5 sales."
+     }
+    },
+    {
+     "valor": 337.5,
+     "fb": {
+      "pt": "Isso é o total com duplicatas dividido por 8 linhas.",
+      "en": "That's the total with duplicates divided by 8 rows."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantas VendaIds diferentes existem?",
+     "en": "How many distinct SaleIds are there?"
+    },
+    {
+     "pt": "São V201 a V205.",
+     "en": "They're V201 to V205."
+    },
+    {
+     "pt": "Demonstração: 2.340 ÷ 5 vendas = **468**.",
+     "en": "Walkthrough: 2,340 ÷ 5 sales = **468**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Dividir pelo número de linhas (6 sem as cópias) daria 390: o grão de item engana quem conta linhas.",
+    "en": "Dividing by the number of rows (6 without the copies) would give 390: the item grain fools whoever counts rows."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Exportação da Loja Cometa",
+     "en": "Comet Store export"
+    },
+    "colunas": [
+     {
+      "id": "id",
+      "pt": "VendaId",
+      "en": "SaleId",
+      "tipo": "texto"
+     },
+     {
+      "id": "item",
+      "pt": "Item",
+      "en": "Item",
+      "tipo": "texto"
+     },
+     {
+      "id": "qtd",
+      "pt": "Qtd",
+      "en": "Qty",
+      "tipo": "num"
+     },
+     {
+      "id": "valor",
+      "pt": "Valor",
+      "en": "Amount",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "V201",
+      {
+       "pt": "Telescópio",
+       "en": "Telescope"
+      },
+      1,
+      900
+     ],
+     [
+      "V201",
+      {
+       "pt": "Tripé",
+       "en": "Tripod"
+      },
+      1,
+      150
+     ],
+     [
+      "V202",
+      {
+       "pt": "Mapa celeste",
+       "en": "Star chart"
+      },
+      2,
+      60
+     ],
+     [
+      "V203",
+      {
+       "pt": "Telescópio",
+       "en": "Telescope"
+      },
+      1,
+      900
+     ],
+     [
+      "V202",
+      {
+       "pt": "Mapa celeste",
+       "en": "Star chart"
+      },
+      2,
+      60
+     ],
+     [
+      "V204",
+      {
+       "pt": "Binóculo",
+       "en": "Binoculars"
+      },
+      1,
+      300
+     ],
+     [
+      "V204",
+      {
+       "pt": "Binóculo",
+       "en": "Binoculars"
+      },
+      1,
+      300
+     ],
+     [
+      "V205",
+      {
+       "pt": "Mapa celeste",
+       "en": "Star chart"
+      },
+      1,
+      30
+     ]
+    ]
+   },
+   "id": "desafio-exportacao-cometa.4"
+  }
+ ],
+ "diario": {
+  "pt": "Dados limpos: descubra o grão, ache a chave (às vezes composta), tire as duplicatas e só então calcule.",
+  "en": "Clean data: find the grain, find the key (sometimes composite), remove duplicates and only then calculate."
+ }
+}

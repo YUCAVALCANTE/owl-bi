@@ -1,0 +1,261 @@
+{
+ "id": "objetivo-mensuravel",
+ "mundo": "01",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Objetivo mensurável",
+  "en": "A measurable goal"
+ },
+ "seo": {
+  "slug": "objetivo-mensuravel-meta-kpi",
+  "titulo": {
+   "pt": "Como escrever um objetivo mensurável com KPI e meta (aula grátis)",
+   "en": "How to write a measurable goal with a KPI and target (free lesson)"
+  },
+  "descricao": {
+   "pt": "“Vender mais” não se mede. Aprenda a escrever objetivos com métrica, ponto de partida, meta e prazo, do jeito que um painel consegue acompanhar. Grátis e do zero.",
+   "en": "“Sell more” can't be measured. Learn to write goals with a metric, a baseline, a target and a deadline, the way a dashboard can track. Free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "“Queremos vender mais” não cabe num painel: mais quanto, comparado com quando, até quando? Um **objetivo mensurável** tem quatro peças: **métrica**, **de onde parte**, **aonde quer chegar** e **até quando**.",
+    "en": "“We want to sell more” doesn't fit on a dashboard: more by how much, compared to when, by when? A **measurable goal** has four pieces: **metric**, **starting point**, **target** and **deadline**."
+   },
+   "titulo": {
+    "pt": "Quatro peças",
+    "en": "Four pieces"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Objetivo mensurável",
+     "en": "Measurable goal"
+    },
+    "def": {
+     "pt": "Métrica + ponto de partida + meta + prazo. Exemplo: recompra de 20% para 25% até junho.",
+     "en": "Metric + starting point + target + deadline. Example: repeat purchase from 20% to 25% by June."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Exemplo da Lua Nova: **aumentar a taxa de recompra de 20% para 25% até junho**. Agora todo mundo sabe o que conta como sucesso, e o painel só precisa mostrar esse caminho.",
+    "en": "Lua Nova example: **raise the repeat-purchase rate from 20% to 25% by June**. Now everyone knows what counts as success, and the dashboard only needs to show that path."
+   },
+   "titulo": {
+    "pt": "Um exemplo inteiro",
+    "en": "A complete example"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Linha de base",
+     "en": "Baseline"
+    },
+    "def": {
+     "pt": "O valor de hoje, de onde a meta parte. Sem ela, “10% a mais” não quer dizer nada.",
+     "en": "Today's value, where the target starts from. Without it, “10% more” means nothing."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual destes é um objetivo **mensurável**?",
+    "en": "Which of these is a **measurable** goal?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Reduzir o tempo médio de entrega de 50 para 40 minutos até março",
+      "en": "Cut average delivery time from 50 to 40 minutes by March"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Tem métrica, ponto de partida, meta e prazo.",
+      "en": "It has a metric, a starting point, a target and a deadline."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Melhorar a experiência do cliente",
+      "en": "Improve the customer experience"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Bonito, mas como saber se melhorou? Falta a métrica.",
+      "en": "Nice, but how would you know it improved? The metric is missing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Ser a melhor padaria do bairro",
+      "en": "Be the best bakery in the neighbourhood"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "“Melhor” em quê, medido como, até quando?",
+      "en": "“Best” at what, measured how, by when?"
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Procure as quatro peças: métrica, partida, meta e prazo.",
+     "en": "Look for the four pieces: metric, start, target, deadline."
+    },
+    {
+     "pt": "Qual frase tem números e uma data?",
+     "en": "Which sentence has numbers and a date?"
+    },
+    {
+     "pt": "Demonstração: “tempo médio de entrega” (métrica), “50” (partida), “40” (meta), “março” (prazo): **as quatro estão lá**.",
+     "en": "Walkthrough: “average delivery time” (metric), “50” (start), “40” (target), “March” (deadline): **all four are there**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Métrica, partida, meta e prazo: com as quatro, dá para acompanhar no painel.",
+    "en": "Metric, start, target and deadline: with all four, a dashboard can track it."
+   },
+   "id": "objetivo-mensuravel.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte o objetivo da Lua Nova na ordem certa.",
+    "en": "Put Lua Nova's goal in the right order."
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "cartoes": [
+     {
+      "texto": {
+       "pt": "Aumentar",
+       "en": "Raise"
+      }
+     },
+     {
+      "texto": {
+       "pt": "a taxa de recompra",
+       "en": "the repeat-purchase rate"
+      }
+     },
+     {
+      "texto": {
+       "pt": "de 20%",
+       "en": "from 20%"
+      }
+     },
+     {
+      "texto": {
+       "pt": "para 25%",
+       "en": "to 25%"
+      }
+     },
+     {
+      "texto": {
+       "pt": "até junho",
+       "en": "by June"
+      }
+     }
+    ],
+    "embaralho": [
+     3,
+     1,
+     4,
+     0,
+     2
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Comece pelo verbo.",
+     "en": "Start with the verb."
+    },
+    {
+     "pt": "Depois vem a métrica, e então de onde parte e aonde chega.",
+     "en": "Then comes the metric, then where it starts and where it ends."
+    },
+    {
+     "pt": "Demonstração: **Aumentar · a taxa de recompra · de 20% · para 25% · até junho**.",
+     "en": "Walkthrough: **Raise · the repeat-purchase rate · from 20% · to 25% · by June**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Verbo, métrica, partida, meta e prazo: a receita de um objetivo que se mede.",
+    "en": "Verb, metric, start, target and deadline: the recipe for a goal you can measure."
+   },
+   "id": "objetivo-mensuravel.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O diretor escreveu: “aumentar as vendas em 10%”. O que ainda falta?",
+    "en": "The director wrote: “increase sales by 10%”. What's still missing?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A linha de base e o prazo: 10% a mais do que quando, e até quando?",
+      "en": "The baseline and the deadline: 10% more than when, and by when?"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. “10% a mais que o mesmo trimestre do ano passado, até dezembro” já dá para medir.",
+      "en": "Right. “10% more than the same quarter last year, by December” can be measured."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada, está perfeito",
+      "en": "Nothing, it's perfect"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem partida e prazo, qualquer número pode virar sucesso.",
+      "en": "Without a start and a deadline, any number can be called a success."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Um gráfico de pizza",
+      "en": "A pie chart"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O gráfico vem depois. Primeiro o objetivo precisa ficar completo.",
+      "en": "The chart comes later. First the goal must be complete."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Compare com as quatro peças.",
+     "en": "Compare it with the four pieces."
+    },
+    {
+     "pt": "Tem métrica (vendas) e meta (+10%). E o resto?",
+     "en": "It has a metric (sales) and a target (+10%). And the rest?"
+    },
+    {
+     "pt": "Demonstração: faltam **a base** (comparado com qual período?) e **o prazo** (até quando?).",
+     "en": "Walkthrough: missing **the baseline** (compared with which period?) and **the deadline** (by when?)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Comparado com quê e até quando: sem isso, a meta escorrega.",
+    "en": "Compared to what and by when: without that, the target slips."
+   },
+   "quem": "otavio",
+   "id": "objetivo-mensuravel.3"
+  }
+ ],
+ "diario": {
+  "pt": "Objetivo mensurável = **métrica + partida + meta + prazo**.",
+  "en": "Measurable goal = **metric + start + target + deadline**."
+ }
+}

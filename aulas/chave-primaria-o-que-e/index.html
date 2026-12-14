@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>O que é chave primária: a coluna que identifica cada linha (aula grátis) · Owl.bi</title>
+<meta name="description" content="Por que o nome do cliente não serve de chave e o código serve? Aprenda chave primária com tabelas de verdade, sem programar, grátis e do zero.">
+<link rel="canonical" href="https://yucavalcante.com/owl-bi/aulas/chave-primaria-o-que-e/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="O que é chave primária: a coluna que identifica cada linha (aula grátis)">
+<meta property="og:description" content="Por que o nome do cliente não serve de chave e o código serve? Aprenda chave primária com tabelas de verdade, sem programar, grátis e do zero.">
+<meta property="og:url" content="https://yucavalcante.com/owl-bi/aulas/chave-primaria-o-que-e/">
+<meta property="og:image" content="https://yucavalcante.com/owl-bi/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "O que é chave primária: a coluna que identifica cada linha (aula grátis)",
+  "description": "Por que o nome do cliente não serve de chave e o código serve? Aprenda chave primária com tabelas de verdade, sem programar, grátis e do zero.",
+  "url": "https://yucavalcante.com/owl-bi/aulas/chave-primaria-o-que-e/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Chave primária"
+  ],
+  "image": "https://yucavalcante.com/owl-bi/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de BI grátis do zero · Owl.bi",
+   "url": "https://yucavalcante.com/owl-bi/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Owl.bi",
+    "item": "https://yucavalcante.com/owl-bi/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "O que é chave primária",
+    "item": "https://yucavalcante.com/owl-bi/aulas/chave-primaria-o-que-e/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Owl<em>.bi</em></span></a>
+    <a class="b-jogar" href="../../#/licao/chaves">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Owl.bi</a> › <a href="../../ementa/#ementa">Mundo 02 · <span lang="en">Data</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 02 · Dados</p>
+    <h1>O que é chave primária: a coluna que identifica cada linha (aula grátis)</h1>
+    <p class="lead">Por que o nome do cliente não serve de chave e o código serve? Aprenda chave primária com tabelas de verdade, sem programar, grátis e do zero.</p>
+    <p><a class="cta" href="../../#/licao/chaves">Praticar esta aula jogando: “Chaves”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>O RG da linha</h3>
+      <p>Para não confundir uma linha com outra, cada tabela precisa de uma <strong>chave</strong>: uma coluna cujo valor <strong>nunca se repete e nunca fica vazio</strong>. Ela é o RG da linha.</p>
+      <h3>Nome não é chave</h3>
+      <p>Nome parece bom, mas existem duas <strong>Ana Souza</strong> na cidade. Códigos criados para isso (como <strong>C01</strong>, <strong>C02</strong>) são a escolha segura. Às vezes a chave é a combinação de duas colunas, como pedido + item.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Chave primária</dt><dd><p>Coluna que identifica cada linha sozinha: única e sempre preenchida.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Qual destas colunas pode ser a <strong>chave</strong> de uma tabela de clientes?</p>
+      <p>Demonstração: nomes e cidades se repetem; <strong>o código do cliente</strong> é único por construção.</p>
+      <p class="conclusao">Chave boa é única e sempre preenchida.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra"><strong>Chave</strong> = coluna única e sempre preenchida, criada para identificar. Nome e preço descrevem, não identificam.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática no Observatório Mercúrio: você monta árvores de métricas, caça duplicatas, liga o modelo estrela como uma constelação e escreve medidas que o jogo confere em cada filtro, prevendo o resultado antes de ver, com pistas em três degraus e a coruja Owl reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/chaves">Jogar “Chaves”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: What a primary key is: the column that identifies each row (free lesson)</summary>
+      <div>
+        <p>Why a customer&#x27;s name can&#x27;t be a key but a code can? Learn primary keys with real tables, no coding, free and from zero.</p>
+        <p>So one row is never mistaken for another, every table needs a <strong>key</strong>: a column whose value <strong>never repeats and is never blank</strong>. It&#x27;s the row&#x27;s ID card.</p>
+        <p>A name seems fine, but there are two <strong>Ana Souza</strong>s in town. Codes made for this (like <strong>C01</strong>, <strong>C02</strong>) are the safe choice. Sometimes the key is a combination of two columns, like order + item.</p>
+        <p class="regra"><strong>Key</strong> = a unique, always-filled column created to identify. Name and price describe, they don&#x27;t identify.</p>
+        <p><a href="../../?lang=en#/licao/chaves">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Owl.bi</h2>
+      <ol>
+        <li><a href="../pergunta-de-negocio-business-intelligence/">Mundo 01 · Pergunta de negócio em BI</a></li>
+        <li><a href="../metrica-de-vaidade-vs-metrica-acionavel/">Mundo 01 · Métrica de vaidade vs. métrica acionável</a></li>
+        <li><a href="../arvore-de-metricas-kpi/">Mundo 01 · Árvore de métricas</a></li>
+        <li><a href="../objetivo-mensuravel-meta-kpi/">Mundo 01 · Como escrever um objetivo mensurável com KPI e meta (aula grátis)</a></li>
+        <li><a href="../grao-da-tabela-granularidade-dados/">Mundo 02 · Grão da tabela (granularidade)</a></li>
+        <li aria-current="page"><span>Mundo 02 · O que é chave primária</span></li>
+        <li><a href="../dados-duplicados-como-encontrar/">Mundo 02 · Dados duplicados</a></li>
+        <li><a href="../qualidade-de-dados-problemas-comuns/">Mundo 02 · Qualidade de dados</a></li>
+        <li><a href="../tabela-fato-e-dimensao/">Mundo 03 · Tabela fato e tabela dimensão</a></li>
+        <li><a href="../esquema-estrela-star-schema-power-bi/">Mundo 03 · Esquema estrela (star schema) no Power BI</a></li>
+        <li><a href="../relacionamento-um-para-muitos-power-bi/">Mundo 03 · Relacionamento um para muitos e direção do filtro (aula grátis)</a></li>
+        <li><a href="../por-que-usar-esquema-estrela-tabela-unica/">Mundo 03 · Esquema estrela ou tabela única? Por que modelar (aula grátis)</a></li>
+        <li><a href="../medidas-power-bi-soma-contagem/">Mundo 04 · Medidas no Power BI</a></li>
+        <li><a href="../media-ponderada-preco-medio-kpi/">Mundo 04 · Preço médio certo</a></li>
+        <li><a href="../contagem-distinta-distinctcount-ticket-medio/">Mundo 04 · Contagem distinta (DISTINCTCOUNT) e ticket médio certo (aula grátis)</a></li>
+        <li><a href="../contexto-de-filtro-dax-power-bi/">Mundo 04 · Contexto de filtro no DAX e no Power BI, explicado do zero (aula grátis)</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Owl.bi faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

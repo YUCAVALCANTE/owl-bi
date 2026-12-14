@@ -1,0 +1,455 @@
+{
+ "id": "duplicatas",
+ "mundo": "02",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Duplicatas",
+  "en": "Duplicates"
+ },
+ "seo": {
+  "slug": "dados-duplicados-como-encontrar",
+  "titulo": {
+   "pt": "Dados duplicados: como encontrar e por que inflam o total (aula grátis)",
+   "en": "Duplicate data: how to find it and why it inflates totals (free lesson)"
+  },
+  "descricao": {
+   "pt": "Uma venda exportada duas vezes faz a receita parecer maior. Aprenda a achar linhas duplicadas pela chave e a corrigir o total, com exercícios grátis.",
+   "en": "A sale exported twice makes revenue look bigger. Learn to find duplicate rows by key and fix the total, with free exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Às vezes o sistema manda a mesma venda **duas vezes**: a exportação rodou de novo, alguém clicou duas vezes. A soma fica maior do que a real, e o painel comemora um dinheiro que não existe.",
+    "en": "Sometimes the system sends the same sale **twice**: the export ran again, someone clicked twice. The sum gets bigger than reality, and the dashboard celebrates money that doesn't exist."
+   },
+   "titulo": {
+    "pt": "A venda que apareceu duas vezes",
+    "en": "The sale that showed up twice"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Duplicata",
+     "en": "Duplicate"
+    },
+    "def": {
+     "pt": "Linha que repete outra que representa o mesmo acontecimento. Infla somas e contagens.",
+     "en": "A row that repeats another one representing the same event. It inflates sums and counts."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "A pista é a **chave**: a mesma VendaId em duas linhas, com tudo igual, é a mesma venda repetida. Mas cuidado: mesmo cliente e mesmo valor com chaves **diferentes** podem ser duas compras de verdade.",
+    "en": "The clue is the **key**: the same SaleId on two rows, with everything equal, is the same sale repeated. But careful: same customer and same amount with **different** keys can be two real purchases."
+   },
+   "titulo": {
+    "pt": "Siga a chave",
+    "en": "Follow the key"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A Loja Cometa mandou as vendas de março. Marque as linhas **duplicadas** (a segunda aparição de cada venda) e veja o total mudar.",
+    "en": "Comet Store sent March sales. Mark the **duplicate** rows (the second appearance of each sale) and watch the total change."
+   },
+   "bancada": {
+    "tipo": "linhas",
+    "modo": "marcar",
+    "tabela": {
+     "pt": "Vendas da Loja Cometa",
+     "en": "Comet Store sales"
+    },
+    "colunas": [
+     {
+      "id": "id",
+      "pt": "VendaId",
+      "en": "SaleId",
+      "tipo": "texto"
+     },
+     {
+      "id": "dia",
+      "pt": "Dia",
+      "en": "Day",
+      "tipo": "texto"
+     },
+     {
+      "id": "cliente",
+      "pt": "Cliente",
+      "en": "Customer",
+      "tipo": "texto"
+     },
+     {
+      "id": "valor",
+      "pt": "Valor",
+      "en": "Amount",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "V101",
+      {
+       "pt": "02/03",
+       "en": "Mar 2"
+      },
+      "Ana",
+      120
+     ],
+     [
+      "V102",
+      {
+       "pt": "02/03",
+       "en": "Mar 2"
+      },
+      "Bruno",
+      80
+     ],
+     [
+      "V103",
+      {
+       "pt": "03/03",
+       "en": "Mar 3"
+      },
+      "Carla",
+      200
+     ],
+     [
+      "V103",
+      {
+       "pt": "03/03",
+       "en": "Mar 3"
+      },
+      "Carla",
+      200
+     ],
+     [
+      "V104",
+      {
+       "pt": "04/03",
+       "en": "Mar 4"
+      },
+      "Diego",
+      60
+     ],
+     [
+      "V105",
+      {
+       "pt": "05/03",
+       "en": "Mar 5"
+      },
+      "Ana",
+      120
+     ],
+     [
+      "V106",
+      {
+       "pt": "05/03",
+       "en": "Mar 5"
+      },
+      "Elisa",
+      150
+     ],
+     [
+      "V106",
+      {
+       "pt": "05/03",
+       "en": "Mar 5"
+      },
+      "Elisa",
+      150
+     ]
+    ],
+    "alvo": [
+     3,
+     7
+    ],
+    "total": {
+     "c": "valor",
+     "rotulo": {
+      "pt": "Receita do painel",
+      "en": "Dashboard revenue"
+     }
+    },
+    "fb": {
+     "pt": "Procure VendaId repetida. A Ana compra duas vezes, mas com VendaIds diferentes: são duas compras.",
+     "en": "Look for repeated SaleIds. Ana buys twice, but with different SaleIds: those are two purchases."
+    },
+    "ok": {
+     "pt": "V103 e V106 estavam em dobro. A receita real é bem menor.",
+     "en": "V103 and V106 were doubled. The real revenue is much lower."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Leia a coluna VendaId de cima para baixo.",
+     "en": "Read the SaleId column from top to bottom."
+    },
+    {
+     "pt": "Duas VendaIds aparecem duas vezes cada.",
+     "en": "Two SaleIds appear twice each."
+    },
+    {
+     "pt": "Demonstração: marque a **segunda V103** e a **segunda V106**. A Ana (V101 e V105) comprou duas vezes de verdade.",
+     "en": "Walkthrough: mark the **second V103** and the **second V106**. Ana (V101 and V105) really bought twice."
+    }
+   ],
+   "explicacao": {
+    "pt": "Duplicata se acha pela chave repetida, não por valores parecidos.",
+    "en": "Duplicates are found by a repeated key, not by similar values."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Se houver vendas duplicadas, a receita que o painel mostra está…",
+     "en": "If there are duplicate sales, the revenue the dashboard shows is…"
+    },
+    "opcoes": [
+     {
+      "pt": "maior do que a real",
+      "en": "higher than reality"
+     },
+     {
+      "pt": "menor do que a real",
+      "en": "lower than reality"
+     },
+     {
+      "pt": "igual à real",
+      "en": "the same as reality"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "Cada duplicata soma de novo um valor que já tinha sido contado.",
+     "en": "Each duplicate adds again an amount that was already counted."
+    }
+   },
+   "id": "duplicatas.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Sem as duplicatas, qual é a **receita real** de março?",
+    "en": "Without the duplicates, what is March's **real revenue**?"
+   },
+   "valor": 730,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 1080,
+     "fb": {
+      "pt": "Esse é o total com as duplicatas.",
+      "en": "That's the total with the duplicates."
+     }
+    },
+    {
+     "valor": 610,
+     "fb": {
+      "pt": "Você tirou a Ana também (V105), mas ela comprou duas vezes de verdade.",
+      "en": "You removed Ana too (V105), but she really bought twice."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Some só uma vez cada VendaId.",
+     "en": "Add each SaleId only once."
+    },
+    {
+     "pt": "O total com duplicatas era 1.080. Quanto valiam as duas linhas a mais?",
+     "en": "The total with duplicates was 1,080. How much were the two extra rows worth?"
+    },
+    {
+     "pt": "Demonstração: 1.080 − 200 (V103 extra) − 150 (V106 extra) = **730**.",
+     "en": "Walkthrough: 1,080 − 200 (extra V103) − 150 (extra V106) = **730**."
+    }
+   ],
+   "explicacao": {
+    "pt": "O painel mostrava 1.080; a receita real era 730, quase 50% a menos.",
+    "en": "The dashboard showed 1,080; the real revenue was 730, almost 50% less."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Vendas da Loja Cometa",
+     "en": "Comet Store sales"
+    },
+    "colunas": [
+     {
+      "id": "id",
+      "pt": "VendaId",
+      "en": "SaleId",
+      "tipo": "texto"
+     },
+     {
+      "id": "dia",
+      "pt": "Dia",
+      "en": "Day",
+      "tipo": "texto"
+     },
+     {
+      "id": "cliente",
+      "pt": "Cliente",
+      "en": "Customer",
+      "tipo": "texto"
+     },
+     {
+      "id": "valor",
+      "pt": "Valor",
+      "en": "Amount",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "V101",
+      {
+       "pt": "02/03",
+       "en": "Mar 2"
+      },
+      "Ana",
+      120
+     ],
+     [
+      "V102",
+      {
+       "pt": "02/03",
+       "en": "Mar 2"
+      },
+      "Bruno",
+      80
+     ],
+     [
+      "V103",
+      {
+       "pt": "03/03",
+       "en": "Mar 3"
+      },
+      "Carla",
+      200
+     ],
+     [
+      "V103",
+      {
+       "pt": "03/03",
+       "en": "Mar 3"
+      },
+      "Carla",
+      200
+     ],
+     [
+      "V104",
+      {
+       "pt": "04/03",
+       "en": "Mar 4"
+      },
+      "Diego",
+      60
+     ],
+     [
+      "V105",
+      {
+       "pt": "05/03",
+       "en": "Mar 5"
+      },
+      "Ana",
+      120
+     ],
+     [
+      "V106",
+      {
+       "pt": "05/03",
+       "en": "Mar 5"
+      },
+      "Elisa",
+      150
+     ],
+     [
+      "V106",
+      {
+       "pt": "05/03",
+       "en": "Mar 5"
+      },
+      "Elisa",
+      150
+     ]
+    ]
+   },
+   "id": "duplicatas.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Duas linhas: mesmo cliente, mesmo valor, mesmo dia, mas **VendaIds diferentes**. São duplicatas?",
+    "en": "Two rows: same customer, same amount, same day, but **different SaleIds**. Are they duplicates?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Não dá para afirmar: podem ser duas compras reais. Confira na origem antes de apagar",
+      "en": "Can't say for sure: they may be two real purchases. Check the source before deleting"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Chaves diferentes indicam vendas diferentes; só a origem confirma um erro.",
+      "en": "Right. Different keys mean different sales; only the source can confirm an error."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim, valores iguais sempre são duplicatas",
+      "en": "Yes, equal values are always duplicates"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Duas pessoas pedindo o mesmo café no mesmo dia é normal.",
+      "en": "Two people ordering the same coffee on the same day is normal."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim, e é melhor apagar as duas",
+      "en": "Yes, and it's best to delete both"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Apagar as duas tira dinheiro real do total.",
+      "en": "Deleting both removes real money from the total."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que identifica uma venda?",
+     "en": "What identifies a sale?"
+    },
+    {
+     "pt": "Se a chave é diferente, o sistema registrou duas vendas.",
+     "en": "If the key is different, the system recorded two sales."
+    },
+    {
+     "pt": "Demonstração: VendaIds diferentes = **duas vendas registradas**. Só a origem (o caixa, o sistema) diz se uma é erro.",
+     "en": "Walkthrough: different SaleIds = **two recorded sales**. Only the source (the till, the system) can say if one is an error."
+    }
+   ],
+   "explicacao": {
+    "pt": "Na dúvida, investigue a origem: apagar dado real é tão ruim quanto somar duplicata.",
+    "en": "When in doubt, check the source: deleting real data is as bad as adding a duplicate."
+   },
+   "quem": "otavio",
+   "id": "duplicatas.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Duplicata** = mesma chave repetida para o mesmo acontecimento. Infla o total; ache pela chave, confirme na origem.",
+  "en": "**Duplicate** = the same key repeated for the same event. It inflates totals; find it by key, confirm at the source."
+ }
+}

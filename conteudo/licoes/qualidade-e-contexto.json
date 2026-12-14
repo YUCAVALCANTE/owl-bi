@@ -1,0 +1,288 @@
+{
+ "id": "qualidade-e-contexto",
+ "mundo": "02",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Qualidade e contexto",
+  "en": "Quality and context"
+ },
+ "seo": {
+  "slug": "qualidade-de-dados-problemas-comuns",
+  "titulo": {
+   "pt": "Qualidade de dados: vazios, unidades e categorias bagunçadas (aula grátis)",
+   "en": "Data quality: blanks, units and messy categories (free lesson)"
+  },
+  "descricao": {
+   "pt": "Valores vazios, unidades misturadas, “SP” e “São Paulo” na mesma coluna e mês incompleto: aprenda a checar a qualidade dos dados antes do painel. Grátis.",
+   "en": "Blank values, mixed units, “NY” and “New York” in the same column and an incomplete month: learn to check data quality before the dashboard. Free."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Dado chega sujo. Os problemas mais comuns: **valor vazio**, **unidade misturada** (kg e g na mesma coluna), **categoria escrita de jeitos diferentes** (“SP”, “sp”, “São Paulo”) e **valor impossível** (idade 230).",
+    "en": "Data arrives dirty. The most common problems: **blank values**, **mixed units** (kg and g in the same column), **categories written in different ways** (“NY”, “ny”, “New York”) and **impossible values** (age 230)."
+   },
+   "titulo": {
+    "pt": "Quatro sujeiras clássicas",
+    "en": "Four classic kinds of dirt"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Qualidade de dados",
+     "en": "Data quality"
+    },
+    "def": {
+     "pt": "Quanto os dados são completos, coerentes e corretos para a pergunta que você quer responder.",
+     "en": "How complete, consistent and correct the data is for the question you want to answer."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "E tem o **contexto**: o mês ainda não acabou? Venda cancelada conta? Um número só faz sentido junto com o que ele **não** mostra. Eu sempre pergunto de onde o dado veio e quando foi carregado.",
+    "en": "And there's **context**: has the month finished? Do cancelled sales count? A number only makes sense alongside what it **doesn't** show. I always ask where the data came from and when it was loaded."
+   },
+   "titulo": {
+    "pt": "O que o número não mostra",
+    "en": "What the number doesn't show"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Classifique cada problema encontrado na base da Loja Cometa.",
+    "en": "Classify each problem found in Comet Store's data."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "vazio",
+      "texto": {
+       "pt": "Vazio",
+       "en": "Blank"
+      }
+     },
+     {
+      "id": "unidade",
+      "texto": {
+       "pt": "Unidade",
+       "en": "Unit"
+      }
+     },
+     {
+      "id": "categoria",
+      "texto": {
+       "pt": "Categoria",
+       "en": "Category"
+      }
+     },
+     {
+      "id": "impossivel",
+      "texto": {
+       "pt": "Impossível",
+       "en": "Impossible"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Cidade: “recife”, “Recife” e “REC” na mesma coluna",
+       "en": "City: “recife”, “Recife” and “REC” in the same column"
+      },
+      "certa": "categoria"
+     },
+     {
+      "texto": {
+       "pt": "Peso: 2 (em kg) e 2000 (em g) na mesma coluna",
+       "en": "Weight: 2 (in kg) and 2000 (in g) in the same column"
+      },
+      "certa": "unidade"
+     },
+     {
+      "texto": {
+       "pt": "Valor da venda em branco",
+       "en": "Sale amount left blank"
+      },
+      "certa": "vazio"
+     },
+     {
+      "texto": {
+       "pt": "Idade do cliente: 230 anos",
+       "en": "Customer age: 230 years"
+      },
+      "certa": "impossivel"
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Leia cada problema e pergunte: falta algo, mistura algo ou não pode existir?",
+     "en": "Read each problem and ask: is something missing, mixed or impossible?"
+    },
+    {
+     "pt": "Nomes diferentes para a mesma cidade é problema de categoria.",
+     "en": "Different names for the same city is a category problem."
+    },
+    {
+     "pt": "Demonstração: cidade → **categoria**; kg e g → **unidade**; em branco → **vazio**; 230 anos → **impossível**.",
+     "en": "Walkthrough: city → **category**; kg and g → **unit**; blank → **blank**; 230 years → **impossible**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Dar nome ao problema é o primeiro passo para corrigir.",
+    "en": "Naming the problem is the first step to fixing it."
+   },
+   "id": "qualidade-e-contexto.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "O lote L3 ficou **sem pesagem**. Qual é a média de farinha por lote **pesado**?",
+    "en": "Batch L3 has **no weigh-in**. What is the average flour per **weighed** batch?"
+   },
+   "valor": 20,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 15,
+     "fb": {
+      "pt": "Você contou o vazio como zero: 60 ÷ 4. O lote L3 não pesou zero; ele não foi pesado.",
+      "en": "You counted the blank as zero: 60 ÷ 4. Batch L3 didn't weigh zero; it wasn't weighed."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O vazio não é zero: é “não sei”.",
+     "en": "Blank isn't zero: it's “I don't know”."
+    },
+    {
+     "pt": "Some os pesos que existem e divida por quantos lotes têm peso.",
+     "en": "Add the weights that exist and divide by how many batches have a weight."
+    },
+    {
+     "pt": "Demonstração: (10 + 20 + 30) ÷ 3 = **20**. Contar o vazio como zero daria 15, uma média falsa.",
+     "en": "Walkthrough: (10 + 20 + 30) ÷ 3 = **20**. Counting the blank as zero would give 15, a false average."
+    }
+   ],
+   "explicacao": {
+    "pt": "Ferramentas de BI ignoram o vazio na média. Tratar vazio como zero puxa a média para baixo.",
+    "en": "BI tools ignore blanks in averages. Treating blank as zero drags the average down."
+   },
+   "unidade": "kg",
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Pesagens",
+     "en": "Weigh-ins"
+    },
+    "colunas": [
+     {
+      "id": "lote",
+      "pt": "Lote",
+      "en": "Batch",
+      "tipo": "texto"
+     },
+     {
+      "id": "kg",
+      "pt": "Farinha (kg)",
+      "en": "Flour (kg)",
+      "tipo": "num"
+     }
+    ],
+    "linhas": [
+     [
+      "L1",
+      10
+     ],
+     [
+      "L2",
+      20
+     ],
+     [
+      "L3",
+      null
+     ],
+     [
+      "L4",
+      30
+     ]
+    ]
+   },
+   "id": "qualidade-e-contexto.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A receita de março caiu 40% em relação a fevereiro! A base foi carregada hoje, **dia 18 de março**. O que você responde?",
+    "en": "March revenue fell 40% compared with February! The data was loaded today, **March 18**. What do you answer?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Março ainda não acabou: compare os primeiros 18 dias de cada mês",
+      "en": "March isn't over yet: compare the first 18 days of each month"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso. Comparar mês incompleto com mês cheio sempre parece queda.",
+      "en": "Right. Comparing an incomplete month with a full one always looks like a drop."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Precisamos cortar custos imediatamente",
+      "en": "We need to cut costs immediately"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A queda pode nem existir: o mês ainda está pela metade.",
+      "en": "The drop may not even exist: the month is only half done."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Os dados de fevereiro estão errados",
+      "en": "February's data is wrong"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Fevereiro está completo; quem está pela metade é março.",
+      "en": "February is complete; March is the one that's half done."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Até que dia vão os dados de março?",
+     "en": "Up to which day does March data go?"
+    },
+    {
+     "pt": "Fevereiro tem o mês inteiro; março, só 18 dias.",
+     "en": "February has the whole month; March, only 18 days."
+    },
+    {
+     "pt": "Demonstração: compare **1 a 18 de março com 1 a 18 de fevereiro**. Período igual, comparação justa.",
+     "en": "Walkthrough: compare **March 1–18 with February 1–18**. Equal period, fair comparison."
+    }
+   ],
+   "explicacao": {
+    "pt": "Contexto primeiro: de quando é o dado e o que ainda não chegou.",
+    "en": "Context first: when the data is from and what hasn't arrived yet."
+   },
+   "quem": "otavio",
+   "id": "qualidade-e-contexto.3"
+  }
+ ],
+ "diario": {
+  "pt": "Antes do painel: procure **vazios, unidades misturadas, categorias bagunçadas e valores impossíveis**, e pergunte o **contexto**.",
+  "en": "Before the dashboard: look for **blanks, mixed units, messy categories and impossible values**, and ask about **context**."
+ }
+}

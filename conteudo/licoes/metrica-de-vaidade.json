@@ -1,0 +1,302 @@
+{
+ "id": "metrica-de-vaidade",
+ "mundo": "01",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Métrica de vaidade",
+  "en": "Vanity metrics"
+ },
+ "seo": {
+  "slug": "metrica-de-vaidade-vs-metrica-acionavel",
+  "titulo": {
+   "pt": "Métrica de vaidade vs. métrica acionável: como diferenciar (aula grátis)",
+   "en": "Vanity vs. actionable metrics: how to tell them apart (free lesson)"
+  },
+  "descricao": {
+   "pt": "Seguidores e totais acumulados enganam. Aprenda o teste da métrica de vaidade e troque números bonitos por indicadores que guiam decisões, com exercícios grátis.",
+   "en": "Followers and all-time totals mislead. Learn the vanity-metric test and swap pretty numbers for indicators that guide decisions, with free exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Tem número que só sobe e deixa todo mundo feliz: total de visitas, seguidores, downloads acumulados. Bonito no painel, mas não diz **o que fazer**. É a **métrica de vaidade**.",
+    "en": "Some numbers only go up and make everyone happy: total visits, followers, all-time downloads. Pretty on a dashboard, but they don't say **what to do**. That's a **vanity metric**."
+   },
+   "titulo": {
+    "pt": "O número que só sobe",
+    "en": "The number that only goes up"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Métrica de vaidade",
+     "en": "Vanity metric"
+    },
+    "def": {
+     "pt": "Número que impressiona mas não orienta nenhuma ação. Costuma ser um total acumulado.",
+     "en": "A number that impresses but guides no action. Often an all-time total."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "O teste que eu uso: **se esse número caísse pela metade, o que eu faria diferente?** Se a resposta é “nada”, é vaidade. A métrica **acionável** liga causa e efeito, e quase sempre é uma taxa ou um valor por período.",
+    "en": "The test I use: **if this number dropped by half, what would I do differently?** If the answer is “nothing”, it's vanity. An **actionable** metric links cause and effect, and is almost always a rate or a value per period."
+   },
+   "titulo": {
+    "pt": "O teste da metade",
+    "en": "The half test"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Métrica acionável",
+     "en": "Actionable metric"
+    },
+    "def": {
+     "pt": "Número que, se mudar, muda uma decisão. Exemplo: taxa de conversão por semana.",
+     "en": "A number that, if it changes, changes a decision. Example: weekly conversion rate."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Toda vez que me mostram um total acumulado, eu pergunto: **comparado com o quê?**",
+    "en": "Every time someone shows me an all-time total, I ask: **compared to what?**"
+   },
+   "quem": "otavio"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Separe as métricas de **vaidade** das **acionáveis**.",
+    "en": "Separate the **vanity** metrics from the **actionable** ones."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "vaidade",
+      "texto": {
+       "pt": "Vaidade",
+       "en": "Vanity"
+      }
+     },
+     {
+      "id": "acao",
+      "texto": {
+       "pt": "Acionável",
+       "en": "Actionable"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Total de visitas desde a inauguração",
+       "en": "Total visits since opening"
+      },
+      "certa": "vaidade",
+      "fb": {
+       "pt": "É acumulado: nunca cai, então não avisa quando algo piora.",
+       "en": "It's cumulative: it never falls, so it never warns you when something gets worse."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Taxa de visitas que viram pedido, por semana",
+       "en": "Weekly rate of visits that turn into orders"
+      },
+      "certa": "acao",
+      "fb": {
+       "pt": "Se cair, você investiga o site ou o preço: é acionável.",
+       "en": "If it drops, you check the website or the price: it's actionable."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Seguidores nas redes",
+       "en": "Social media followers"
+      },
+      "certa": "vaidade",
+      "fb": {
+       "pt": "Seguidores sobem sem que ninguém compre nada.",
+       "en": "Followers grow without anyone buying anything."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Clientes que voltaram em 30 dias (%)",
+       "en": "Customers who came back within 30 days (%)"
+      },
+      "certa": "acao",
+      "fb": {
+       "pt": "Mede se as pessoas gostaram a ponto de voltar.",
+       "en": "It measures whether people liked it enough to come back."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Pedidos atrasados por semana",
+       "en": "Late orders per week"
+      },
+      "certa": "acao",
+      "fb": {
+       "pt": "Se sobe, você mexe na entrega: é acionável.",
+       "en": "If it rises, you fix delivery: it's actionable."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Aplique o teste da metade em cada uma.",
+     "en": "Apply the half test to each one."
+    },
+    {
+     "pt": "Totais acumulados e seguidores quase sempre são vaidade; taxas por período quase sempre são acionáveis.",
+     "en": "All-time totals and followers are almost always vanity; rates per period are almost always actionable."
+    },
+    {
+     "pt": "Demonstração: **total de visitas** e **seguidores** são vaidade; **conversão semanal**, **clientes que voltaram** e **pedidos atrasados** são acionáveis.",
+     "en": "Walkthrough: **total visits** and **followers** are vanity; **weekly conversion**, **returning customers** and **late orders** are actionable."
+    }
+   ],
+   "explicacao": {
+    "pt": "Taxa ou valor por período costuma ser acionável; total acumulado costuma ser vaidade.",
+    "en": "A rate or value per period is usually actionable; an all-time total is usually vanity."
+   },
+   "id": "metrica-de-vaidade.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Eu adorei: nossos **downloads acumulados** só sobem! O app está ótimo, né?",
+    "en": "I love it: our **all-time downloads** keep going up! The app is doing great, right?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Não dá para saber: um acumulado nunca cai, então não mostra se este mês foi bom ou ruim",
+      "en": "Can't tell: a cumulative total never falls, so it doesn't show whether this month was good or bad"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Exato. Compare downloads por mês, ou quantos usam o app de verdade.",
+      "en": "Exactly. Compare downloads per month, or how many people actually use the app."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim, se o número sobe o app está ótimo",
+      "en": "Yes, if the number goes up the app is great"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um acumulado sobe até num mês péssimo, com um download só.",
+      "en": "A cumulative total rises even in a terrible month with a single download."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não, porque downloads são sempre números falsos",
+      "en": "No, because downloads are always fake numbers"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os números podem ser verdadeiros; o problema é que o acumulado não compara nada.",
+      "en": "The numbers can be real; the problem is that the total compares nothing."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Um acumulado pode cair?",
+     "en": "Can a cumulative total go down?"
+    },
+    {
+     "pt": "Se nunca cai, ele avisaria um mês ruim?",
+     "en": "If it never falls, would it warn you about a bad month?"
+    },
+    {
+     "pt": "Demonstração: 10.000 downloads em janeiro e 10.010 em fevereiro: o acumulado subiu, mas fevereiro teve só 10. **Acumulado não compara.**",
+     "en": "Walkthrough: 10,000 downloads in January and 10,010 in February: the total went up, but February had only 10. **Totals don't compare.**"
+    }
+   ],
+   "explicacao": {
+    "pt": "Para avaliar, compare períodos: por mês, por semana, contra a meta.",
+    "en": "To evaluate, compare periods: per month, per week, against the goal."
+   },
+   "quem": "lia",
+   "id": "metrica-de-vaidade.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Como transformar “**total de visitas ao site**” numa métrica acionável?",
+    "en": "How do you turn “**total website visits**” into an actionable metric?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porcentagem das visitas que viraram pedido, por semana",
+      "en": "Percentage of visits that became orders, per week"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Agora o número cai quando o site atrapalha, e isso pede uma ação.",
+      "en": "Now the number falls when the website gets in the way, and that calls for action."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Total de visitas em letras maiores no painel",
+      "en": "Total visits in bigger letters on the dashboard"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Tamanho não muda o que o número diz.",
+      "en": "Size doesn't change what the number says."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Total de visitas somado com o de seguidores",
+      "en": "Total visits added to followers"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Somar duas vaidades dá uma vaidade maior.",
+      "en": "Adding two vanities gives a bigger vanity."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que transforma um total em algo que pode piorar?",
+     "en": "What turns a total into something that can get worse?"
+    },
+    {
+     "pt": "Divida por algo e olhe por período.",
+     "en": "Divide it by something and look per period."
+    },
+    {
+     "pt": "Demonstração: visitas → **pedidos ÷ visitas, por semana**. Se cair de 5% para 3%, você sabe que precisa agir.",
+     "en": "Walkthrough: visits → **orders ÷ visits, per week**. If it drops from 5% to 3%, you know you need to act."
+    }
+   ],
+   "explicacao": {
+    "pt": "Uma razão por período transforma um número bonito num sinal de ação.",
+    "en": "A ratio per period turns a pretty number into a signal for action."
+   },
+   "id": "metrica-de-vaidade.3"
+  }
+ ],
+ "diario": {
+  "pt": "Teste da metade: se o número caísse pela metade, o que você faria diferente? Se nada, é **vaidade**.",
+  "en": "Half test: if the number dropped by half, what would you do differently? If nothing, it's **vanity**."
+ }
+}

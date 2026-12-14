@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>Contexto de filtro no DAX e no Power BI, explicado do zero (aula grátis) · Owl.bi</title>
+<meta name="description" content="A mesma medida dá um valor em cada célula do painel: é o contexto de filtro. Entenda como as medidas se recalculam e por que razões não se somam. Grátis.">
+<link rel="canonical" href="https://yucavalcante.com/owl-bi/aulas/contexto-de-filtro-dax-power-bi/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Contexto de filtro no DAX e no Power BI, explicado do zero (aula grátis)">
+<meta property="og:description" content="A mesma medida dá um valor em cada célula do painel: é o contexto de filtro. Entenda como as medidas se recalculam e por que razões não se somam. Grátis.">
+<meta property="og:url" content="https://yucavalcante.com/owl-bi/aulas/contexto-de-filtro-dax-power-bi/">
+<meta property="og:image" content="https://yucavalcante.com/owl-bi/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Contexto de filtro no DAX e no Power BI, explicado do zero (aula grátis)",
+  "description": "A mesma medida dá um valor em cada célula do painel: é o contexto de filtro. Entenda como as medidas se recalculam e por que razões não se somam. Grátis.",
+  "url": "https://yucavalcante.com/owl-bi/aulas/contexto-de-filtro-dax-power-bi/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Contexto de filtro"
+  ],
+  "image": "https://yucavalcante.com/owl-bi/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de BI grátis do zero · Owl.bi",
+   "url": "https://yucavalcante.com/owl-bi/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Owl.bi",
+    "item": "https://yucavalcante.com/owl-bi/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Contexto de filtro no DAX e no Power BI, explicado do zero (aula grátis)",
+    "item": "https://yucavalcante.com/owl-bi/aulas/contexto-de-filtro-dax-power-bi/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Owl<em>.bi</em></span></a>
+    <a class="b-jogar" href="../../#/licao/contexto-de-filtro">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Owl.bi</a> › <a href="../../ementa/#ementa">Mundo 04 · <span lang="en">Measures</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 04 · Medidas</p>
+    <h1>Contexto de filtro no DAX e no Power BI, explicado do zero (aula grátis)</h1>
+    <p class="lead">A mesma medida dá um valor em cada célula do painel: é o contexto de filtro. Entenda como as medidas se recalculam e por que razões não se somam. Grátis.</p>
+    <p><a class="cta" href="../../#/licao/contexto-de-filtro">Praticar esta aula jogando: “Contexto de filtro”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>Uma medida, muitos valores</h3>
+      <p>Num painel, a medida Receita aparece em vários lugares: no total, na linha da loja A, na coluna de fevereiro. O valor muda em cada um, mas a medida é a <strong>mesma</strong>. O que muda é o <strong>contexto de filtro</strong>: as linhas que sobram depois dos filtros daquele ponto.</p>
+      <h3>Razões se recalculam</h3>
+      <p>Por isso razões precisam ser medidas, e não colunas somadas. Somar a porcentagem de atraso das lojas não dá a porcentagem da rede: em cada contexto, a razão precisa ser <strong>recalculada</strong>.</p>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>Contexto de filtro</dt><dd><p>O conjunto de filtros ativos num ponto do painel (loja, mês, categoria). A medida é calculada só com as linhas que passam por eles.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Com o filtro <strong>Mês = Fev</strong>, quanto dá a medida Receita?</p>
+      <p>Demonstração: Fev A 120 + Fev B 90 = <strong>210</strong>.</p>
+      <p class="conclusao">O contexto (Fev) escolheu as linhas; a medida (SOMA) fez o resto.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra"><strong>Contexto de filtro</strong> = as linhas que sobram num ponto do painel. A medida se recalcula em cada um; razões <strong>não se somam</strong>.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática no Observatório Mercúrio: você monta árvores de métricas, caça duplicatas, liga o modelo estrela como uma constelação e escreve medidas que o jogo confere em cada filtro, prevendo o resultado antes de ver, com pistas em três degraus e a coruja Owl reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/contexto-de-filtro">Jogar “Contexto de filtro”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: Filter context in DAX and Power BI, explained from zero (free lesson)</summary>
+      <div>
+        <p>The same measure gives a value in each dashboard cell: that&#x27;s filter context. Understand how measures recalculate and why ratios don&#x27;t add up. Free.</p>
+        <p>On a dashboard, the Revenue measure shows up in several places: in the total, in store A&#x27;s row, in February&#x27;s column. The value changes in each one, but the measure is the <strong>same</strong>. What changes is the <strong>filter context</strong>: the rows left after that spot&#x27;s filters.</p>
+        <p>That&#x27;s why ratios must be measures, not summed columns. Adding up the stores&#x27; late percentages doesn&#x27;t give the network&#x27;s percentage: in each context, the ratio must be <strong>recalculated</strong>.</p>
+        <p class="regra"><strong>Filter context</strong> = the rows left at one spot of the dashboard. The measure recalculates in each one; ratios <strong>don&#x27;t add up</strong>.</p>
+        <p><a href="../../?lang=en#/licao/contexto-de-filtro">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Owl.bi</h2>
+      <ol>
+        <li><a href="../pergunta-de-negocio-business-intelligence/">Mundo 01 · Pergunta de negócio em BI</a></li>
+        <li><a href="../metrica-de-vaidade-vs-metrica-acionavel/">Mundo 01 · Métrica de vaidade vs. métrica acionável</a></li>
+        <li><a href="../arvore-de-metricas-kpi/">Mundo 01 · Árvore de métricas</a></li>
+        <li><a href="../objetivo-mensuravel-meta-kpi/">Mundo 01 · Como escrever um objetivo mensurável com KPI e meta (aula grátis)</a></li>
+        <li><a href="../grao-da-tabela-granularidade-dados/">Mundo 02 · Grão da tabela (granularidade)</a></li>
+        <li><a href="../chave-primaria-o-que-e/">Mundo 02 · O que é chave primária</a></li>
+        <li><a href="../dados-duplicados-como-encontrar/">Mundo 02 · Dados duplicados</a></li>
+        <li><a href="../qualidade-de-dados-problemas-comuns/">Mundo 02 · Qualidade de dados</a></li>
+        <li><a href="../tabela-fato-e-dimensao/">Mundo 03 · Tabela fato e tabela dimensão</a></li>
+        <li><a href="../esquema-estrela-star-schema-power-bi/">Mundo 03 · Esquema estrela (star schema) no Power BI</a></li>
+        <li><a href="../relacionamento-um-para-muitos-power-bi/">Mundo 03 · Relacionamento um para muitos e direção do filtro (aula grátis)</a></li>
+        <li><a href="../por-que-usar-esquema-estrela-tabela-unica/">Mundo 03 · Esquema estrela ou tabela única? Por que modelar (aula grátis)</a></li>
+        <li><a href="../medidas-power-bi-soma-contagem/">Mundo 04 · Medidas no Power BI</a></li>
+        <li><a href="../media-ponderada-preco-medio-kpi/">Mundo 04 · Preço médio certo</a></li>
+        <li><a href="../contagem-distinta-distinctcount-ticket-medio/">Mundo 04 · Contagem distinta (DISTINCTCOUNT) e ticket médio certo (aula grátis)</a></li>
+        <li aria-current="page"><span>Mundo 04 · Contexto de filtro no DAX e no Power BI, explicado do zero (aula grátis)</span></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Owl.bi faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

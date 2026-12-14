@@ -1,0 +1,335 @@
+{
+ "id": "fato-ou-dimensao",
+ "mundo": "03",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Fato ou dimensão?",
+  "en": "Fact or dimension?"
+ },
+ "seo": {
+  "slug": "tabela-fato-e-dimensao",
+  "titulo": {
+   "pt": "Tabela fato e tabela dimensão: a diferença (aula grátis)",
+   "en": "Fact table vs dimension table: the difference (free lesson)"
+  },
+  "descricao": {
+   "pt": "Fato guarda os acontecimentos e seus números; dimensão descreve quem, o quê, onde e quando. Aprenda modelagem dimensional do zero, com exercícios grátis.",
+   "en": "Facts hold events and their numbers; dimensions describe who, what, where and when. Learn dimensional modelling from zero, with free exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Hora de montar o modelo. Toda pergunta de negócio tem dois lados: **o que aconteceu** (uma venda, uma visita, com números como quantidade e valor) e **o que descreve** o acontecimento (quem, o quê, onde, quando).",
+    "en": "Time to build the model. Every business question has two sides: **what happened** (a sale, a visit, with numbers like quantity and amount) and **what describes** the event (who, what, where, when)."
+   },
+   "titulo": {
+    "pt": "Dois lados de toda pergunta",
+    "en": "Two sides of every question"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Tabela fato",
+     "en": "Fact table"
+    },
+    "def": {
+     "pt": "Guarda os acontecimentos do negócio, um por linha, com os números que se somam (quantidade, valor).",
+     "en": "Holds the business events, one per row, with the numbers that get added up (quantity, amount)."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "As **dimensões** são as tabelas que descrevem: Produtos (o quê), Clientes (quem), Lojas (onde), Calendário (quando). É por elas que você **filtra e agrupa**: vendas por categoria, por cidade, por mês.",
+    "en": "**Dimensions** are the tables that describe: Products (what), Customers (who), Stores (where), Calendar (when). They're what you **filter and group** by: sales by category, by city, by month."
+   },
+   "titulo": {
+    "pt": "Quem, o quê, onde, quando",
+    "en": "Who, what, where, when"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Tabela dimensão",
+     "en": "Dimension table"
+    },
+    "def": {
+     "pt": "Descreve uma coisa do negócio (produto, cliente, loja, data), uma linha por coisa, para filtrar e agrupar.",
+     "en": "Describes one business thing (product, customer, store, date), one row per thing, to filter and group by."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "O método clássico tem quatro passos: escolher o **processo** (vendas), declarar o **grão** (um item vendido), escolher as **dimensões** e só então os **fatos**, os números.",
+    "en": "The classic method has four steps: choose the **process** (sales), declare the **grain** (one item sold), choose the **dimensions** and only then the **facts**, the numbers."
+   },
+   "titulo": {
+    "pt": "Os quatro passos",
+    "en": "The four steps"
+   },
+   "quem": "otavio"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Cada tabela da Rede Nebulosa é **fato** ou **dimensão**?",
+    "en": "Is each Nebula Network table a **fact** or a **dimension**?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "fato",
+      "texto": {
+       "pt": "Fato",
+       "en": "Fact"
+      }
+     },
+     {
+      "id": "dim",
+      "texto": {
+       "pt": "Dimensão",
+       "en": "Dimension"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Vendas (uma linha por item vendido, com quantidade e valor)",
+       "en": "Sales (one row per item sold, with quantity and amount)"
+      },
+      "certa": "fato"
+     },
+     {
+      "texto": {
+       "pt": "Produtos (nome, categoria, marca)",
+       "en": "Products (name, category, brand)"
+      },
+      "certa": "dim",
+      "fb": {
+       "pt": "Produtos descreve o quê: é dimensão.",
+       "en": "Products describes what: it's a dimension."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Clientes (nome, cidade, desde quando)",
+       "en": "Customers (name, city, since when)"
+      },
+      "certa": "dim",
+      "fb": {
+       "pt": "Clientes descreve quem: é dimensão.",
+       "en": "Customers describes who: it's a dimension."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Calendário (data, mês, ano, feriado)",
+       "en": "Calendar (date, month, year, holiday)"
+      },
+      "certa": "dim",
+      "fb": {
+       "pt": "Calendário descreve quando: é dimensão.",
+       "en": "Calendar describes when: it's a dimension."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Visitas ao site (uma linha por visita, com duração)",
+       "en": "Website visits (one row per visit, with duration)"
+      },
+      "certa": "fato",
+      "fb": {
+       "pt": "Cada linha é um acontecimento com um número: é fato.",
+       "en": "Each row is an event with a number: it's a fact."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Pergunte: a linha é um acontecimento ou uma coisa?",
+     "en": "Ask: is the row an event or a thing?"
+    },
+    {
+     "pt": "Acontecimentos têm data e números que se somam.",
+     "en": "Events have a date and numbers that get added up."
+    },
+    {
+     "pt": "Demonstração: **Vendas** e **Visitas** são acontecimentos (fatos); Produtos, Clientes e Calendário descrevem (dimensões).",
+     "en": "Walkthrough: **Sales** and **Visits** are events (facts); Products, Customers and Calendar describe (dimensions)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Acontecimento com números = fato. Descrição para filtrar = dimensão.",
+    "en": "Event with numbers = fact. Description to filter by = dimension."
+   },
+   "id": "fato-ou-dimensao.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "E as colunas de uma venda? Cada uma é um **número do fato** ou uma **descrição de dimensão**?",
+    "en": "What about the columns of a sale? Is each one a **fact number** or a **dimension description**?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "fato",
+      "texto": {
+       "pt": "Número do fato",
+       "en": "Fact number"
+      }
+     },
+     {
+      "id": "dim",
+      "texto": {
+       "pt": "Descrição",
+       "en": "Description"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Quantidade",
+       "en": "Quantity"
+      },
+      "certa": "fato"
+     },
+     {
+      "texto": {
+       "pt": "Valor da venda",
+       "en": "Sale amount"
+      },
+      "certa": "fato"
+     },
+     {
+      "texto": {
+       "pt": "Nome do cliente",
+       "en": "Customer name"
+      },
+      "certa": "dim",
+      "fb": {
+       "pt": "O nome descreve quem comprou.",
+       "en": "The name describes who bought."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Categoria do produto",
+       "en": "Product category"
+      },
+      "certa": "dim",
+      "fb": {
+       "pt": "Categoria descreve o produto; serve para agrupar.",
+       "en": "Category describes the product; it's used to group."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Cidade da loja",
+       "en": "Store city"
+      },
+      "certa": "dim",
+      "fb": {
+       "pt": "Cidade descreve onde.",
+       "en": "City describes where."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Dá para somar?",
+     "en": "Can you add it up?"
+    },
+    {
+     "pt": "Quantidade e valor se somam; nome e cidade, não.",
+     "en": "Quantity and amount add up; name and city don't."
+    },
+    {
+     "pt": "Demonstração: **Quantidade** e **Valor** são números do fato; nome, categoria e cidade são descrições.",
+     "en": "Walkthrough: **Quantity** and **Amount** are fact numbers; name, category and city are descriptions."
+    }
+   ],
+   "explicacao": {
+    "pt": "Números que se somam moram no fato; textos para filtrar moram nas dimensões.",
+    "en": "Numbers that add up live in the fact; text to filter by lives in the dimensions."
+   },
+   "id": "fato-ou-dimensao.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Pergunta do diretor: “quanto vendemos **por categoria**?” A categoria vem de qual tabela?",
+    "en": "The director asks: “how much did we sell **by category**?” Which table does category come from?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Da dimensão Produtos",
+      "en": "From the Products dimension"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A categoria descreve o produto; o valor vem do fato Vendas.",
+      "en": "Category describes the product; the amount comes from the Sales fact."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Do fato Vendas",
+      "en": "From the Sales fact"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O fato tem o valor; a categoria é descrição do produto.",
+      "en": "The fact has the amount; category is a description of the product."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Da dimensão Calendário",
+      "en": "From the Calendar dimension"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Calendário descreve quando, não o tipo de produto.",
+      "en": "Calendar describes when, not the kind of product."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Categoria descreve o quê?",
+     "en": "Category describes what?"
+    },
+    {
+     "pt": "Qual dimensão fala de produtos?",
+     "en": "Which dimension talks about products?"
+    },
+    {
+     "pt": "Demonstração: “por categoria” = agrupar por uma coluna de **Produtos**; “quanto vendemos” = somar o valor de **Vendas**.",
+     "en": "Walkthrough: “by category” = group by a **Products** column; “how much we sold” = add up the **Sales** amount."
+    }
+   ],
+   "explicacao": {
+    "pt": "Toda pergunta “X por Y”: X sai do fato, Y sai de uma dimensão.",
+    "en": "Every “X by Y” question: X comes from the fact, Y from a dimension."
+   },
+   "quem": "otavio",
+   "id": "fato-ou-dimensao.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Fato** = acontecimentos com números. **Dimensão** = quem, o quê, onde, quando. “X por Y”: X do fato, Y da dimensão.",
+  "en": "**Fact** = events with numbers. **Dimension** = who, what, where, when. “X by Y”: X from the fact, Y from the dimension."
+ }
+}

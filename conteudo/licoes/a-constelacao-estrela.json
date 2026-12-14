@@ -1,0 +1,535 @@
+{
+ "id": "a-constelacao-estrela",
+ "mundo": "03",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "A constelação estrela",
+  "en": "The star constellation"
+ },
+ "seo": {
+  "slug": "esquema-estrela-star-schema-power-bi",
+  "titulo": {
+   "pt": "Esquema estrela (star schema) no Power BI: como montar (aula grátis)",
+   "en": "Star schema in Power BI: how to build one (free lesson)"
+  },
+  "descricao": {
+   "pt": "Monte um esquema estrela de verdade: a tabela fato no centro, as dimensões em volta e cada uma ligada pela chave. Modelagem de dados para BI, grátis e sem programar.",
+   "en": "Build a real star schema: the fact table in the centre, dimensions around it, each connected by its key. Data modelling for BI, free and with no coding."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Agora a minha parte preferida. Ponha o fato no centro e as dimensões em volta, cada uma ligada por uma linha. Olhe para o desenho: é uma **constelação**! Por isso o nome: **esquema estrela**.",
+    "en": "Now my favourite part. Put the fact in the centre and the dimensions around it, each connected by a line. Look at the drawing: it's a **constellation**! That's where the name comes from: **star schema**."
+   },
+   "titulo": {
+    "pt": "Uma estrela no céu dos dados",
+    "en": "A star in the data sky"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Esquema estrela",
+     "en": "Star schema"
+    },
+    "def": {
+     "pt": "Modelo com a tabela fato no centro e as dimensões em volta, cada uma ligada diretamente ao fato.",
+     "en": "A model with the fact table in the centre and the dimensions around it, each connected directly to the fact."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "A linha da constelação é feita pela **chave**: a dimensão Produtos tem **ProdutoId** como chave, e o fato Vendas tem uma coluna **ProdutoId** que aponta para ela. Essa coluna do fato se chama **chave estrangeira**.",
+    "en": "The constellation line is made by the **key**: the Products dimension has **ProductId** as its key, and the Sales fact has a **ProductId** column pointing to it. That fact column is called a **foreign key**."
+   },
+   "titulo": {
+    "pt": "A linha é a chave",
+    "en": "The line is the key"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Chave estrangeira",
+     "en": "Foreign key"
+    },
+    "def": {
+     "pt": "Coluna do fato que guarda a chave de uma dimensão, ligando as duas tabelas.",
+     "en": "A column in the fact that holds a dimension's key, connecting the two tables."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a constelação da Rede Nebulosa: primeiro escolha a tabela do **centro**, depois ligue cada dimensão pela chave.",
+    "en": "Build Nebula Network's constellation: first choose the **centre** table, then connect each dimension by its key."
+   },
+   "bancada": {
+    "tipo": "estrela",
+    "escolherFato": true,
+    "fato": {
+     "id": "vendas",
+     "nome": {
+      "pt": "Vendas",
+      "en": "Sales"
+     },
+     "colunas": [
+      {
+       "pt": "VendaId",
+       "en": "SaleId"
+      },
+      {
+       "pt": "Data",
+       "en": "Date"
+      },
+      {
+       "pt": "ProdutoId",
+       "en": "ProductId"
+      },
+      {
+       "pt": "LojaId",
+       "en": "StoreId"
+      },
+      {
+       "pt": "ClienteId",
+       "en": "CustomerId"
+      },
+      {
+       "pt": "Quantidade",
+       "en": "Quantity"
+      },
+      {
+       "pt": "Valor",
+       "en": "Amount"
+      }
+     ],
+     "ligaveis": [
+      {
+       "pt": "VendaId",
+       "en": "SaleId"
+      },
+      {
+       "pt": "Data",
+       "en": "Date"
+      },
+      {
+       "pt": "ProdutoId",
+       "en": "ProductId"
+      },
+      {
+       "pt": "LojaId",
+       "en": "StoreId"
+      },
+      {
+       "pt": "ClienteId",
+       "en": "CustomerId"
+      },
+      {
+       "pt": "Valor",
+       "en": "Amount"
+      }
+     ]
+    },
+    "dims": [
+     {
+      "id": "produtos",
+      "nome": {
+       "pt": "Produtos",
+       "en": "Products"
+      },
+      "colunas": [
+       {
+        "pt": "ProdutoId",
+        "en": "ProductId"
+       },
+       {
+        "pt": "Nome",
+        "en": "Name"
+       },
+       {
+        "pt": "Categoria",
+        "en": "Category"
+       }
+      ],
+      "chave": {
+       "pt": "ProdutoId",
+       "en": "ProductId"
+      },
+      "liga": {
+       "pt": "ProdutoId",
+       "en": "ProductId"
+      },
+      "fbCentro": {
+       "pt": "Produtos descreve **o quê** foi vendido. No centro vai a tabela dos acontecimentos, com quantidade e valor.",
+       "en": "Products describes **what** was sold. The centre holds the table of events, with quantity and amount."
+      }
+     },
+     {
+      "id": "lojas",
+      "nome": {
+       "pt": "Lojas",
+       "en": "Stores"
+      },
+      "colunas": [
+       {
+        "pt": "LojaId",
+        "en": "StoreId"
+       },
+       {
+        "pt": "Cidade",
+        "en": "City"
+       },
+       {
+        "pt": "Gerente",
+        "en": "Manager"
+       }
+      ],
+      "chave": {
+       "pt": "LojaId",
+       "en": "StoreId"
+      },
+      "liga": {
+       "pt": "LojaId",
+       "en": "StoreId"
+      },
+      "fbCentro": {
+       "pt": "Lojas descreve **onde** a venda aconteceu. Ela orbita o fato.",
+       "en": "Stores describes **where** the sale happened. It orbits the fact."
+      }
+     },
+     {
+      "id": "clientes",
+      "nome": {
+       "pt": "Clientes",
+       "en": "Customers"
+      },
+      "colunas": [
+       {
+        "pt": "ClienteId",
+        "en": "CustomerId"
+       },
+       {
+        "pt": "Nome",
+        "en": "Name"
+       },
+       {
+        "pt": "Desde",
+        "en": "Since"
+       }
+      ],
+      "chave": {
+       "pt": "ClienteId",
+       "en": "CustomerId"
+      },
+      "liga": {
+       "pt": "ClienteId",
+       "en": "CustomerId"
+      },
+      "fbCentro": {
+       "pt": "Clientes descreve **quem** comprou. É uma dimensão.",
+       "en": "Customers describes **who** bought. It's a dimension."
+      }
+     }
+    ],
+    "ordemFato": [
+     1,
+     0,
+     2,
+     3
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "No centro fica a tabela que tem números e várias colunas terminadas em Id.",
+     "en": "The centre holds the table with numbers and several columns ending in Id."
+    },
+    {
+     "pt": "Cada dimensão liga pela coluna do fato que tem o nome da chave dela.",
+     "en": "Each dimension connects through the fact column named after its key."
+    },
+    {
+     "pt": "Demonstração: **Vendas** no centro; Produtos por **ProdutoId**, Lojas por **LojaId**, Clientes por **ClienteId**.",
+     "en": "Walkthrough: **Sales** in the centre; Products by **ProductId**, Stores by **StoreId**, Customers by **CustomerId**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Fato no centro, dimensões em volta, cada linha feita por uma chave: a constelação estrela.",
+    "en": "Fact in the centre, dimensions around it, each line made by a key: the star constellation."
+   },
+   "id": "a-constelacao-estrela.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Em Vendas, qual coluna é a **chave estrangeira** que aponta para Lojas?",
+    "en": "In Sales, which column is the **foreign key** pointing to Stores?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "LojaId",
+      "en": "StoreId"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Ela guarda a chave da loja em cada venda.",
+      "en": "It holds the store's key in each sale."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Valor",
+      "en": "Amount"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Valor é um número do fato, não aponta para nada.",
+      "en": "Amount is a fact number; it doesn't point to anything."
+     }
+    },
+    {
+     "texto": {
+      "pt": "VendaId",
+      "en": "SaleId"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "VendaId é a chave da própria venda.",
+      "en": "SaleId is the sale's own key."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A chave estrangeira tem o nome da chave da dimensão.",
+     "en": "The foreign key has the name of the dimension's key."
+    },
+    {
+     "pt": "A chave de Lojas é…",
+     "en": "The key of Stores is…"
+    },
+    {
+     "pt": "Demonstração: Lojas tem chave **LojaId**; em Vendas, a coluna **LojaId** aponta para ela.",
+     "en": "Walkthrough: Stores has key **StoreId**; in Sales, the **StoreId** column points to it."
+    }
+   ],
+   "explicacao": {
+    "pt": "A chave estrangeira é a ponta da linha que fica no fato.",
+    "en": "The foreign key is the end of the line that sits in the fact."
+   },
+   "id": "a-constelacao-estrela.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Outra estrela, agora com o **Calendário**. Uma das tabelas da bandeja **não pertence** a esta constelação: deixe-a de fora.",
+    "en": "Another star, now with the **Calendar**. One of the tables in the tray **doesn't belong** to this constellation: leave it out."
+   },
+   "bancada": {
+    "tipo": "estrela",
+    "fato": {
+     "id": "vendas",
+     "nome": {
+      "pt": "Vendas",
+      "en": "Sales"
+     },
+     "colunas": [
+      {
+       "pt": "Data",
+       "en": "Date"
+      },
+      {
+       "pt": "ProdutoId",
+       "en": "ProductId"
+      },
+      {
+       "pt": "LojaId",
+       "en": "StoreId"
+      },
+      {
+       "pt": "Quantidade",
+       "en": "Quantity"
+      },
+      {
+       "pt": "Valor",
+       "en": "Amount"
+      }
+     ],
+     "ligaveis": [
+      {
+       "pt": "Data",
+       "en": "Date"
+      },
+      {
+       "pt": "ProdutoId",
+       "en": "ProductId"
+      },
+      {
+       "pt": "LojaId",
+       "en": "StoreId"
+      },
+      {
+       "pt": "Quantidade",
+       "en": "Quantity"
+      }
+     ]
+    },
+    "dims": [
+     {
+      "id": "calendario",
+      "nome": {
+       "pt": "Calendário",
+       "en": "Calendar"
+      },
+      "colunas": [
+       {
+        "pt": "Data",
+        "en": "Date"
+       },
+       {
+        "pt": "Mês",
+        "en": "Month"
+       },
+       {
+        "pt": "Ano",
+        "en": "Year"
+       }
+      ],
+      "chave": {
+       "pt": "Data",
+       "en": "Date"
+      },
+      "liga": {
+       "pt": "Data",
+       "en": "Date"
+      },
+      "fbCentro": {
+       "pt": "Calendário descreve **quando**. Toda estrela tem uma, mas ela fica em volta.",
+       "en": "Calendar describes **when**. Every star has one, but it sits around the centre."
+      }
+     },
+     {
+      "id": "produtos",
+      "nome": {
+       "pt": "Produtos",
+       "en": "Products"
+      },
+      "colunas": [
+       {
+        "pt": "ProdutoId",
+        "en": "ProductId"
+       },
+       {
+        "pt": "Nome",
+        "en": "Name"
+       },
+       {
+        "pt": "Categoria",
+        "en": "Category"
+       }
+      ],
+      "chave": {
+       "pt": "ProdutoId",
+       "en": "ProductId"
+      },
+      "liga": {
+       "pt": "ProdutoId",
+       "en": "ProductId"
+      },
+      "fbCentro": {
+       "pt": "Produtos descreve **o quê** foi vendido. No centro vai a tabela dos acontecimentos, com quantidade e valor.",
+       "en": "Products describes **what** was sold. The centre holds the table of events, with quantity and amount."
+      }
+     },
+     {
+      "id": "lojas",
+      "nome": {
+       "pt": "Lojas",
+       "en": "Stores"
+      },
+      "colunas": [
+       {
+        "pt": "LojaId",
+        "en": "StoreId"
+       },
+       {
+        "pt": "Cidade",
+        "en": "City"
+       },
+       {
+        "pt": "Gerente",
+        "en": "Manager"
+       }
+      ],
+      "chave": {
+       "pt": "LojaId",
+       "en": "StoreId"
+      },
+      "liga": {
+       "pt": "LojaId",
+       "en": "StoreId"
+      },
+      "fbCentro": {
+       "pt": "Lojas descreve **onde** a venda aconteceu. Ela orbita o fato.",
+       "en": "Stores describes **where** the sale happened. It orbits the fact."
+      }
+     }
+    ],
+    "intrusas": [
+     {
+      "id": "folha",
+      "nome": {
+       "pt": "Folha de pagamento",
+       "en": "Payroll"
+      },
+      "colunas": [
+       {
+        "pt": "FuncionárioId",
+        "en": "EmployeeId"
+       },
+       {
+        "pt": "Mês",
+        "en": "Month"
+       },
+       {
+        "pt": "Salário",
+        "en": "Salary"
+       }
+      ],
+      "fb": {
+       "pt": "A folha de pagamento não tem nenhuma chave em comum com Vendas: é outro processo, com o seu próprio fato. Ela fica fora desta estrela.",
+       "en": "Payroll shares no key with Sales: it's another process, with its own fact. It stays out of this star."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Toda dimensão precisa de uma coluna em comum com o fato.",
+     "en": "Every dimension needs a column in common with the fact."
+    },
+    {
+     "pt": "Procure a tabela que não compartilha nenhuma coluna com Vendas.",
+     "en": "Look for the table that shares no column with Sales."
+    },
+    {
+     "pt": "Demonstração: Calendário por **Data**, Produtos por **ProdutoId**, Lojas por **LojaId**; a **Folha de pagamento** fica fora: “Nenhuma: não liga”.",
+     "en": "Walkthrough: Calendar by **Date**, Products by **ProductId**, Stores by **StoreId**; **Payroll** stays out: “None: doesn't connect”."
+    }
+   ],
+   "explicacao": {
+    "pt": "Uma estrela é um processo de negócio. Outro processo (a folha) ganha a sua própria estrela.",
+    "en": "A star is one business process. Another process (payroll) gets its own star."
+   },
+   "id": "a-constelacao-estrela.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Esquema estrela**: fato no centro, dimensões em volta; cada linha liga a **chave** da dimensão à **chave estrangeira** do fato.",
+  "en": "**Star schema**: fact in the centre, dimensions around; each line connects the dimension's **key** to the fact's **foreign key**."
+ }
+}

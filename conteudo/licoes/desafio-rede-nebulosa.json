@@ -1,0 +1,402 @@
+{
+ "id": "desafio-rede-nebulosa",
+ "mundo": "03",
+ "tipo": "desafio",
+ "minutos": 7,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Desafio: o modelo da Rede Nebulosa",
+  "en": "Challenge: the Nebula Network model"
+ },
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Rede Nebulosa mandou uma exportação com uma linha por **item vendido em cada pedido**, com data, produto, loja, canal, quantidade e valor. Qual é o **grão** do fato?",
+    "en": "Nebula Network sent an export with one row per **item sold in each order**, with date, product, store, channel, quantity and amount. What is the fact's **grain**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Um item vendido num pedido",
+      "en": "One item sold in an order"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O grão vem da própria descrição da exportação.",
+      "en": "The grain comes straight from the export's description."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Um pedido",
+      "en": "One order"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um pedido com três itens vira três linhas.",
+      "en": "An order with three items becomes three rows."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Um dia por loja",
+      "en": "One day per store"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso seria um fato resumido, não estas linhas.",
+      "en": "That would be a summarised fact, not these rows."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que uma linha representa, segundo a exportação?",
+     "en": "What does a row represent, according to the export?"
+    },
+    {
+     "pt": "Leia de novo: “uma linha por…”.",
+     "en": "Read again: “one row per…”."
+    },
+    {
+     "pt": "Demonstração: “uma linha por item vendido em cada pedido” = **grão de item**. Declarar o grão é o passo 2 de Kimball.",
+     "en": "Walkthrough: “one row per item sold in each order” = **item grain**. Declaring the grain is Kimball's step 2."
+    }
+   ],
+   "explicacao": {
+    "pt": "Grão declarado: agora as dimensões e os fatos se encaixam nele.",
+    "en": "Grain declared: now dimensions and facts fit into it."
+   },
+   "id": "desafio-rede-nebulosa.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a constelação. Uma das tabelas tem outro grão e **não** é dimensão desta estrela.",
+    "en": "Build the constellation. One of the tables has a different grain and is **not** a dimension of this star."
+   },
+   "bancada": {
+    "tipo": "estrela",
+    "escolherFato": true,
+    "perguntaFato": {
+     "pt": "A exportação virou cinco tabelas. Qual vai no centro?",
+     "en": "The export became five tables. Which one goes in the centre?"
+    },
+    "fato": {
+     "id": "vendas",
+     "nome": {
+      "pt": "Vendas",
+      "en": "Sales"
+     },
+     "colunas": [
+      {
+       "pt": "Data",
+       "en": "Date"
+      },
+      {
+       "pt": "ProdutoId",
+       "en": "ProductId"
+      },
+      {
+       "pt": "LojaId",
+       "en": "StoreId"
+      },
+      {
+       "pt": "CanalId",
+       "en": "ChannelId"
+      },
+      {
+       "pt": "Quantidade",
+       "en": "Quantity"
+      },
+      {
+       "pt": "Valor",
+       "en": "Amount"
+      }
+     ],
+     "ligaveis": [
+      {
+       "pt": "Data",
+       "en": "Date"
+      },
+      {
+       "pt": "ProdutoId",
+       "en": "ProductId"
+      },
+      {
+       "pt": "LojaId",
+       "en": "StoreId"
+      },
+      {
+       "pt": "CanalId",
+       "en": "ChannelId"
+      },
+      {
+       "pt": "Valor",
+       "en": "Amount"
+      }
+     ]
+    },
+    "dims": [
+     {
+      "id": "calendario",
+      "nome": {
+       "pt": "Calendário",
+       "en": "Calendar"
+      },
+      "colunas": [
+       {
+        "pt": "Data",
+        "en": "Date"
+       },
+       {
+        "pt": "Mês",
+        "en": "Month"
+       },
+       {
+        "pt": "Ano",
+        "en": "Year"
+       }
+      ],
+      "chave": {
+       "pt": "Data",
+       "en": "Date"
+      },
+      "liga": {
+       "pt": "Data",
+       "en": "Date"
+      },
+      "fbCentro": {
+       "pt": "Calendário descreve **quando**. Toda estrela tem uma, mas ela fica em volta.",
+       "en": "Calendar describes **when**. Every star has one, but it sits around the centre."
+      }
+     },
+     {
+      "id": "produtos",
+      "nome": {
+       "pt": "Produtos",
+       "en": "Products"
+      },
+      "colunas": [
+       {
+        "pt": "ProdutoId",
+        "en": "ProductId"
+       },
+       {
+        "pt": "Nome",
+        "en": "Name"
+       },
+       {
+        "pt": "Categoria",
+        "en": "Category"
+       }
+      ],
+      "chave": {
+       "pt": "ProdutoId",
+       "en": "ProductId"
+      },
+      "liga": {
+       "pt": "ProdutoId",
+       "en": "ProductId"
+      },
+      "fbCentro": {
+       "pt": "Produtos descreve **o quê** foi vendido. No centro vai a tabela dos acontecimentos, com quantidade e valor.",
+       "en": "Products describes **what** was sold. The centre holds the table of events, with quantity and amount."
+      }
+     },
+     {
+      "id": "lojas",
+      "nome": {
+       "pt": "Lojas",
+       "en": "Stores"
+      },
+      "colunas": [
+       {
+        "pt": "LojaId",
+        "en": "StoreId"
+       },
+       {
+        "pt": "Cidade",
+        "en": "City"
+       },
+       {
+        "pt": "Gerente",
+        "en": "Manager"
+       }
+      ],
+      "chave": {
+       "pt": "LojaId",
+       "en": "StoreId"
+      },
+      "liga": {
+       "pt": "LojaId",
+       "en": "StoreId"
+      },
+      "fbCentro": {
+       "pt": "Lojas descreve **onde** a venda aconteceu. Ela orbita o fato.",
+       "en": "Stores describes **where** the sale happened. It orbits the fact."
+      }
+     },
+     {
+      "id": "canais",
+      "nome": {
+       "pt": "Canais",
+       "en": "Channels"
+      },
+      "colunas": [
+       {
+        "pt": "CanalId",
+        "en": "ChannelId"
+       },
+       {
+        "pt": "Canal",
+        "en": "Channel"
+       }
+      ],
+      "chave": {
+       "pt": "CanalId",
+       "en": "ChannelId"
+      },
+      "liga": {
+       "pt": "CanalId",
+       "en": "ChannelId"
+      },
+      "fbCentro": {
+       "pt": "Canais descreve **por onde** a venda veio (loja, site, app). É dimensão.",
+       "en": "Channels describes **through where** the sale came (store, website, app). It's a dimension."
+      }
+     }
+    ],
+    "intrusas": [
+     {
+      "id": "metas",
+      "nome": {
+       "pt": "Metas mensais",
+       "en": "Monthly targets"
+      },
+      "colunas": [
+       {
+        "pt": "LojaId",
+        "en": "StoreId"
+       },
+       {
+        "pt": "Mês",
+        "en": "Month"
+       },
+       {
+        "pt": "Meta",
+        "en": "Target"
+       }
+      ],
+      "fb": {
+       "pt": "Metas tem outro grão (uma linha por loja e mês) e números próprios: é outro fato, não uma dimensão desta estrela. Ela entra no modelo depois, ligada às dimensões, não ao fato Vendas.",
+       "en": "Targets has a different grain (one row per store and month) and its own numbers: it's another fact, not a dimension of this star. It joins the model later, linked to the dimensions, not to the Sales fact."
+      },
+      "fbCentro": {
+       "pt": "Metas tem outro grão (loja e mês). O centro desta estrela são as vendas.",
+       "en": "Targets has a different grain (store and month). The centre of this star is sales."
+      }
+     }
+    ],
+    "ordemFato": [
+     2,
+     0,
+     1,
+     5,
+     3,
+     4
+    ],
+    "ok": {
+     "pt": "Constelação da Rede Nebulosa completa: Vendas no centro, quatro dimensões em volta, e as Metas guardadas para uma estrela vizinha.",
+     "en": "Nebula Network constellation complete: Sales in the centre, four dimensions around, and Targets kept for a neighbouring star."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "No centro: a tabela com números e várias chaves.",
+     "en": "In the centre: the table with numbers and several keys."
+    },
+    {
+     "pt": "Calendário por Data, Produtos, Lojas e Canais pelas suas Ids. E as Metas?",
+     "en": "Calendar by Date, Products, Stores and Channels by their Ids. And Targets?"
+    },
+    {
+     "pt": "Demonstração: **Vendas** no centro; liga Calendário (**Data**), Produtos (**ProdutoId**), Lojas (**LojaId**), Canais (**CanalId**); Metas: “**Nenhuma: não liga**”.",
+     "en": "Walkthrough: **Sales** in the centre; connect Calendar (**Date**), Products (**ProductId**), Stores (**StoreId**), Channels (**ChannelId**); Targets: “**None: doesn't connect**”."
+    }
+   ],
+   "explicacao": {
+    "pt": "Tabelas com grão diferente viram fatos diferentes, que compartilham dimensões.",
+    "en": "Tables with a different grain become different facts that share dimensions."
+   },
+   "id": "desafio-rede-nebulosa.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "No painel, alguém filtra **Cidade = Recife** na dimensão Lojas. O que acontece com a medida de receita?",
+    "en": "On the dashboard, someone filters **City = Recife** in the Stores dimension. What happens to the revenue measure?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Ela soma só as vendas das lojas de Recife",
+      "en": "It adds up only the sales of Recife stores"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O filtro desce de Lojas para Vendas pela LojaId.",
+      "en": "The filter flows from Stores to Sales through StoreId."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nada, porque a cidade não está em Vendas",
+      "en": "Nothing, because the city isn't in Sales"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não precisa estar: a relação leva o filtro até lá.",
+      "en": "It doesn't need to be: the relationship carries the filter there."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Ela filtra as lojas, mas o total continua o de todas",
+      "en": "It filters the stores, but the total stays the same"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O filtro chega ao fato e muda o total.",
+      "en": "The filter reaches the fact and changes the total."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Para que serve a linha entre Lojas e Vendas?",
+     "en": "What is the line between Stores and Sales for?"
+    },
+    {
+     "pt": "O filtro desce do 1 para o muitos.",
+     "en": "The filter flows from the one to the many."
+    },
+    {
+     "pt": "Demonstração: Recife → as LojaIds de Recife → **só as vendas dessas lojas** entram na soma.",
+     "en": "Walkthrough: Recife → Recife's StoreIds → **only those stores' sales** go into the sum."
+    }
+   ],
+   "explicacao": {
+    "pt": "Modelo pronto: as perguntas “X por Y” funcionam com um clique.",
+    "en": "Model ready: “X by Y” questions work with one click."
+   },
+   "quem": "otavio",
+   "id": "desafio-rede-nebulosa.3"
+  }
+ ],
+ "diario": {
+  "pt": "Modelar: processo → **grão** → dimensões → fatos. Grão diferente = outro fato, que compartilha dimensões.",
+  "en": "Modelling: process → **grain** → dimensions → facts. Different grain = another fact that shares dimensions."
+ }
+}

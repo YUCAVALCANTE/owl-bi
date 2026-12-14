@@ -1,0 +1,270 @@
+{
+ "id": "a-pergunta-antes-do-numero",
+ "mundo": "01",
+ "tipo": "licao",
+ "minutos": 2,
+ "quem": "owl",
+ "titulo": {
+  "pt": "A pergunta antes do número",
+  "en": "The question before the number"
+ },
+ "seo": {
+  "slug": "pergunta-de-negocio-business-intelligence",
+  "titulo": {
+   "pt": "Pergunta de negócio em BI: comece pela decisão (aula grátis)",
+   "en": "Business questions in BI: start from the decision (free lesson)"
+  },
+  "descricao": {
+   "pt": "Antes de qualquer painel, a pergunta: que decisão esse número vai mudar? Aprenda a transformar um pedido vago numa pergunta de negócio, com exercícios grátis.",
+   "en": "Before any dashboard, the question: which decision will this number change? Learn to turn a vague request into a business question, with free exercises."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Bem-vinda ao **Observatório Mercúrio**! Eu sou a Owl. Aqui chegam pedidos de empresas, e o primeiro é da Padaria Lua Nova: “queremos um painel com tudo”.",
+    "en": "Welcome to the **Mercury Observatory**! I'm Owl. Requests from companies land here, and the first one is from Lua Nova Bakery: “we want a dashboard with everything”."
+   },
+   "quem": "owl"
+  },
+  {
+   "texto": {
+    "pt": "Antes de qualquer gráfico, eu faço uma pergunta só: **que decisão esse número vai ajudar a tomar?** Um painel sem pergunta é um céu cheio de estrelas sem mapa.",
+    "en": "Before any chart, I ask just one thing: **which decision will this number help make?** A dashboard with no question is a sky full of stars with no map."
+   },
+   "titulo": {
+    "pt": "Primeiro a decisão",
+    "en": "Decision first"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Pergunta de negócio",
+     "en": "Business question"
+    },
+    "def": {
+     "pt": "A dúvida concreta que alguém precisa responder para decidir algo. Os números vêm depois, para responder a ela.",
+     "en": "The concrete doubt someone needs answered to decide something. Numbers come after, to answer it."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Eu já ia fazer vinte gráficos… Então eu pergunto à dona da padaria o que ela quer **decidir**?",
+    "en": "I was about to make twenty charts… So I ask the bakery owner what she wants to **decide**?"
+   },
+   "quem": "lia"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A dona da padaria explica: “quero saber se vale a pena abrir aos domingos”. Qual é a **pergunta de negócio**?",
+    "en": "The bakery owner explains: “I want to know if it's worth opening on Sundays”. What is the **business question**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Abrir aos domingos dá mais lucro do que custa?",
+      "en": "Does opening on Sundays bring in more profit than it costs?"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: é uma dúvida que leva a uma decisão (abrir ou não).",
+      "en": "Right: it's a doubt that leads to a decision (open or not)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quantos pães vendemos desde que a padaria abriu?",
+      "en": "How many loaves have we sold since the bakery opened?"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É um número curioso, mas não diz nada sobre domingos.",
+      "en": "It's a curious number, but it says nothing about Sundays."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Qual vai ser a cor do painel?",
+      "en": "What colour will the dashboard be?"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Cor é detalhe de apresentação; a pergunta vem antes.",
+      "en": "Colour is a presentation detail; the question comes first."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Ela quer decidir o quê?",
+     "en": "What does she want to decide?"
+    },
+    {
+     "pt": "A pergunta boa termina numa escolha: abrir ou não abrir.",
+     "en": "A good question ends in a choice: open or not."
+    },
+    {
+     "pt": "Demonstração: “vale abrir aos domingos?” vira **“abrir aos domingos dá mais lucro do que custa?”**, que dá para responder com números.",
+     "en": "Walkthrough: “is it worth opening on Sundays?” becomes **“does opening on Sundays bring in more profit than it costs?”**, which numbers can answer."
+    }
+   ],
+   "explicacao": {
+    "pt": "A pergunta de negócio aponta para uma decisão. Agora dá para escolher os números certos.",
+    "en": "The business question points to a decision. Now we can pick the right numbers."
+   },
+   "id": "a-pergunta-antes-do-numero.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual número ajuda **de verdade** a responder essa pergunta?",
+    "en": "Which number **really** helps answer that question?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Lucro de um domingo: vendas menos o custo de abrir",
+      "en": "Profit of one Sunday: sales minus the cost of opening"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Esse número responde direto: se for positivo, vale abrir.",
+      "en": "This number answers directly: if it's positive, it's worth opening."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Seguidores da padaria nas redes sociais",
+      "en": "The bakery's social media followers"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Seguidores não mudam a conta de abrir ou não no domingo.",
+      "en": "Followers don't change the maths of opening on Sunday or not."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Total de pães vendidos na história",
+      "en": "Total loaves sold in history"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um total acumulado não separa os domingos nem os custos.",
+      "en": "An all-time total doesn't separate Sundays or costs."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que precisa ser verdade para valer a pena abrir?",
+     "en": "What must be true for opening to be worth it?"
+    },
+    {
+     "pt": "Pense em entrada e saída de dinheiro no domingo.",
+     "en": "Think about money coming in and going out on Sunday."
+    },
+    {
+     "pt": "Demonstração: vale a pena se as vendas do domingo forem maiores que o custo extra. Esse número é o **lucro do domingo**.",
+     "en": "Walkthrough: it's worth it if Sunday sales exceed the extra cost. That number is **Sunday profit**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Um bom indicador mudaria a decisão se fosse diferente.",
+    "en": "A good indicator would change the decision if it were different."
+   },
+   "id": "a-pergunta-antes-do-numero.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A Lia trouxe uma lista de números. Separe os que **ajudam a decidir** sobre os domingos dos que **não mudam a decisão**.",
+    "en": "Lia brought a list of numbers. Separate the ones that **help decide** about Sundays from the ones that **don't change the decision**."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "ajuda",
+      "texto": {
+       "pt": "Ajuda a decidir",
+       "en": "Helps decide"
+      }
+     },
+     {
+      "id": "nao",
+      "texto": {
+       "pt": "Não muda a decisão",
+       "en": "Doesn't change the decision"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Vendas médias num domingo de teste",
+       "en": "Average sales on a trial Sunday"
+      },
+      "certa": "ajuda"
+     },
+     {
+      "texto": {
+       "pt": "Custo extra com a equipe no domingo",
+       "en": "Extra staff cost on Sunday"
+      },
+      "certa": "ajuda"
+     },
+     {
+      "texto": {
+       "pt": "Curtidas na foto do bolo de domingo",
+       "en": "Likes on the Sunday cake photo"
+      },
+      "certa": "nao",
+      "fb": {
+       "pt": "Curtidas não pagam a equipe do domingo.",
+       "en": "Likes don't pay the Sunday staff."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Quantos anos a padaria tem",
+       "en": "How old the bakery is"
+      },
+      "certa": "nao",
+      "fb": {
+       "pt": "A idade da padaria não muda a conta do domingo.",
+       "en": "The bakery's age doesn't change the Sunday maths."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Para cada número, pergunte: se ele mudasse, a decisão mudaria?",
+     "en": "For each number, ask: if it changed, would the decision change?"
+    },
+    {
+     "pt": "Vendas e custos entram na conta do lucro; o resto é curiosidade.",
+     "en": "Sales and costs go into the profit maths; the rest is curiosity."
+    },
+    {
+     "pt": "Demonstração: **vendas** e **custo extra** ajudam a decidir; curtidas e idade da padaria não mudam nada.",
+     "en": "Walkthrough: **sales** and **extra cost** help decide; likes and the bakery's age change nothing."
+    }
+   ],
+   "explicacao": {
+    "pt": "Pronto: você já filtra números pela decisão que eles ajudam a tomar.",
+    "en": "Done: you already filter numbers by the decision they help make."
+   },
+   "quem": "lia",
+   "id": "a-pergunta-antes-do-numero.3"
+  }
+ ],
+ "diario": {
+  "pt": "Antes do número, a pergunta: **que decisão ele vai mudar?**",
+  "en": "Before the number, the question: **which decision will it change?**"
+ }
+}

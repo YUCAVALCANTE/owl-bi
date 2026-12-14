@@ -1,0 +1,421 @@
+{
+ "versao": 1,
+ "mundos": [
+  {
+   "numero": "01",
+   "nome": "Brief",
+   "ato": 1,
+   "titulo": {
+    "pt": "Pergunta",
+    "en": "Question"
+   },
+   "cor": "#E6B347",
+   "competencia": {
+    "pt": "Pergunta de negócio e árvore de métricas",
+    "en": "Business question and metric tree"
+   },
+   "missao": {
+    "pt": "Traduzir uma demanda vaga em objetivo mensurável.",
+    "en": "Turn a vague request into a measurable goal."
+   },
+   "jogavel": true,
+   "abertura": {
+    "pt": "Chegam ao observatório pedidos vagos como “um painel com tudo”. Antes de olhar dados, você aprende a perguntar: que decisão esse número vai mudar? E separa vaidade de indicador.",
+    "en": "Vague requests like “a dashboard with everything” reach the observatory. Before looking at data, you learn to ask: which decision will this number change? And you tell vanity from indicator."
+   },
+   "licoes": [
+    "a-pergunta-antes-do-numero",
+    "metrica-de-vaidade",
+    "a-arvore-de-metricas",
+    "objetivo-mensuravel"
+   ],
+   "desafio": "desafio-livraria-orbita"
+  },
+  {
+   "numero": "02",
+   "nome": "Data",
+   "ato": 1,
+   "titulo": {
+    "pt": "Dados",
+    "en": "Data"
+   },
+   "cor": "#6CC3D5",
+   "competencia": {
+    "pt": "Grão, chaves, qualidade e contexto",
+    "en": "Grain, keys, quality and context"
+   },
+   "missao": {
+    "pt": "Detectar duplicação numa tabela de vendas.",
+    "en": "Spot duplication in a sales table."
+   },
+   "jogavel": true,
+   "abertura": {
+    "pt": "Os dados chegaram, e com eles as armadilhas: linhas que não são o que parecem, nomes repetidos, vendas em dobro e meses pela metade. Aqui você aprende a desconfiar antes de somar.",
+    "en": "The data arrived, and with it the traps: rows that aren't what they seem, repeated names, doubled sales and half-finished months. Here you learn to be suspicious before adding up."
+   },
+   "licoes": [
+    "o-que-e-uma-linha",
+    "chaves",
+    "duplicatas",
+    "qualidade-e-contexto"
+   ],
+   "desafio": "desafio-exportacao-cometa"
+  },
+  {
+   "numero": "03",
+   "nome": "Model",
+   "ato": 1,
+   "titulo": {
+    "pt": "Modelo",
+    "en": "Model"
+   },
+   "cor": "#9C8BD0",
+   "competencia": {
+    "pt": "Fatos, dimensões e esquema estrela",
+    "en": "Facts, dimensions and star schema"
+   },
+   "missao": {
+    "pt": "Montar um modelo dimensional para as vendas.",
+    "en": "Build a dimensional model for sales."
+   },
+   "jogavel": true,
+   "abertura": {
+    "pt": "A parte preferida da Owl: transformar tabelas soltas numa constelação. Fato no centro, dimensões em volta, e cada linha feita por uma chave.",
+    "en": "Owl's favourite part: turning loose tables into a constellation. Fact in the centre, dimensions around, and each line made by a key."
+   },
+   "licoes": [
+    "fato-ou-dimensao",
+    "a-constelacao-estrela",
+    "o-filtro-desce",
+    "por-que-nao-uma-tabela-gigante"
+   ],
+   "desafio": "desafio-rede-nebulosa"
+  },
+  {
+   "numero": "04",
+   "nome": "Measures",
+   "ato": 2,
+   "titulo": {
+    "pt": "Medidas",
+    "en": "Measures"
+   },
+   "cor": "#E39A7A",
+   "competencia": {
+    "pt": "Soma, razões, distintos e contexto de filtro",
+    "en": "Sums, ratios, distinct counts and filter context"
+   },
+   "missao": {
+    "pt": "Definir KPIs e as medidas que os calculam.",
+    "en": "Define KPIs and the measures behind them."
+   },
+   "jogavel": true,
+   "abertura": {
+    "pt": "Com o modelo de pé, chegam as medidas: somar, contar, dividir sem enganar ninguém. O famoso KPI inflado mora aqui, e você vai desmascará-lo.",
+    "en": "With the model standing, the measures arrive: adding, counting and dividing without fooling anyone. The famous inflated KPI lives here, and you'll unmask it."
+   },
+   "licoes": [
+    "soma-e-contagem",
+    "o-kpi-inflado",
+    "contagem-distinta",
+    "contexto-de-filtro"
+   ],
+   "desafio": "desafio-loja-sem-vendas"
+  },
+  {
+   "numero": "05",
+   "nome": "Time",
+   "ato": 2,
+   "titulo": {
+    "pt": "Tempo",
+    "en": "Time"
+   },
+   "cor": "#8FD8E6",
+   "competencia": {
+    "pt": "Calendário, YTD, MoM e YoY",
+    "en": "Calendar, YTD, MoM and YoY"
+   },
+   "missao": {
+    "pt": "Comparar períodos equivalentes sem distorcer o resultado.",
+    "en": "Compare equivalent periods without distorting the result."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "A tabela calendário",
+     "en": "The calendar table"
+    },
+    {
+     "pt": "Acumulado no ano (YTD)",
+     "en": "Year to date (YTD)"
+    },
+    {
+     "pt": "Mês contra mês e ano contra ano",
+     "en": "Month over month and year over year"
+    },
+    {
+     "pt": "Períodos equivalentes e meses incompletos",
+     "en": "Equivalent periods and incomplete months"
+    }
+   ]
+  },
+  {
+   "numero": "06",
+   "nome": "Dashboard",
+   "ato": 2,
+   "titulo": {
+    "pt": "Painel",
+    "en": "Dashboard"
+   },
+   "cor": "#F0C76A",
+   "competencia": {
+    "pt": "Visualização, hierarquia e acessibilidade",
+    "en": "Visualisation, hierarchy and accessibility"
+   },
+   "missao": {
+    "pt": "Construir um painel feito para tomar decisões.",
+    "en": "Build a dashboard made for making decisions."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "O gráfico certo para a pergunta",
+     "en": "The right chart for the question"
+    },
+    {
+     "pt": "Hierarquia: do resumo ao detalhe",
+     "en": "Hierarchy: from summary to detail"
+    },
+    {
+     "pt": "Eixos honestos e cores com sentido",
+     "en": "Honest axes and meaningful colours"
+    },
+    {
+     "pt": "Painel acessível: contraste e texto alternativo",
+     "en": "Accessible dashboards: contrast and alt text"
+    }
+   ]
+  },
+  {
+   "numero": "07",
+   "nome": "DAX",
+   "ato": 3,
+   "titulo": {
+    "pt": "DAX",
+    "en": "DAX"
+   },
+   "cor": "#B7A6E6",
+   "competencia": {
+    "pt": "Medidas, contexto de linha e de filtro, CALCULATE",
+    "en": "Measures, row and filter context, CALCULATE"
+   },
+   "missao": {
+    "pt": "Interpretar medidas em laboratório.",
+    "en": "Interpret measures in the lab."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "Contexto de linha e colunas calculadas",
+     "en": "Row context and calculated columns"
+    },
+    {
+     "pt": "CALCULATE: mudando o filtro",
+     "en": "CALCULATE: changing the filter"
+    },
+    {
+     "pt": "ALL e a porcentagem do total",
+     "en": "ALL and percentage of total"
+    },
+    {
+     "pt": "Iteradores: SUMX e AVERAGEX",
+     "en": "Iterators: SUMX and AVERAGEX"
+    }
+   ]
+  },
+  {
+   "numero": "08",
+   "nome": "Drivers",
+   "ato": 3,
+   "titulo": {
+    "pt": "Fatores",
+    "en": "Drivers"
+   },
+   "cor": "#7FC8A9",
+   "competencia": {
+    "pt": "Volume, preço, mix e decomposição",
+    "en": "Volume, price, mix and decomposition"
+   },
+   "missao": {
+    "pt": "Explicar a variação da receita.",
+    "en": "Explain a change in revenue."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "Efeito volume",
+     "en": "Volume effect"
+    },
+    {
+     "pt": "Efeito preço",
+     "en": "Price effect"
+    },
+    {
+     "pt": "Efeito mix",
+     "en": "Mix effect"
+    },
+    {
+     "pt": "A ponte de variação (waterfall)",
+     "en": "The variance bridge (waterfall)"
+    }
+   ]
+  },
+  {
+   "numero": "09",
+   "nome": "Forecast",
+   "ato": 3,
+   "titulo": {
+    "pt": "Previsão",
+    "en": "Forecast"
+   },
+   "cor": "#F2A33A",
+   "competencia": {
+    "pt": "Linha de base, cenários e erro",
+    "en": "Baseline, scenarios and error"
+   },
+   "missao": {
+    "pt": "Apresentar uma projeção com os seus limites.",
+    "en": "Present a projection with its limits."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "Linha de base ingênua",
+     "en": "Naive baseline"
+    },
+    {
+     "pt": "Sazonalidade",
+     "en": "Seasonality"
+    },
+    {
+     "pt": "Cenários otimista e pessimista",
+     "en": "Optimistic and pessimistic scenarios"
+    },
+    {
+     "pt": "Medir o erro da previsão",
+     "en": "Measuring forecast error"
+    }
+   ]
+  },
+  {
+   "numero": "10",
+   "nome": "Story",
+   "ato": 4,
+   "titulo": {
+    "pt": "História",
+    "en": "Story"
+   },
+   "cor": "#E9967A",
+   "competencia": {
+    "pt": "Storytelling, segmentação e recomendações",
+    "en": "Storytelling, segmentation and recommendations"
+   },
+   "missao": {
+    "pt": "Escrever uma síntese executiva.",
+    "en": "Write an executive summary."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "A mensagem em uma frase",
+     "en": "The message in one sentence"
+    },
+    {
+     "pt": "Segmentar para achar a causa",
+     "en": "Segmenting to find the cause"
+    },
+    {
+     "pt": "Da análise à recomendação",
+     "en": "From analysis to recommendation"
+    },
+    {
+     "pt": "A síntese executiva",
+     "en": "The executive summary"
+    }
+   ]
+  },
+  {
+   "numero": "11",
+   "nome": "Govern",
+   "ato": 4,
+   "titulo": {
+    "pt": "Governança",
+    "en": "Governance"
+   },
+   "cor": "#6CA9D5",
+   "competencia": {
+    "pt": "Dicionário, segurança, linhagem e qualidade",
+    "en": "Dictionary, security, lineage and quality"
+   },
+   "missao": {
+    "pt": "Publicar uma definição rastreável.",
+    "en": "Publish a traceable definition."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "O dicionário de indicadores",
+     "en": "The indicator dictionary"
+    },
+    {
+     "pt": "Linhagem: de onde vem o número",
+     "en": "Lineage: where the number comes from"
+    },
+    {
+     "pt": "Segurança por linha",
+     "en": "Row-level security"
+    },
+    {
+     "pt": "Monitorar a qualidade",
+     "en": "Monitoring quality"
+    }
+   ]
+  },
+  {
+   "numero": "12",
+   "nome": "Intelligence",
+   "ato": 4,
+   "titulo": {
+    "pt": "Inteligência",
+    "en": "Intelligence"
+   },
+   "cor": "#F4EAD6",
+   "competencia": {
+    "pt": "Caso empresarial integrador",
+    "en": "Integrating business case"
+   },
+   "missao": {
+    "pt": "Construir um painel e defender uma decisão.",
+    "en": "Build a dashboard and defend a decision."
+   },
+   "jogavel": false,
+   "aulas": [
+    {
+     "pt": "O caso da rede Mercúrio",
+     "en": "The Mercury network case"
+    },
+    {
+     "pt": "Modelo e medidas do caso",
+     "en": "The case's model and measures"
+    },
+    {
+     "pt": "Painel e análise de variação",
+     "en": "Dashboard and variance analysis"
+    },
+    {
+     "pt": "Defender a decisão para a diretoria",
+     "en": "Defending the decision to the board"
+    }
+   ]
+  }
+ ]
+}

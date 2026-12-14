@@ -1,0 +1,390 @@
+{
+ "id": "contexto-de-filtro",
+ "mundo": "04",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Contexto de filtro",
+  "en": "Filter context"
+ },
+ "seo": {
+  "slug": "contexto-de-filtro-dax-power-bi",
+  "titulo": {
+   "pt": "Contexto de filtro no DAX e no Power BI, explicado do zero (aula grátis)",
+   "en": "Filter context in DAX and Power BI, explained from zero (free lesson)"
+  },
+  "descricao": {
+   "pt": "A mesma medida dá um valor em cada célula do painel: é o contexto de filtro. Entenda como as medidas se recalculam e por que razões não se somam. Grátis.",
+   "en": "The same measure gives a value in each dashboard cell: that's filter context. Understand how measures recalculate and why ratios don't add up. Free."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Num painel, a medida Receita aparece em vários lugares: no total, na linha da loja A, na coluna de fevereiro. O valor muda em cada um, mas a medida é a **mesma**. O que muda é o **contexto de filtro**: as linhas que sobram depois dos filtros daquele ponto.",
+    "en": "On a dashboard, the Revenue measure shows up in several places: in the total, in store A's row, in February's column. The value changes in each one, but the measure is the **same**. What changes is the **filter context**: the rows left after that spot's filters."
+   },
+   "titulo": {
+    "pt": "Uma medida, muitos valores",
+    "en": "One measure, many values"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Contexto de filtro",
+     "en": "Filter context"
+    },
+    "def": {
+     "pt": "O conjunto de filtros ativos num ponto do painel (loja, mês, categoria). A medida é calculada só com as linhas que passam por eles.",
+     "en": "The set of active filters at one spot of the dashboard (store, month, category). The measure is calculated only with the rows that pass them."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Por isso razões precisam ser medidas, e não colunas somadas. Somar a porcentagem de atraso das lojas não dá a porcentagem da rede: em cada contexto, a razão precisa ser **recalculada**.",
+    "en": "That's why ratios must be measures, not summed columns. Adding up the stores' late percentages doesn't give the network's percentage: in each context, the ratio must be **recalculated**."
+   },
+   "titulo": {
+    "pt": "Razões se recalculam",
+    "en": "Ratios get recalculated"
+   },
+   "quem": "otavio"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Com o filtro **Mês = Fev**, quanto dá a medida Receita?",
+    "en": "With the filter **Month = Feb**, what does the Revenue measure give?"
+   },
+   "valor": 210,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 460,
+     "fb": {
+      "pt": "Esse é o total sem filtro. O filtro deixa só fevereiro.",
+      "en": "That's the unfiltered total. The filter keeps only February."
+     }
+    },
+    {
+     "valor": 120,
+     "fb": {
+      "pt": "Essa é só a loja A. O filtro de mês mantém as duas lojas.",
+      "en": "That's only store A. The month filter keeps both stores."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Fique só com as linhas de fevereiro.",
+     "en": "Keep only February's rows."
+    },
+    {
+     "pt": "Fevereiro tem uma linha da loja A e uma da B.",
+     "en": "February has one row for store A and one for B."
+    },
+    {
+     "pt": "Demonstração: Fev A 120 + Fev B 90 = **210**.",
+     "en": "Walkthrough: Feb A 120 + Feb B 90 = **210**."
+    }
+   ],
+   "explicacao": {
+    "pt": "O contexto (Fev) escolheu as linhas; a medida (SOMA) fez o resto.",
+    "en": "The context (Feb) picked the rows; the measure (SUM) did the rest."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Receita por mês",
+     "en": "Revenue by month"
+    },
+    "colunas": [
+     {
+      "id": "mes",
+      "pt": "Mês",
+      "en": "Month",
+      "tipo": "texto"
+     },
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "receita",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Jan",
+       "en": "Jan"
+      },
+      "A",
+      100
+     ],
+     [
+      {
+       "pt": "Jan",
+       "en": "Jan"
+      },
+      "B",
+      80
+     ],
+     [
+      {
+       "pt": "Fev",
+       "en": "Feb"
+      },
+      "A",
+      120
+     ],
+     [
+      {
+       "pt": "Fev",
+       "en": "Feb"
+      },
+      "B",
+      90
+     ],
+     [
+      {
+       "pt": "Mar",
+       "en": "Mar"
+      },
+      "A",
+      70
+     ]
+    ]
+   },
+   "id": "contexto-de-filtro.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a medida **% de atraso**: pedidos atrasados ÷ total de pedidos. Ela precisa acertar no total e em cada loja.",
+    "en": "Build the **% late** measure: late orders ÷ total orders. It has to be right in the total and in each store."
+   },
+   "bancada": {
+    "tipo": "medida",
+    "tabela": {
+     "pt": "Entregas",
+     "en": "Deliveries"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "pedido",
+      "pt": "Pedido",
+      "en": "Order",
+      "tipo": "texto"
+     },
+     {
+      "id": "atraso",
+      "pt": "Atrasou (1 = sim)",
+      "en": "Late (1 = yes)",
+      "tipo": "num"
+     }
+    ],
+    "linhas": [
+     [
+      "A",
+      "2001",
+      1
+     ],
+     [
+      "A",
+      "2002",
+      0
+     ],
+     [
+      "A",
+      "2003",
+      0
+     ],
+     [
+      "A",
+      "2004",
+      1
+     ],
+     [
+      "B",
+      "2005",
+      0
+     ],
+     [
+      "B",
+      "2006",
+      0
+     ],
+     [
+      "B",
+      "2007",
+      1
+     ]
+    ],
+    "alvo": {
+     "div": [
+      {
+       "f": "SOMA",
+       "c": "atraso"
+      },
+      {
+       "f": "CONTLINHAS"
+      }
+     ]
+    },
+    "nome": {
+     "pt": "% de atraso",
+     "en": "% late"
+    },
+    "inicial": {
+     "f": "SOMA",
+     "c": "atraso"
+    },
+    "funcoes": [
+     "SOMA",
+     "MEDIA",
+     "CONTLINHAS"
+    ],
+    "filtro": "loja",
+    "razao": true,
+    "ok": {
+     "pt": "3 de 7 no total (42,9%), 2 de 4 na loja A (50%) e 1 de 3 na B (33,3%). Repare: 50% + 33,3% não dá 42,9%.",
+     "en": "3 of 7 in total (42.9%), 2 of 4 in store A (50%) and 1 of 3 in B (33.3%). Notice: 50% + 33.3% isn't 42.9%."
+    },
+    "fb": {
+     "pt": "Divida a soma dos atrasos (1 = atrasou) pela contagem de pedidos.",
+     "en": "Divide the sum of late flags (1 = late) by the count of orders."
+    },
+    "formato": "pct"
+   },
+   "pistas": [
+    {
+     "pt": "Quantos pedidos atrasaram? Quantos pedidos existem?",
+     "en": "How many orders were late? How many orders are there?"
+    },
+    {
+     "pt": "Atrasou vale 1 ou 0: somar dá os atrasados.",
+     "en": "Late is 1 or 0: adding gives the late ones."
+    },
+    {
+     "pt": "Demonstração: **DIVIDIR(SOMA(Atrasou); CONT.LINHAS(Entregas))** = 3 ÷ 7.",
+     "en": "Walkthrough: **DIVIDE(SUM(Late), COUNTROWS(Deliveries))** = 3 ÷ 7."
+    }
+   ],
+   "explicacao": {
+    "pt": "A razão recalculada em cada contexto nunca se soma: ela se refaz.",
+    "en": "A ratio recalculated in each context never adds up: it gets redone."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "A loja A tem 50% de atraso e a B, 33,3%. A rede inteira tem…",
+     "en": "Store A is 50% late and B, 33.3%. The whole network is…"
+    },
+    "opcoes": [
+     {
+      "pt": "42,9%: 3 atrasos em 7 pedidos",
+      "en": "42.9%: 3 late out of 7 orders"
+     },
+     {
+      "pt": "83,3%: 50 + 33,3",
+      "en": "83.3%: 50 + 33.3"
+     },
+     {
+      "pt": "41,7%: a média de 50 e 33,3",
+      "en": "41.7%: the average of 50 and 33.3"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "A razão da rede é recalculada com todas as linhas: 3 ÷ 7.",
+     "en": "The network's ratio is recalculated with all rows: 3 ÷ 7."
+    }
+   },
+   "id": "contexto-de-filtro.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Calculei o preço médio da rede **somando** o preço médio de cada loja: R$ 10 + R$ 20 = R$ 30. Pode?",
+    "en": "I calculated the network's average price by **adding** each store's average price: $10 + $20 = $30. Is that OK?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Não: razões não se somam. Recalcule no total: soma da receita ÷ soma das unidades",
+      "en": "No: ratios don't add up. Recalculate in the total: sum of revenue ÷ sum of units"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "No total, a medida usa todas as linhas de uma vez.",
+      "en": "In the total, the measure uses all rows at once."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pode, se as lojas forem do mesmo tamanho",
+      "en": "Yes, if the stores are the same size"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nem assim: somar dois preços dá um preço que ninguém cobra.",
+      "en": "Not even then: adding two prices gives a price nobody charges."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pode, desde que arredonde",
+      "en": "Yes, as long as you round"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Arredondar não conserta uma soma que não faz sentido.",
+      "en": "Rounding doesn't fix a sum that makes no sense."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Algum produto custa R$ 30?",
+     "en": "Does any product cost $30?"
+    },
+    {
+     "pt": "No total, a pergunta é a mesma: receita ÷ unidades, com todas as linhas.",
+     "en": "In the total, the question is the same: revenue ÷ units, with all rows."
+    },
+    {
+     "pt": "Demonstração: total = 2.000 ÷ 150 = **R$ 13,33**. Somar razões é o erro mais comum de painel.",
+     "en": "Walkthrough: total = 2,000 ÷ 150 = **$13.33**. Adding ratios is the most common dashboard error."
+    }
+   ],
+   "explicacao": {
+    "pt": "Em cada contexto, inclusive o total, a medida é recalculada do zero.",
+    "en": "In every context, including the total, the measure is recalculated from scratch."
+   },
+   "quem": "lia",
+   "id": "contexto-de-filtro.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Contexto de filtro** = as linhas que sobram num ponto do painel. A medida se recalcula em cada um; razões **não se somam**.",
+  "en": "**Filter context** = the rows left at one spot of the dashboard. The measure recalculates in each one; ratios **don't add up**."
+ }
+}
