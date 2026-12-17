@@ -99,7 +99,6 @@ def jogo():
 <meta name="color-scheme" content="dark light">
 <link rel="canonical" href="{URL}">
 <link rel="alternate" hreflang="pt-BR" href="{URL}">
-<link rel="alternate" hreflang="en" href="{URL}?lang=en">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">

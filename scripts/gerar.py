@@ -139,7 +139,6 @@ pagina = f'''<!doctype html>
 <meta name="color-scheme" content="{S.get("esquema", "dark")}">
 <link rel="canonical" href="{URL}">
 <link rel="alternate" hreflang="pt-BR" href="{URL}">
-<link rel="alternate" hreflang="en" href="{URL}?lang=en">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Code Fauna">
 <meta property="og:title" content="{a(S["seo"]["titulo"]["pt"])}">
@@ -291,7 +290,6 @@ for ant, novo in [('href="img/', 'href="../img/'), ('src="img/', 'src="../img/')
 for ant in [f'<link rel="canonical" href="{URL}">', f'<link rel="alternate" hreflang="pt-BR" href="{URL}">',
             f'<meta property="og:url" content="{URL}">']:
     pagina = pagina.replace(ant, ant.replace(URL, URL + "ementa/"))
-pagina = pagina.replace(f'hreflang="en" href="{URL}?lang=en"', f'hreflang="en" href="{URL}ementa/?lang=en"')
 
 arq = RAIZ / "ementa" / "index.html"
 if "--conferir" in sys.argv:
