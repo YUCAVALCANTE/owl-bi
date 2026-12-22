@@ -49,4 +49,5 @@ jobs:
           for i in $(seq 1 20); do curl -fs http://localhost:8765/ >/dev/null && break; sleep 0.5; done
           node testes/e2e.js http://localhost:8765/
           node testes/jogo.mjs http://localhost:8765/
+          node testes/conta.mjs http://localhost:8765/
           node testes/acessibilidade.mjs http://localhost:8765/
