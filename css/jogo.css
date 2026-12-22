@@ -1351,3 +1351,45 @@ html.sem-movimento .owl-carta-pouso { transition: none; }
   .sg-trilho { min-width: 2.6rem; }
   .sg-num { min-width: 2.4rem; font-size: .8rem; }
 }
+
+/* ---------- passada visual: o laboratório DAX vira uma bancada com fichas, e "abrir a variação" vira um instrumento ---------- */
+/* DAX: fichas de laboratório presas por tachas de latão sobre a bancada escura */
+.dx-escolha { background:
+    linear-gradient(180deg, rgba(255,255,255,.04), transparent 40%),
+    repeating-linear-gradient(90deg, rgba(230,179,71,.05) 0 1px, transparent 1px 28px), #18203B;
+  border: 2px solid #9C6B1E; box-shadow: inset 0 0 0 4px rgba(230,179,71,.10), 0 8px 22px rgba(18,24,41,.22); }
+.dx-escolha legend { display: flex; align-items: center; gap: .45rem; }
+.dx-escolha legend::before { content: ''; width: 16px; height: 18px; flex: none;
+  background: radial-gradient(circle at 50% 72%, #6CC3D5 0 5px, transparent 5.5px), linear-gradient(#F0C76A, #F0C76A) 50% 0 / 6px 8px no-repeat;
+  border-radius: 0 0 8px 8px; }
+.bancada-dax .dx-formulas, .bancada-previsao .dx-formulas { gap: .7rem; }
+.bancada-dax .dx-formula, .bancada-previsao .dx-formula { position: relative; align-items: center; padding: .75rem .9rem .75rem 1rem; border-radius: 6px 6px 10px 10px;
+  background: linear-gradient(180deg, #FFFBF0 0 1.1rem, #F6ECD4 1.1rem); border: 1px solid #D9C69B; box-shadow: 0 3px 0 #B9A57A, 0 8px 16px rgba(0,0,0,.25);
+  transition: transform .18s, box-shadow .18s; }
+.bancada-dax .dx-formula::before, .bancada-previsao .dx-formula::before { content: ''; position: absolute; top: -6px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFE9A8, #C9952F 60%, #7A5410); box-shadow: 0 2px 3px rgba(0,0,0,.35); }
+.bancada-dax .dx-formula:nth-child(odd), .bancada-previsao .dx-formula:nth-child(odd) { transform: rotate(-.35deg); }
+.bancada-dax .dx-formula:nth-child(even), .bancada-previsao .dx-formula:nth-child(even) { transform: rotate(.35deg); }
+.bancada-dax .dx-formula:hover, .bancada-previsao .dx-formula:hover { transform: translateY(-2px); border-color: #9C6B1E; }
+.bancada-dax .dx-formula:has(input:checked), .bancada-previsao .dx-formula:has(input:checked) { transform: translateY(-3px); background: linear-gradient(180deg, #FFF6DE 0 1.1rem, #FBEBC2 1.1rem);
+  border-color: #B9862A; box-shadow: 0 3px 0 #8A5D17, 0 0 0 3px rgba(240,199,106,.55), 0 10px 22px rgba(0,0,0,.3); }
+.bancada-dax .dx-formula code, .bancada-dax .dx-formula span, .bancada-previsao .dx-formula span { color: #2C2417; font-weight: 600; }
+.bancada-dax .dx-formula input, .bancada-previsao .dx-formula input { accent-color: #7A5410; margin-top: 0; }
+.bancada-dax .dx-formula:disabled, .bancada-dax .dx-formula:has(input:disabled):not(:has(input:checked)) { opacity: .6; }
+
+/* segmentar: cada parte é um mostrador com o zero no meio e o ponteiro de latão */
+.bancada-segmentar .sg-area { padding: .7rem; border-radius: 18px; background: #18203B; border: 2px solid #9C6B1E; box-shadow: inset 0 0 0 4px rgba(230,179,71,.10); }
+.bancada-segmentar .sg-area .gr-vazio { background: transparent; border-color: rgba(230,179,71,.45); color: #E9E1CF; }
+.sg-tab { border-spacing: 0 .45rem; }
+.sg-tab thead th { color: #F0C76A; }
+.sg-tab th, .sg-tab td { background: #222C50; color: #F4EAD6; }
+.sg-tab tbody th { font-weight: 700; }
+.sg-tab .num { color: #E9E1CF; }
+.sg-trilho { height: 18px; border-radius: 9px; background:
+    repeating-linear-gradient(90deg, rgba(244,234,214,.35) 0 1px, transparent 1px 10%), linear-gradient(180deg, #121829, #1B2545);
+  box-shadow: inset 0 0 0 1px rgba(230,179,71,.45); }
+.sg-trilho::after { background: #F0C76A; width: 3px; margin-left: -1px; border-radius: 2px; }
+.sg-trilho i { top: 3px; bottom: 3px; }
+.sg-trilho i.cai { background: linear-gradient(90deg, #FF8A7F, #E0574C); border-radius: 6px 0 0 6px; }
+.sg-trilho i.sobe { background: linear-gradient(90deg, #4CC38A, #8FE0B5); border-radius: 0 6px 6px 0; }
+.sg-tab .sg-num.sg-cai { color: #FFB4AB; } .sg-tab .sg-num.sg-sobe { color: #8FE0B5; }
