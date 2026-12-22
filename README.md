@@ -37,4 +37,4 @@ Acessibilidade em [ACESSIBILIDADE.md](ACESSIBILIDADE.md) e auditoria de interfac
 
 ## Licenças
 
-Código sob AGPL-3.0 (`LICENSE`); conteúdo educacional e arte sob CC BY-NC-SA 4.0 (`LICENSE-CONTEUDO`). O nome Owl.bi, a coruja Owl e a marca Code Fauna seguem a [política de marca da Code Fauna](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md).
+Código sob AGPL-3.0 (`LICENSE`); conteúdo educacional e arte sob CC BY-NC-SA 4.0 (`LICENSE-CONTEUDO`). O nome Owl.bi, a coruja Owl e a marca Code Fauna seguem a [política de marca da Code Fauna](https://github.com/YUCAVALCANTE/code-fauna/blob/main/MARCA.md). A biblioteca de login supabase-js 2.119.2, usada só na conta opcional, é MIT (em `js/vendor/`).
