@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
+<title>CALCULATE no DAX explicado do zero (aula grátis) · Owl.bi</title>
+<meta name="description" content="CALCULATE muda o contexto de filtro de uma medida: Receita do Café em cada loja, sem criar outra tabela. Teste fórmulas num laboratório DAX, grátis e do zero.">
+<link rel="canonical" href="https://yucavalcante.com/owl-bi/aulas/dax-calculate-explicado/">
+<meta name="theme-color" content="#2F5D46">
+<link rel="icon" href="../../img/favicon-48.png" type="image/png">
+<link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CALCULATE no DAX explicado do zero (aula grátis)">
+<meta property="og:description" content="CALCULATE muda o contexto de filtro de uma medida: Receita do Café em cada loja, sem criar outra tabela. Teste fórmulas num laboratório DAX, grátis e do zero.">
+<meta property="og:url" content="https://yucavalcante.com/owl-bi/aulas/dax-calculate-explicado/">
+<meta property="og:image" content="https://yucavalcante.com/owl-bi/img/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "CALCULATE no DAX explicado do zero (aula grátis)",
+  "description": "CALCULATE muda o contexto de filtro de uma medida: Receita do Café em cada loja, sem criar outra tabela. Teste fórmulas num laboratório DAX, grátis e do zero.",
+  "url": "https://yucavalcante.com/owl-bi/aulas/dax-calculate-explicado/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "CALCULATE"
+  ],
+  "image": "https://yucavalcante.com/owl-bi/img/og.png",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Curso de BI grátis do zero · Owl.bi",
+   "url": "https://yucavalcante.com/owl-bi/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Owl.bi",
+    "item": "https://yucavalcante.com/owl-bi/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "CALCULATE no DAX explicado do zero",
+    "item": "https://yucavalcante.com/owl-bi/aulas/dax-calculate-explicado/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">&lt; Code Fauna</span></a>
+    <a class="marca" href="../../"><img src="../../img/icone.svg" alt="" width="32" height="32"><span>Owl<em>.bi</em></span></a>
+    <a class="b-jogar" href="../../#/licao/calculate-mudando-o-filtro">Praticar no jogo</a>
+  </div>
+</header>
+<main id="aula">
+  <article class="folha">
+    <nav class="trilha" aria-label="Você está em"><a href="../../">Owl.bi</a> › <a href="../../ementa/#ementa">Mundo 07 · <span lang="en">DAX</span></a></nav>
+    <p class="rotulo">Aula grátis · Mundo 07 · DAX</p>
+    <h1>CALCULATE no DAX explicado do zero (aula grátis)</h1>
+    <p class="lead">CALCULATE muda o contexto de filtro de uma medida: Receita do Café em cada loja, sem criar outra tabela. Teste fórmulas num laboratório DAX, grátis e do zero.</p>
+    <p><a class="cta" href="../../#/licao/calculate-mudando-o-filtro">Praticar esta aula jogando: “CALCULATE: mudando o filtro”</a></p>
+
+    <section aria-labelledby="t-ideia">
+      <h2 id="t-ideia">A ideia</h2>
+      <h3>A medida com outro filtro</h3>
+      <p>A função mais importante do DAX é <strong>CALCULATE</strong>. Ela calcula uma medida <strong>com um filtro a mais</strong> (ou trocado). “Receita do Café” = a medida Receita, mas só nas linhas de Café, em qualquer loja que o painel estiver mostrando.</p>
+      <p class="formula"><code>Receita Café = CALCULATE([Receita]; Vendas[Produto] = &quot;Café&quot;)</code></p>
+      <h3>Junta ou troca</h3>
+      <p>Se o painel já filtra a loja Norte, o CALCULATE <strong>junta</strong> o filtro do produto: Norte <strong>e</strong> Café. Mas se o filtro do CALCULATE for na mesma coluna que o painel já filtra, ele <strong>troca</strong> o filtro do painel pelo dele.</p>
+      <div class="grade-rol" tabindex="0" role="region" aria-label="Vendas"><table class="grade"><caption>Vendas</caption><thead><tr><th scope="col">Loja</th><th scope="col">Produto</th><th scope="col" class="num">Unidades</th><th scope="col" class="num">Preço</th></tr></thead><tbody><tr><td>Norte</td><td>Café</td><td class="num">10</td><td class="num">R$ 5,00</td></tr><tr><td>Norte</td><td>Bolo</td><td class="num">4</td><td class="num">R$ 12,00</td></tr><tr><td>Sul</td><td>Café</td><td class="num">6</td><td class="num">R$ 5,00</td></tr><tr><td>Sul</td><td>Bolo</td><td class="num">8</td><td class="num">R$ 12,00</td></tr><tr><td>Centro</td><td>Café</td><td class="num">12</td><td class="num">R$ 5,00</td></tr></tbody></table></div>
+    </section>
+
+    <section aria-labelledby="t-termos">
+      <h2 id="t-termos">Palavras desta aula</h2>
+      <dl class="termos">
+        <div class="termo"><dt>CALCULATE</dt><dd><p>Calcula uma medida num contexto de filtro modificado: acrescenta ou troca filtros.</p></dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-ex">
+      <h2 id="t-ex">Exemplo resolvido</h2>
+      <p>Na matriz por loja, crie a medida <strong>Receita Café</strong>: a receita só do café, loja por loja.</p>
+      <p>Demonstração: <strong>CALCULATE([Receita]; Vendas[Produto] = &quot;Café&quot;)</strong>: Norte 50, Sul 30, Centro 60.</p>
+      <p class="conclusao">CALCULATE juntou o filtro de produto ao filtro de loja da matriz.</p>
+    </section>
+
+    <section class="diario" aria-labelledby="t-diario">
+      <h2 id="t-diario">Para levar no caderno</h2>
+      <p class="regra"><strong>CALCULATE</strong>(medida; filtro): junta o filtro se a coluna é outra, troca se é a mesma.</p>
+    </section>
+
+    <section class="pratique" aria-labelledby="t-prat">
+      <h2 id="t-prat">Agora, na prática</h2>
+      <p>No jogo, a mesma ideia vira prática no Observatório Mercúrio: você monta árvores de métricas, caça duplicatas, liga o modelo estrela como uma constelação e escreve medidas que o jogo confere em cada filtro, prevendo o resultado antes de ver, com pistas em três degraus e a coruja Owl reagindo a cada acerto. Grátis, sem instalar nada e sem precisar de conta.</p>
+      <p><a class="cta" href="../../#/licao/calculate-mudando-o-filtro">Jogar “CALCULATE: mudando o filtro”</a> <a class="cta fantasma" href="../../">Ver o mapa do jogo</a></p>
+    </section>
+
+    <details class="em-ingles" lang="en">
+      <summary>In English: DAX CALCULATE explained from zero (free lesson)</summary>
+      <div>
+        <p>CALCULATE changes a measure&#x27;s filter context: Coffee revenue in each store, without creating another table. Test formulas in a DAX lab, free and from zero.</p>
+        <p>DAX&#x27;s most important function is <strong>CALCULATE</strong>. It calculates a measure <strong>with an extra filter</strong> (or a replaced one). “Coffee revenue” = the Revenue measure, but only on Coffee rows, in whichever store the dashboard is showing.</p>
+        <p>If the dashboard already filters the Norte store, CALCULATE <strong>adds</strong> the product filter: Norte <strong>and</strong> Coffee. But if CALCULATE&#x27;s filter is on the same column the dashboard already filters, it <strong>replaces</strong> the dashboard&#x27;s filter with its own.</p>
+        <p class="regra"><strong>CALCULATE</strong>(measure, filter): adds the filter if the column is different, replaces it if it&#x27;s the same.</p>
+        <p><a href="../../?lang=en#/licao/calculate-mudando-o-filtro">Practise it in the game</a></p>
+      </div>
+    </details>
+
+    <nav class="outras" aria-labelledby="t-outras">
+      <h2 id="t-outras">Outras aulas do Owl.bi</h2>
+      <ol>
+        <li><a href="../pergunta-de-negocio-business-intelligence/">Mundo 01 · A pergunta antes do número</a></li>
+        <li><a href="../metrica-de-vaidade-vs-metrica-acionavel/">Mundo 01 · Métrica de vaidade</a></li>
+        <li><a href="../arvore-de-metricas-kpi/">Mundo 01 · A árvore de métricas</a></li>
+        <li><a href="../objetivo-mensuravel-meta-kpi/">Mundo 01 · Objetivo mensurável</a></li>
+        <li><a href="../grao-da-tabela-granularidade-dados/">Mundo 02 · O que é uma linha?</a></li>
+        <li><a href="../chave-primaria-o-que-e/">Mundo 02 · Chaves</a></li>
+        <li><a href="../dados-duplicados-como-encontrar/">Mundo 02 · Duplicatas</a></li>
+        <li><a href="../qualidade-de-dados-problemas-comuns/">Mundo 02 · Qualidade e contexto</a></li>
+        <li><a href="../tabela-fato-e-dimensao/">Mundo 03 · Fato ou dimensão?</a></li>
+        <li><a href="../esquema-estrela-star-schema-power-bi/">Mundo 03 · A constelação estrela</a></li>
+        <li><a href="../relacionamento-um-para-muitos-power-bi/">Mundo 03 · O filtro desce</a></li>
+        <li><a href="../por-que-usar-esquema-estrela-tabela-unica/">Mundo 03 · Por que não uma tabela gigante?</a></li>
+        <li><a href="../medidas-power-bi-soma-contagem/">Mundo 04 · Soma e contagem</a></li>
+        <li><a href="../media-ponderada-preco-medio-kpi/">Mundo 04 · O KPI inflado</a></li>
+        <li><a href="../contagem-distinta-distinctcount-ticket-medio/">Mundo 04 · Contagem distinta</a></li>
+        <li><a href="../contexto-de-filtro-dax-power-bi/">Mundo 04 · Contexto de filtro</a></li>
+        <li><a href="../tabela-calendario-power-bi/">Mundo 05 · A tabela calendário</a></li>
+        <li><a href="../acumulado-no-ano-ytd-totalytd/">Mundo 05 · Acumulado no ano (YTD)</a></li>
+        <li><a href="../mom-yoy-mes-contra-mes-ano-contra-ano/">Mundo 05 · Mês contra mês e ano contra ano</a></li>
+        <li><a href="../periodos-equivalentes-mes-incompleto/">Mundo 05 · Períodos equivalentes e meses incompletos</a></li>
+        <li><a href="../qual-grafico-usar-dashboard/">Mundo 06 · O gráfico certo para a pergunta</a></li>
+        <li><a href="../layout-de-dashboard-hierarquia/">Mundo 06 · Hierarquia: do resumo ao detalhe</a></li>
+        <li><a href="../grafico-enganoso-eixo-truncado/">Mundo 06 · Eixos honestos e cores com sentido</a></li>
+        <li><a href="../dashboard-acessivel-contraste-texto-alternativo/">Mundo 06 · Painel acessível: contraste e texto alternativo</a></li>
+        <li><a href="../dax-contexto-de-linha-coluna-calculada/">Mundo 07 · Contexto de linha e colunas calculadas</a></li>
+        <li aria-current="page"><span>Mundo 07 · CALCULATE: mudando o filtro</span></li>
+        <li><a href="../dax-all-porcentagem-do-total/">Mundo 07 · ALL e a porcentagem do total</a></li>
+        <li><a href="../dax-sumx-averagex-iteradores/">Mundo 07 · Iteradores: SUMX e AVERAGEX</a></li>
+        <li><a href="../efeito-volume-analise-de-receita/">Mundo 08 · Efeito volume</a></li>
+        <li><a href="../efeito-preco-volume-receita/">Mundo 08 · Efeito preço</a></li>
+        <li><a href="../efeito-mix-preco-volume-mix/">Mundo 08 · Efeito mix</a></li>
+        <li><a href="../grafico-cascata-waterfall-ponte-de-variacao/">Mundo 08 · A ponte de variação (waterfall)</a></li>
+        <li><a href="../previsao-de-vendas-linha-de-base/">Mundo 09 · Linha de base ingênua</a></li>
+        <li><a href="../sazonalidade-previsao-de-vendas/">Mundo 09 · Sazonalidade</a></li>
+        <li><a href="../cenarios-otimista-pessimista-previsao/">Mundo 09 · Cenários otimista e pessimista</a></li>
+        <li><a href="../mape-erro-de-previsao/">Mundo 09 · Medir o erro da previsão</a></li>
+        <li><a href="../storytelling-com-dados-mensagem-principal/">Mundo 10 · A mensagem em uma frase</a></li>
+        <li><a href="../analise-de-causa-segmentacao-drill-down/">Mundo 10 · Segmentar para achar a causa</a></li>
+        <li><a href="../recomendacao-acionavel-analise-de-dados/">Mundo 10 · Da análise à recomendação</a></li>
+        <li><a href="../sintese-executiva-relatorio-de-dados/">Mundo 10 · A síntese executiva</a></li>
+        <li><a href="../dicionario-de-dados-indicadores-kpi/">Mundo 11 · O dicionário de indicadores</a></li>
+        <li><a href="../linhagem-de-dados-data-lineage/">Mundo 11 · Linhagem: de onde vem o número</a></li>
+        <li><a href="../seguranca-em-nivel-de-linha-rls/">Mundo 11 · Segurança por linha</a></li>
+        <li><a href="../qualidade-de-dados-monitoramento/">Mundo 11 · Monitorar a qualidade</a></li>
+        <li><a href="../caso-de-bi-do-inicio-ao-fim/">Mundo 12 · O caso da rede Mercúrio</a></li>
+        <li><a href="../modelagem-e-medidas-caso-pratico-bi/">Mundo 12 · Modelo e medidas do caso</a></li>
+        <li><a href="../painel-e-analise-de-variacao-caso-bi/">Mundo 12 · Painel e análise de variação</a></li>
+        <li><a href="../apresentar-analise-de-dados-para-diretoria/">Mundo 12 · Defender a decisão para a diretoria</a></li>
+      </ol>
+      <p><a href="../../ementa/#ementa">Ver a ementa completa (12 mundos)</a></p>
+    </nav>
+  </article>
+</main>
+<footer class="rodape">
+  <p>Owl.bi faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0.</p>
+  <p><a href="/code-fauna/privacidade/">Privacidade</a> · <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,289 @@
+{
+ "id": "periodos-equivalentes",
+ "mundo": "05",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Períodos equivalentes e meses incompletos",
+  "en": "Equivalent periods and incomplete months"
+ },
+ "seo": {
+  "slug": "periodos-equivalentes-mes-incompleto",
+  "titulo": {
+   "pt": "Comparar períodos equivalentes: o erro do mês incompleto (aula grátis)",
+   "en": "Comparing equivalent periods: the incomplete-month mistake (free lesson)"
+  },
+  "descricao": {
+   "pt": "Julho pela metade contra julho inteiro sempre parece queda. Aprenda a comparar períodos equivalentes no YTD e no YoY, praticando num calendário, grátis.",
+   "en": "A half-done July against a full July always looks like a drop. Learn to compare equivalent periods in YTD and YoY, practising on a calendar, for free."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Hoje é dia 15 de julho de 2026. O painel do café diz: julho **52**, julho do ano passado **96**. Queda de 46%?! Não: julho de 2026 só tem **quinze dias**. Comparar mês incompleto com mês cheio é o erro mais comum de painel.",
+    "en": "Today is 15 July 2026. The café dashboard says: July **52**, July last year **96**. A 46% drop?! No: July 2026 has only **fifteen days**. Comparing an incomplete month with a full one is the most common dashboard mistake."
+   },
+   "titulo": {
+    "pt": "A queda que não existe",
+    "en": "The drop that doesn't exist"
+   }
+  },
+  {
+   "texto": {
+    "pt": "A regra: compare **períodos equivalentes**. Mesmos meses, mesmos dias. YTD de 2026 até junho contra YTD de 2025 **até junho**, não contra o ano inteiro. E o mês corrente só entra se o do ano passado for cortado no mesmo dia.",
+    "en": "The rule: compare **equivalent periods**. Same months, same days. 2026 YTD to June against 2025 YTD **to June**, not against the whole year. And the current month only counts if last year's is cut on the same day."
+   },
+   "titulo": {
+    "pt": "Mesmos meses, mesmos dias",
+    "en": "Same months, same days"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Período equivalente",
+     "en": "Equivalent period"
+    },
+    "def": {
+     "pt": "Período de comparação com a mesma duração e a mesma posição no calendário.",
+     "en": "A comparison period with the same length and the same position on the calendar."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Antes de comparar, eu pergunto: **os dois lados têm o mesmo número de dias?**",
+    "en": "Before comparing, I ask: **do both sides have the same number of days?**"
+   },
+   "quem": "otavio"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a comparação honesta do **acumulado de 2026** com o de 2025: A = os meses **fechados** de 2026, B = os meses equivalentes de 2025.",
+    "en": "Build the honest comparison of **2026 year to date** with 2025: A = the **closed** months of 2026, B = the equivalent months of 2025."
+   },
+   "bancada": {
+    "tipo": "periodo",
+    "serie": {
+     "2025-01": 80,
+     "2025-02": 76,
+     "2025-03": 84,
+     "2025-04": 88,
+     "2025-05": 92,
+     "2025-06": 90,
+     "2025-07": 96,
+     "2025-08": 94,
+     "2025-09": 88,
+     "2025-10": 86,
+     "2025-11": 98,
+     "2025-12": 120,
+     "2026-01": 88,
+     "2026-02": 84,
+     "2026-03": 92,
+     "2026-04": 96,
+     "2026-05": 100,
+     "2026-06": 104,
+     "2026-07": 52
+    },
+    "parciais": [
+     "2026-07"
+    ],
+    "formato": "num",
+    "periodos": [
+     {
+      "id": "a",
+      "rot": {
+       "pt": "2026 até agora",
+       "en": "2026 so far"
+      },
+      "alvo": [
+       "2026-01",
+       "2026-02",
+       "2026-03",
+       "2026-04",
+       "2026-05",
+       "2026-06"
+      ]
+     },
+     {
+      "id": "b",
+      "rot": {
+       "pt": "2025 equivalente",
+       "en": "Equivalent 2025"
+      },
+      "alvo": [
+       "2025-01",
+       "2025-02",
+       "2025-03",
+       "2025-04",
+       "2025-05",
+       "2025-06"
+      ],
+      "fb": {
+       "pt": "O ano passado precisa dos mesmos meses: de janeiro a junho.",
+       "en": "Last year needs the same months: January to June."
+      }
+     }
+    ],
+    "ok": {
+     "pt": "564 contra 510: +10,6%, comparando seis meses com seis meses.",
+     "en": "564 against 510: +10.6%, comparing six months with six months."
+    },
+    "fbParcial": {
+     "pt": "Julho de 2026 ainda está pela metade (52 em quinze dias). Mês incompleto contra mês cheio sempre parece queda.",
+     "en": "July 2026 is only half done (52 in fifteen days). An incomplete month against a full one always looks like a drop."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Quais meses de 2026 estão fechados?",
+     "en": "Which 2026 months are closed?"
+    },
+    {
+     "pt": "Julho está pela metade: fica de fora dos dois lados.",
+     "en": "July is half done: it stays out of both sides."
+    },
+    {
+     "pt": "Demonstração: A = **jan a jun/2026**, B = **jan a jun/2025**. 564 ÷ 510 − 1 = 10,6%.",
+     "en": "Walkthrough: A = **Jan to Jun 2026**, B = **Jan to Jun 2025**. 564 ÷ 510 − 1 = 10.6%."
+    }
+   ],
+   "explicacao": {
+    "pt": "Seis meses contra seis meses: a comparação é justa.",
+    "en": "Six months against six months: the comparison is fair."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Se o painel comparasse 2026 até junho com **2025 inteiro** (1.088), daria…",
+     "en": "If the dashboard compared 2026 up to June with **the whole of 2025** (1,088), it would show…"
+    },
+    "opcoes": [
+     {
+      "pt": "uma queda de quase 50%",
+      "en": "a drop of almost 50%"
+     },
+     {
+      "pt": "um crescimento de 10%",
+      "en": "10% growth"
+     },
+     {
+      "pt": "o mesmo resultado",
+      "en": "the same result"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "564 ÷ 1.088 − 1 ≈ −48%: seis meses contra doze sempre parece desastre.",
+     "en": "564 ÷ 1,088 − 1 ≈ −48%: six months against twelve always looks like a disaster."
+    }
+   },
+   "id": "periodos-equivalentes.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual a variação do acumulado (564 contra 510), em %? Use uma casa decimal.",
+    "en": "What's the year-to-date change (564 against 510), in %? Use one decimal place."
+   },
+   "valor": 10.6,
+   "tol": 0.1,
+   "erros": [
+    {
+     "valor": -48.2,
+     "fb": {
+      "pt": "Esse é o número enganoso, contra o ano inteiro de 2025.",
+      "en": "That's the misleading number, against the whole of 2025."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Variação = 564 ÷ 510 − 1.",
+     "en": "Change = 564 ÷ 510 − 1."
+    },
+    {
+     "pt": "564 ÷ 510 ≈ 1,106.",
+     "en": "564 ÷ 510 ≈ 1.106."
+    },
+    {
+     "pt": "Demonstração: 1,1059 − 1 = 0,1059 ≈ **10,6%**.",
+     "en": "Walkthrough: 1.1059 − 1 = 0.1059 ≈ **10.6%**."
+    }
+   ],
+   "explicacao": {
+    "pt": "+10,6% no acumulado: crescimento de verdade.",
+    "en": "+10.6% year to date: real growth."
+   },
+   "unidade": "%",
+   "id": "periodos-equivalentes.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "E julho? Como mostrar julho de 2026 sem enganar ninguém?",
+    "en": "And July? How do you show July 2026 without misleading anyone?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Comparar os 15 primeiros dias de julho de 2026 com os 15 primeiros de julho de 2025, ou esperar o mês fechar",
+      "en": "Compare the first 15 days of July 2026 with the first 15 of July 2025, or wait for the month to close"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Mesmo número de dias dos dois lados.",
+      "en": "The same number of days on both sides."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Mostrar −46% em vermelho para chamar atenção",
+      "en": "Show −46% in red to grab attention"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Chama atenção para uma queda que não aconteceu.",
+      "en": "It draws attention to a drop that didn't happen."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Dobrar o valor de julho para estimar o mês",
+      "en": "Double July's value to estimate the month"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É uma estimativa, não um dado; se usar, precisa dizer que é projeção.",
+      "en": "It's an estimate, not data; if you use it, you must say it's a projection."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quantos dias tem cada lado?",
+     "en": "How many days does each side have?"
+    },
+    {
+     "pt": "Corte o ano passado no mesmo dia.",
+     "en": "Cut last year on the same day."
+    },
+    {
+     "pt": "Demonstração: 1 a 15 de julho/2026 **contra 1 a 15 de julho/2025**. Ou: mostrar julho só quando fechar.",
+     "en": "Walkthrough: 1–15 July 2026 **against 1–15 July 2025**. Or: show July only once it closes."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mês corrente: compare dia a dia, ou marque como parcial.",
+    "en": "Current month: compare day for day, or mark it as partial."
+   },
+   "id": "periodos-equivalentes.3"
+  }
+ ],
+ "diario": {
+  "pt": "Compare **períodos equivalentes**: mesmos meses e mesmos dias. Mês incompleto contra mês cheio sempre parece queda.",
+  "en": "Compare **equivalent periods**: same months and same days. An incomplete month against a full one always looks like a drop."
+ }
+}

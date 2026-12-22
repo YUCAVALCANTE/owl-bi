@@ -1,0 +1,353 @@
+{
+ "id": "acumulado-no-ano",
+ "mundo": "05",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Acumulado no ano (YTD)",
+  "en": "Year to date (YTD)"
+ },
+ "seo": {
+  "slug": "acumulado-no-ano-ytd-totalytd",
+  "titulo": {
+   "pt": "Acumulado no ano (YTD) e TOTALYTD explicados (aula grátis)",
+   "en": "Year to date (YTD) and TOTALYTD explained (free lesson)"
+  },
+  "descricao": {
+   "pt": "O acumulado no ano soma de janeiro até o mês escolhido e recomeça todo ano. Pratique YTD marcando meses num calendário de verdade, grátis e do zero.",
+   "en": "Year to date adds from January up to the chosen month and restarts every year. Practise YTD by marking months on a real calendar, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A dona do Café Órion pergunta: “quanto já faturamos **este ano**?”. Isso é o **acumulado no ano**, o YTD (year to date): soma de **janeiro até o mês escolhido**, e recomeça do zero em todo janeiro.",
+    "en": "Café Órion's owner asks: “how much have we made **this year**?”. That's **year to date**, YTD: the sum from **January up to the chosen month**, restarting from zero every January."
+   },
+   "titulo": {
+    "pt": "De janeiro até agora",
+    "en": "From January to now"
+   },
+   "termo": {
+    "termo": {
+     "pt": "YTD (acumulado no ano)",
+     "en": "YTD (year to date)"
+    },
+    "def": {
+     "pt": "Soma do começo do ano até a data escolhida. Em março: janeiro + fevereiro + março.",
+     "en": "Sum from the start of the year to the chosen date. In March: January + February + March."
+    }
+   },
+   "formula": {
+    "pt": "Receita YTD = TOTALYTD([Receita]; Calendário[Data])",
+    "en": "Revenue YTD = TOTALYTD([Revenue], Calendar[Date])"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Os números do café estão em **R$ mil** por mês. Um detalhe: julho de 2026 ainda está **pela metade**, então o último mês fechado é junho.",
+    "en": "The café's numbers are in **$ thousand** per month. One detail: July 2026 is still **half done**, so the last closed month is June."
+   },
+   "titulo": {
+    "pt": "O calendário do café",
+    "en": "The café's calendar"
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "forma": "linha",
+    "titulo": {
+     "pt": "Receita mensal do Café Órion (R$ mil)",
+     "en": "Café Órion monthly revenue ($ thousand)"
+    },
+    "pontos": [
+     {
+      "rot": "jan/25",
+      "v": 80
+     },
+     {
+      "rot": "fev/25",
+      "v": 76
+     },
+     {
+      "rot": "mar/25",
+      "v": 84
+     },
+     {
+      "rot": "abr/25",
+      "v": 88
+     },
+     {
+      "rot": "mai/25",
+      "v": 92
+     },
+     {
+      "rot": "jun/25",
+      "v": 90
+     },
+     {
+      "rot": "jul/25",
+      "v": 96
+     },
+     {
+      "rot": "ago/25",
+      "v": 94
+     },
+     {
+      "rot": "set/25",
+      "v": 88
+     },
+     {
+      "rot": "out/25",
+      "v": 86
+     },
+     {
+      "rot": "nov/25",
+      "v": 98
+     },
+     {
+      "rot": "dez/25",
+      "v": 120
+     },
+     {
+      "rot": "jan/26",
+      "v": 88,
+      "destaque": true
+     },
+     {
+      "rot": "fev/26",
+      "v": 84
+     },
+     {
+      "rot": "mar/26",
+      "v": 92
+     },
+     {
+      "rot": "abr/26",
+      "v": 96
+     },
+     {
+      "rot": "mai/26",
+      "v": 100
+     },
+     {
+      "rot": "jun/26",
+      "v": 104
+     }
+    ]
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Em **março** de 2026, o YTD soma quais meses?",
+    "en": "In **March** 2026, YTD adds which months?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Janeiro, fevereiro e março de 2026",
+      "en": "January, February and March 2026"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "De janeiro até o mês escolhido.",
+      "en": "From January up to the chosen month."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Só março de 2026",
+      "en": "Only March 2026"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Só março é o valor do mês, não o acumulado.",
+      "en": "Only March is the month's value, not the year to date."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Os últimos 12 meses até março",
+      "en": "The last 12 months up to March"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso é o acumulado móvel de 12 meses, outra medida.",
+      "en": "That's the rolling 12 months, a different measure."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "“Ano até agora”: onde o ano começa?",
+     "en": "“Year to date”: where does the year start?"
+    },
+    {
+     "pt": "Ele recomeça em todo janeiro.",
+     "en": "It restarts every January."
+    },
+    {
+     "pt": "Demonstração: YTD de março = **jan + fev + mar** do mesmo ano.",
+     "en": "Walkthrough: March YTD = **Jan + Feb + Mar** of the same year."
+    }
+   ],
+   "explicacao": {
+    "pt": "YTD sempre começa em janeiro do mesmo ano.",
+    "en": "YTD always starts in January of the same year."
+   },
+   "id": "acumulado-no-ano.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Marque no calendário os meses do **YTD de 2026 até junho** (o último mês fechado).",
+    "en": "Mark on the calendar the months of **2026 YTD up to June** (the last closed month)."
+   },
+   "bancada": {
+    "tipo": "periodo",
+    "serie": {
+     "2025-01": 80,
+     "2025-02": 76,
+     "2025-03": 84,
+     "2025-04": 88,
+     "2025-05": 92,
+     "2025-06": 90,
+     "2025-07": 96,
+     "2025-08": 94,
+     "2025-09": 88,
+     "2025-10": 86,
+     "2025-11": 98,
+     "2025-12": 120,
+     "2026-01": 88,
+     "2026-02": 84,
+     "2026-03": 92,
+     "2026-04": 96,
+     "2026-05": 100,
+     "2026-06": 104,
+     "2026-07": 52
+    },
+    "parciais": [
+     "2026-07"
+    ],
+    "formato": "num",
+    "periodos": [
+     {
+      "id": "a",
+      "rot": {
+       "pt": "YTD 2026",
+       "en": "2026 YTD"
+      },
+      "alvo": [
+       "2026-01",
+       "2026-02",
+       "2026-03",
+       "2026-04",
+       "2026-05",
+       "2026-06"
+      ]
+     }
+    ],
+    "ok": {
+     "pt": "Jan a jun de 2026: 88 + 84 + 92 + 96 + 100 + 104 = 564 mil.",
+     "en": "Jan to Jun 2026: 88 + 84 + 92 + 96 + 100 + 104 = 564 thousand."
+    },
+    "fbParcial": {
+     "pt": "Julho de 2026 ainda está pela metade (52 em quinze dias). Mês incompleto contra mês cheio sempre parece queda.",
+     "en": "July 2026 is only half done (52 in fifteen days). An incomplete month against a full one always looks like a drop."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Comece em janeiro de 2026.",
+     "en": "Start in January 2026."
+    },
+    {
+     "pt": "Pare no último mês fechado: julho está pela metade.",
+     "en": "Stop at the last closed month: July is half done."
+    },
+    {
+     "pt": "Demonstração: toque em **jan, fev, mar, abr, mai e jun de 2026**. A soma dá 564.",
+     "en": "Walkthrough: tap **Jan, Feb, Mar, Apr, May and Jun 2026**. The sum is 564."
+    }
+   ],
+   "explicacao": {
+    "pt": "YTD de junho de 2026: R$ 564 mil.",
+    "en": "June 2026 YTD: $564 thousand."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "O YTD de junho de 2026 vai ser maior ou menor que o de 2025 (510 mil)?",
+     "en": "Will June 2026 YTD be higher or lower than 2025's (510 thousand)?"
+    },
+    "opcoes": [
+     {
+      "pt": "Maior",
+      "en": "Higher"
+     },
+     {
+      "pt": "Menor",
+      "en": "Lower"
+     },
+     {
+      "pt": "Igual",
+      "en": "The same"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "Todo mês de 2026 vendeu mais que o mesmo mês de 2025, então o acumulado também é maior.",
+     "en": "Every month in 2026 sold more than the same month in 2025, so the year to date is higher too."
+    }
+   },
+   "id": "acumulado-no-ano.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "E o YTD de 2025 **até junho**? (jan a jun de 2025: 80, 76, 84, 88, 92 e 90)",
+    "en": "And 2025 YTD **up to June**? (Jan to Jun 2025: 80, 76, 84, 88, 92 and 90)"
+   },
+   "valor": 510,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 1088,
+     "fb": {
+      "pt": "Você somou o ano inteiro de 2025. O YTD vai só até junho.",
+      "en": "You added the whole of 2025. YTD only goes up to June."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Some os seis meses.",
+     "en": "Add the six months."
+    },
+    {
+     "pt": "80 + 76 = 156; + 84 = 240...",
+     "en": "80 + 76 = 156; + 84 = 240..."
+    },
+    {
+     "pt": "Demonstração: 80 + 76 + 84 + 88 + 92 + 90 = **510**.",
+     "en": "Walkthrough: 80 + 76 + 84 + 88 + 92 + 90 = **510**."
+    }
+   ],
+   "explicacao": {
+    "pt": "510 mil: agora dá para comparar com os 564 de 2026, nos mesmos meses.",
+    "en": "510 thousand: now it can be compared with 2026's 564, over the same months."
+   },
+   "unidade": {
+    "pt": "R$ mil",
+    "en": "$ thousand"
+   },
+   "id": "acumulado-no-ano.3"
+  }
+ ],
+ "diario": {
+  "pt": "**YTD** = de janeiro até o mês escolhido, no mesmo ano. Recomeça todo janeiro.",
+  "en": "**YTD** = from January to the chosen month, in the same year. It restarts every January."
+ }
+}

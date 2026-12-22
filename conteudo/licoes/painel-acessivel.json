@@ -1,0 +1,334 @@
+{
+ "id": "painel-acessivel",
+ "mundo": "06",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Painel acessível: contraste e texto alternativo",
+  "en": "Accessible dashboards: contrast and alt text"
+ },
+ "seo": {
+  "slug": "dashboard-acessivel-contraste-texto-alternativo",
+  "titulo": {
+   "pt": "Dashboard acessível: contraste, texto alternativo e cor (aula grátis)",
+   "en": "Accessible dashboards: contrast, alt text and colour (free lesson)"
+  },
+  "descricao": {
+   "pt": "Um painel bom serve para todo mundo: contraste de 4,5:1, texto alternativo que diz a conclusão e informação que não depende só da cor. Pratique grátis.",
+   "en": "A good dashboard works for everyone: 4.5:1 contrast, alt text that states the conclusion and information that doesn't depend on colour alone. Practise for free."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Um painel é para **todo mundo** da empresa: quem usa leitor de tela, quem não distingue vermelho de verde, quem abre no celular ao sol. Três regras resolvem quase tudo: **contraste** (texto pelo menos 4,5:1 contra o fundo), **cor nunca sozinha** e **texto alternativo** em cada gráfico.",
+    "en": "A dashboard is for **everyone** in the company: people using screen readers, people who can't tell red from green, people opening it on a phone in the sun. Three rules solve almost everything: **contrast** (text at least 4.5:1 against the background), **never colour alone** and **alt text** on every chart."
+   },
+   "titulo": {
+    "pt": "Para todo mundo",
+    "en": "For everyone"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Texto alternativo",
+     "en": "Alt text"
+    },
+    "def": {
+     "pt": "Descrição do gráfico para quem não o vê. Diz a conclusão, não a aparência.",
+     "en": "A description of the chart for those who can't see it. It states the conclusion, not the look."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "O texto alternativo bom diz **o que o gráfico mostra**, como eu diria numa reunião: “Receita por loja em junho: Norte lidera com 32 mil, Serra fica em último com 12”. Não “gráfico de barras azul”.",
+    "en": "Good alt text says **what the chart shows**, as I'd say in a meeting: “Revenue by store in June: Norte leads with 32 thousand, Serra is last with 12”. Not “blue bar chart”."
+   },
+   "titulo": {
+    "pt": "Diga a conclusão",
+    "en": "State the conclusion"
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "titulo": {
+     "pt": "Receita por loja em junho (R$ mil)",
+     "en": "Revenue by store in June ($ thousand)"
+    },
+    "pontos": [
+     {
+      "rot": "Norte",
+      "v": 32
+     },
+     {
+      "rot": "Sul",
+      "v": 24
+     },
+     {
+      "rot": "Centro",
+      "v": 21
+     },
+     {
+      "rot": "Praia",
+      "v": 15
+     },
+     {
+      "rot": "Serra",
+      "v": 12
+     }
+    ]
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é o melhor texto alternativo para o gráfico de receita por loja?",
+    "en": "Which is the best alt text for the revenue-by-store chart?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Receita por loja em junho: Norte lidera com R$ 32 mil; Serra é a menor, com R$ 12 mil",
+      "en": "Revenue by store in June: Norte leads with $32 thousand; Serra is the lowest, with $12 thousand"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Diz o assunto, o período e a conclusão.",
+      "en": "It states the subject, the period and the conclusion."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Gráfico de barras azul",
+      "en": "Blue bar chart"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Descreve a aparência, não a informação.",
+      "en": "It describes the look, not the information."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Imagem",
+      "en": "Image"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não diz nada a quem não vê.",
+      "en": "It tells nothing to those who can't see."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que a pessoa que não vê precisa saber?",
+     "en": "What does someone who can't see need to know?"
+    },
+    {
+     "pt": "O que você diria em voz alta numa reunião?",
+     "en": "What would you say out loud in a meeting?"
+    },
+    {
+     "pt": "Demonstração: **assunto + período + conclusão**: “Receita por loja em junho: Norte lidera...”.",
+     "en": "Walkthrough: **subject + period + conclusion**: “Revenue by store in June: Norte leads...”."
+    }
+   ],
+   "explicacao": {
+    "pt": "Texto alternativo é a conclusão do gráfico em palavras.",
+    "en": "Alt text is the chart's conclusion in words."
+   },
+   "ver": {
+    "tipo": "grafico",
+    "titulo": {
+     "pt": "Receita por loja em junho (R$ mil)",
+     "en": "Revenue by store in June ($ thousand)"
+    },
+    "pontos": [
+     {
+      "rot": "Norte",
+      "v": 32
+     },
+     {
+      "rot": "Sul",
+      "v": 24
+     },
+     {
+      "rot": "Centro",
+      "v": 21
+     },
+     {
+      "rot": "Praia",
+      "v": 15
+     },
+     {
+      "rot": "Serra",
+      "v": 12
+     }
+    ]
+   },
+   "id": "painel-acessivel.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Revise o painel: cada item é **acessível** ou **precisa de ajuste**?",
+    "en": "Review the dashboard: is each item **accessible** or does it **need fixing**?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "ok",
+      "texto": {
+       "pt": "Acessível",
+       "en": "Accessible"
+      }
+     },
+     {
+      "id": "ajuste",
+      "texto": {
+       "pt": "Precisa de ajuste",
+       "en": "Needs fixing"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Texto cinza-claro sobre fundo branco",
+       "en": "Light grey text on a white background"
+      },
+      "certa": "ajuste",
+      "fb": {
+       "pt": "Contraste baixo: abaixo de 4,5:1, muita gente não lê.",
+       "en": "Low contrast: below 4.5:1, many people can't read it."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Meta batida só com a barra verde, sem rótulo",
+       "en": "Target hit shown only with a green bar, no label"
+      },
+      "certa": "ajuste",
+      "fb": {
+       "pt": "Cor sozinha: quem não vê verde não sabe se bateu.",
+       "en": "Colour alone: those who can't see green don't know if it was hit."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Cada gráfico com um título que diz a conclusão",
+       "en": "Each chart with a title stating the conclusion"
+      },
+      "certa": "ok"
+     },
+     {
+      "texto": {
+       "pt": "Rótulos de valor nas barras, além da cor",
+       "en": "Value labels on the bars, as well as colour"
+      },
+      "certa": "ok"
+     },
+     {
+      "texto": {
+       "pt": "Legenda com letras de 8 px",
+       "en": "Legend in 8 px letters"
+      },
+      "certa": "ajuste",
+      "fb": {
+       "pt": "Pequeno demais: no celular, ninguém lê.",
+       "en": "Too small: on a phone, nobody can read it."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Imagine ler com pouca visão, sem cor, ou só ouvindo.",
+     "en": "Imagine reading with low vision, without colour, or just listening."
+    },
+    {
+     "pt": "Contraste baixo, cor sozinha e letra miúda são os três vilões.",
+     "en": "Low contrast, colour alone and tiny text are the three villains."
+    },
+    {
+     "pt": "Demonstração: **ajuste** = cinza-claro, só verde, 8 px. **Acessível** = títulos com conclusão, rótulos de valor.",
+     "en": "Walkthrough: **fix** = light grey, green only, 8 px. **Accessible** = conclusion titles, value labels."
+    }
+   ],
+   "explicacao": {
+    "pt": "Acessibilidade é parte do painel, não um extra.",
+    "en": "Accessibility is part of the dashboard, not an extra."
+   },
+   "id": "painel-acessivel.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O título de um gráfico pode ajudar na acessibilidade. Qual é melhor?",
+    "en": "A chart title can help accessibility. Which is better?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Norte puxa o crescimento de junho",
+      "en": "Norte drives June's growth"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Título com a conclusão ajuda todo mundo, inclusive quem usa leitor de tela.",
+      "en": "A title with the conclusion helps everyone, including screen reader users."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Gráfico 3",
+      "en": "Chart 3"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não diz nada sobre o conteúdo.",
+      "en": "It says nothing about the content."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Vendas",
+      "en": "Sales"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Diz o assunto, mas não o que se descobriu.",
+      "en": "It says the subject, but not what was found."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Um bom título responde a “e daí?”.",
+     "en": "A good title answers “so what?”."
+    },
+    {
+     "pt": "Título informativo em vez de rótulo.",
+     "en": "An informative title instead of a label."
+    },
+    {
+     "pt": "Demonstração: **“Norte puxa o crescimento de junho”** já conta a história.",
+     "en": "Walkthrough: **“Norte drives June's growth”** already tells the story."
+    }
+   ],
+   "explicacao": {
+    "pt": "Título que conclui: metade do trabalho do texto alternativo já está feita.",
+    "en": "A concluding title: half the alt text's work is already done."
+   },
+   "id": "painel-acessivel.3"
+  }
+ ],
+ "diario": {
+  "pt": "Painel acessível: **contraste 4,5:1**, **cor nunca sozinha** (rótulo ou sinal) e **texto alternativo** que diz a conclusão.",
+  "en": "Accessible dashboard: **4.5:1 contrast**, **never colour alone** (label or sign) and **alt text** that states the conclusion."
+ }
+}

@@ -1,0 +1,245 @@
+{
+ "id": "a-sintese-executiva",
+ "mundo": "10",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "A síntese executiva",
+  "en": "The executive summary"
+ },
+ "seo": {
+  "slug": "sintese-executiva-relatorio-de-dados",
+  "titulo": {
+   "pt": "Como escrever uma síntese executiva de dados (aula grátis)",
+   "en": "How to write a data executive summary (free lesson)"
+  },
+  "descricao": {
+   "pt": "Mensagem primeiro, evidência depois, recomendação e riscos no fim. Monte uma síntese executiva de uma análise de verdade, grátis e do zero.",
+   "en": "Message first, evidence next, recommendation and risks at the end. Build an executive summary of a real analysis, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A **síntese executiva** é a página que a diretoria lê de verdade. Ela é uma pirâmide: **mensagem** no topo, depois a **evidência** que sustenta, a **recomendação** e os **riscos e limites**. Gráficos e tabelas extras vão para o anexo.",
+    "en": "The **executive summary** is the page the board actually reads. It's a pyramid: **message** at the top, then the **evidence** that supports it, the **recommendation** and the **risks and limits**. Extra charts and tables go in the appendix."
+   },
+   "titulo": {
+    "pt": "A página que é lida",
+    "en": "The page that gets read"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Síntese executiva",
+     "en": "Executive summary"
+    },
+    "def": {
+     "pt": "Resumo de uma página: mensagem, evidência, recomendação, riscos.",
+     "en": "One-page summary: message, evidence, recommendation, risks."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "E os riscos? Tudo que pode estar errado na análise: dados incompletos, um mês só de observação, uma causa provável mas não provada. Dizer o limite **aumenta** a confiança, não diminui.",
+    "en": "And the risks? Everything that might be wrong in the analysis: incomplete data, only one month of observation, a likely but unproven cause. Stating the limit **increases** trust, it doesn't reduce it."
+   },
+   "titulo": {
+    "pt": "Dizer o limite",
+    "en": "State the limit"
+   },
+   "quem": "otavio"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a síntese da Nebulosa na ordem da pirâmide.",
+    "en": "Build Nebulosa's summary in pyramid order."
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "cartoes": [
+     {
+      "texto": {
+       "pt": "Mensagem: receita cai 8% em junho, puxada pelo aplicativo",
+       "en": "Message: revenue falls 8% in June, driven by the app"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Evidência: app −19% desde a nova versão do checkout; loja estável",
+       "en": "Evidence: app −19% since the new checkout version; store stable"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Recomendação: voltar o checkout até sexta e medir a conversão",
+       "en": "Recommendation: roll back checkout by Friday and measure conversion"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Riscos: só um mês de dados; a concorrência também lançou promoção",
+       "en": "Risks: only one month of data; a competitor also launched a promotion"
+      }
+     }
+    ],
+    "embaralho": [
+     2,
+     0,
+     3,
+     1
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que vem primeiro numa pirâmide?",
+     "en": "What comes first in a pyramid?"
+    },
+    {
+     "pt": "A mensagem; os riscos fecham.",
+     "en": "The message; the risks close."
+    },
+    {
+     "pt": "Demonstração: **mensagem → evidência → recomendação → riscos**.",
+     "en": "Walkthrough: **message → evidence → recommendation → risks**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Quem para de ler depois da primeira linha já sabe o essencial.",
+    "en": "Whoever stops reading after the first line already knows the essentials."
+   },
+   "id": "a-sintese-executiva.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual destes vai para o **anexo**, não para a síntese?",
+    "en": "Which of these goes in the **appendix**, not the summary?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A tabela com a receita de cada loja em cada dia de junho",
+      "en": "The table with each store's revenue on each day of June"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Detalhe para quem quiser conferir.",
+      "en": "Detail for anyone who wants to check."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A recomendação",
+      "en": "The recommendation"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É o coração da síntese.",
+      "en": "It's the heart of the summary."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O principal risco da análise",
+      "en": "The main risk of the analysis"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Os riscos ficam na síntese: mudam a decisão.",
+      "en": "Risks stay in the summary: they change the decision."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A síntese tem uma página.",
+     "en": "The summary is one page."
+    },
+    {
+     "pt": "O que é detalhe de conferência?",
+     "en": "What's detail for checking?"
+    },
+    {
+     "pt": "Demonstração: a **tabela dia a dia** vai para o anexo.",
+     "en": "Walkthrough: the **day-by-day table** goes in the appendix."
+    }
+   ],
+   "explicacao": {
+    "pt": "Síntese curta, anexo completo.",
+    "en": "Short summary, complete appendix."
+   },
+   "id": "a-sintese-executiva.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Lia quer tirar o risco “só um mês de dados” para a síntese “parecer mais firme”. O que você diz?",
+    "en": "Lia wants to remove the risk “only one month of data” so the summary “looks firmer”. What do you say?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Manter: a diretoria decide melhor sabendo o limite, e a confiança na análise aumenta",
+      "en": "Keep it: the board decides better knowing the limit, and trust in the analysis grows"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Esconder o limite é a forma mais rápida de perder a confiança.",
+      "en": "Hiding the limit is the fastest way to lose trust."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Tirar: risco assusta a diretoria",
+      "en": "Remove it: risk scares the board"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Se o risco acontecer, a análise perde a credibilidade.",
+      "en": "If the risk happens, the analysis loses credibility."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Trocar por “os dados são 100% confiáveis”",
+      "en": "Replace it with “the data is 100% reliable”"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Não é verdade, e todo mundo sabe.",
+      "en": "It isn't true, and everyone knows it."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que acontece se o risco se confirmar e ninguém tiver avisado?",
+     "en": "What happens if the risk materialises and nobody warned?"
+    },
+    {
+     "pt": "Limite dito é limite controlado.",
+     "en": "A stated limit is a controlled limit."
+    },
+    {
+     "pt": "Demonstração: **manter o risco**. Ele sustenta a confiança.",
+     "en": "Walkthrough: **keep the risk**. It sustains trust."
+    }
+   ],
+   "explicacao": {
+    "pt": "Honestidade sobre o limite faz parte da mensagem.",
+    "en": "Honesty about the limit is part of the message."
+   },
+   "quem": "lia",
+   "id": "a-sintese-executiva.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Síntese executiva** em pirâmide: mensagem → evidência → recomendação → riscos. Detalhe vai para o anexo.",
+  "en": "**Executive summary** as a pyramid: message → evidence → recommendation → risks. Detail goes in the appendix."
+ }
+}

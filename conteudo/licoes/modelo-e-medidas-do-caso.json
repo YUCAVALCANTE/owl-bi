@@ -1,0 +1,630 @@
+{
+ "id": "modelo-e-medidas-do-caso",
+ "mundo": "12",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Modelo e medidas do caso",
+  "en": "The case's model and measures"
+ },
+ "seo": {
+  "slug": "modelagem-e-medidas-caso-pratico-bi",
+  "titulo": {
+   "pt": "Modelagem e medidas num caso prático de BI (aula grátis)",
+   "en": "Modelling and measures in a practical BI case (free lesson)"
+  },
+  "descricao": {
+   "pt": "Separe fato e dimensões, crie a medida de receita com SUMX e a participação de cada loja com ALL, num caso de BI de verdade. Grátis e do zero.",
+   "en": "Separate fact and dimensions, create the revenue measure with SUMX and each store's share with ALL, in a real BI case. Free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A Mercúrio mandou as vendas de julho. Antes de medir, eu organizo: o que é **fato** (o acontecimento, com números) e o que é **dimensão** (quem, o quê, onde, quando).",
+    "en": "Mercúrio sent July's sales. Before measuring, I organise: what's a **fact** (the event, with numbers) and what's a **dimension** (who, what, where, when)."
+   },
+   "titulo": {
+    "pt": "Primeiro o modelo",
+    "en": "Model first"
+   },
+   "bancada": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Vendas da Rede Mercúrio (julho)",
+     "en": "Rede Mercúrio sales (July)"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "prod",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "Centro",
+      {
+       "pt": "Livros",
+       "en": "Books"
+      },
+      30,
+      40
+     ],
+     [
+      "Centro",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      200,
+      6
+     ],
+     [
+      "Porto",
+      {
+       "pt": "Livros",
+       "en": "Books"
+      },
+      20,
+      40
+     ],
+     [
+      "Porto",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      300,
+      6
+     ],
+     [
+      "Serra",
+      {
+       "pt": "Livros",
+       "en": "Books"
+      },
+      25,
+      40
+     ],
+     [
+      "Serra",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      50,
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "Depois, as medidas: **Receita** com SOMAX (unidades × preço, linha a linha) e **% da rede** com ALL, para ver o peso de cada loja.",
+    "en": "Then, the measures: **Revenue** with SUMX (units × price, row by row) and **% of network** with ALL, to see each store's weight."
+   },
+   "titulo": {
+    "pt": "Depois as medidas",
+    "en": "Then the measures"
+   },
+   "formula": {
+    "pt": "% da rede = DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Loja])))",
+    "en": "% of network = DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Store])))"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Separe as colunas do caso: **fato** ou **dimensão**?",
+    "en": "Sort the case's columns: **fact** or **dimension**?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "fato",
+      "texto": {
+       "pt": "Fato",
+       "en": "Fact"
+      }
+     },
+     {
+      "id": "dim",
+      "texto": {
+       "pt": "Dimensão",
+       "en": "Dimension"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Unidades vendidas",
+       "en": "Units sold"
+      },
+      "certa": "fato"
+     },
+     {
+      "texto": {
+       "pt": "Nome da loja",
+       "en": "Store name"
+      },
+      "certa": "dim"
+     },
+     {
+      "texto": {
+       "pt": "Preço praticado na venda",
+       "en": "Price charged on the sale"
+      },
+      "certa": "fato"
+     },
+     {
+      "texto": {
+       "pt": "Categoria do produto",
+       "en": "Product category"
+      },
+      "certa": "dim"
+     },
+     {
+      "texto": {
+       "pt": "Cidade da loja",
+       "en": "Store city"
+      },
+      "certa": "dim"
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Números do acontecimento ficam no fato.",
+     "en": "Event numbers go in the fact."
+    },
+    {
+     "pt": "Descrições de loja e produto são dimensões.",
+     "en": "Store and product descriptions are dimensions."
+    },
+    {
+     "pt": "Demonstração: **fato** = unidades, preço. **Dimensão** = loja, categoria, cidade.",
+     "en": "Walkthrough: **fact** = units, price. **Dimension** = store, category, city."
+    }
+   ],
+   "explicacao": {
+    "pt": "Fato no centro, dimensões em volta.",
+    "en": "Fact in the centre, dimensions around."
+   },
+   "id": "modelo-e-medidas-do-caso.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual a **receita total** da rede em julho? (Some unidades × preço de cada linha.)",
+    "en": "What's the network's **total revenue** in July? (Add units × price on each row.)"
+   },
+   "valor": 6300,
+   "tol": 0,
+   "erros": [],
+   "pistas": [
+    {
+     "pt": "Centro: 30 × 40 + 200 × 6.",
+     "en": "Centro: 30 × 40 + 200 × 6."
+    },
+    {
+     "pt": "Centro 2.400, Porto 2.600, Serra 1.300.",
+     "en": "Centro 2,400, Porto 2,600, Serra 1,300."
+    },
+    {
+     "pt": "Demonstração: 2.400 + 2.600 + 1.300 = **6.300**.",
+     "en": "Walkthrough: 2,400 + 2,600 + 1,300 = **6,300**."
+    }
+   ],
+   "explicacao": {
+    "pt": "R$ 6.300 em julho.",
+    "en": "$6,300 in July."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Vendas da Rede Mercúrio (julho)",
+     "en": "Rede Mercúrio sales (July)"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "prod",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "Centro",
+      {
+       "pt": "Livros",
+       "en": "Books"
+      },
+      30,
+      40
+     ],
+     [
+      "Centro",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      200,
+      6
+     ],
+     [
+      "Porto",
+      {
+       "pt": "Livros",
+       "en": "Books"
+      },
+      20,
+      40
+     ],
+     [
+      "Porto",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      300,
+      6
+     ],
+     [
+      "Serra",
+      {
+       "pt": "Livros",
+       "en": "Books"
+      },
+      25,
+      40
+     ],
+     [
+      "Serra",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      50,
+      6
+     ]
+    ]
+   },
+   "id": "modelo-e-medidas-do-caso.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Crie **% da rede** para ver o peso de cada loja.",
+    "en": "Create **% of network** to see each store's weight."
+   },
+   "bancada": {
+    "tipo": "dax",
+    "tabela": {
+     "pt": "Vendas da Rede Mercúrio (julho)",
+     "en": "Rede Mercúrio sales (July)"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "prod",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "Centro",
+      {
+       "pt": "Livros",
+       "en": "Books"
+      },
+      30,
+      40
+     ],
+     [
+      "Centro",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      200,
+      6
+     ],
+     [
+      "Porto",
+      {
+       "pt": "Livros",
+       "en": "Books"
+      },
+      20,
+      40
+     ],
+     [
+      "Porto",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      300,
+      6
+     ],
+     [
+      "Serra",
+      {
+       "pt": "Livros",
+       "en": "Books"
+      },
+      25,
+      40
+     ],
+     [
+      "Serra",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      50,
+      6
+     ]
+    ],
+    "por": "loja",
+    "nome": {
+     "pt": "% da rede",
+     "en": "% of network"
+    },
+    "alvo": {
+     "div": [
+      {
+       "f": "SOMAX",
+       "x": {
+        "mul": [
+         {
+          "col": "un"
+         },
+         {
+          "col": "preco"
+         }
+        ]
+       }
+      },
+      {
+       "calc": {
+        "f": "SOMAX",
+        "x": {
+         "mul": [
+          {
+           "col": "un"
+          },
+          {
+           "col": "preco"
+          }
+         ]
+        }
+       },
+       "todas": [
+        "loja"
+       ]
+      }
+     ]
+    },
+    "fixas": [
+     {
+      "nome": {
+       "pt": "Receita",
+       "en": "Revenue"
+      },
+      "m": {
+       "f": "SOMAX",
+       "x": {
+        "mul": [
+         {
+          "col": "un"
+         },
+         {
+          "col": "preco"
+         }
+        ]
+       }
+      },
+      "formato": "moeda"
+     }
+    ],
+    "candidatas": [
+     {
+      "texto": {
+       "pt": "DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Loja])))",
+       "en": "DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Store])))"
+      },
+      "m": {
+       "div": [
+        {
+         "f": "SOMAX",
+         "x": {
+          "mul": [
+           {
+            "col": "un"
+           },
+           {
+            "col": "preco"
+           }
+          ]
+         }
+        },
+        {
+         "calc": {
+          "f": "SOMAX",
+          "x": {
+           "mul": [
+            {
+             "col": "un"
+            },
+            {
+             "col": "preco"
+            }
+           ]
+          }
+         },
+         "todas": [
+          "loja"
+         ]
+        }
+       ]
+      },
+      "fb": {
+       "pt": "Centro 38%, Porto 41%, Serra 21%.",
+       "en": "Centro 38%, Porto 41%, Serra 21%."
+      }
+     },
+     {
+      "texto": {
+       "pt": "DIVIDIR([Receita]; SOMA(Vendas[Unidades]))",
+       "en": "DIVIDE([Revenue], SUM(Sales[Units]))"
+      },
+      "m": {
+       "div": [
+        {
+         "f": "SOMAX",
+         "x": {
+          "mul": [
+           {
+            "col": "un"
+           },
+           {
+            "col": "preco"
+           }
+          ]
+         }
+        },
+        {
+         "f": "SOMA",
+         "c": "un"
+        }
+       ]
+      },
+      "fb": {
+       "pt": "Isso é o preço médio por unidade, não participação.",
+       "en": "That's the average price per unit, not share."
+      }
+     },
+     {
+      "texto": {
+       "pt": "DIVIDIR(SOMA(Vendas[Unidades]); CALCULATE(SOMA(Vendas[Unidades]); ALL(Vendas[Loja])))",
+       "en": "DIVIDE(SUM(Sales[Units]), CALCULATE(SUM(Sales[Units]), ALL(Sales[Store])))"
+      },
+      "m": {
+       "div": [
+        {
+         "f": "SOMA",
+         "c": "un"
+        },
+        {
+         "calc": {
+          "f": "SOMA",
+          "c": "un"
+         },
+         "todas": [
+          "loja"
+         ]
+        }
+       ]
+      },
+      "fb": {
+       "pt": "Participação em unidades: um café de R$ 6 pesa igual a um livro de R$ 40. A pergunta é de receita.",
+       "en": "Share in units: a $6 coffee weighs the same as a $40 book. The question is about revenue."
+      }
+     }
+    ],
+    "formato": "pct"
+   },
+   "pistas": [
+    {
+     "pt": "A participação é da receita.",
+     "en": "The share is of revenue."
+    },
+    {
+     "pt": "Denominador com ALL na loja.",
+     "en": "Denominator with ALL on store."
+    },
+    {
+     "pt": "Demonstração: **DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Loja])))**.",
+     "en": "Walkthrough: **DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Store])))**."
+    }
+   ],
+   "explicacao": {
+    "pt": "A Serra pesa 21% da rede.",
+    "en": "Serra weighs 21% of the network."
+   },
+   "id": "modelo-e-medidas-do-caso.3"
+  }
+ ],
+ "diario": {
+  "pt": "Caso: **fato** (unidades, preço) + **dimensões** (loja, produto), **Receita** com SOMAX e **% da rede** com ALL.",
+  "en": "Case: **fact** (units, price) + **dimensions** (store, product), **Revenue** with SUMX and **% of network** with ALL."
+ }
+}

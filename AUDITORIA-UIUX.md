@@ -24,7 +24,7 @@ Régua: o modelo de experiência da Code Fauna (Coral.py e Silk.web) e a identid
 
 ## Pendências conhecidas
 
-- Mundos 05 a 12 ainda não jogáveis (aparecem como "em breve", com as aulas previstas).
+- Mundos 05 a 12 jogáveis desde dezembro de 2026, com sete bancadas novas (período, gráfico, painel, DAX, ponte, previsão e segmentar), auditadas com axe no computador, no celular e em 320 px.
 - Sons são sintetizados (celesta e eco de cúpula); não há trilha musical.
 
 ## Observatório inteiro (14/12)

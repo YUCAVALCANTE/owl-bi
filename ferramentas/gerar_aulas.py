@@ -47,7 +47,7 @@ def lista_aulas(missoes, atual=None):
     itens = []
     for d in missoes:
         s = d["seo"]["slug"]
-        rot = f'Mundo {d["mundo"]} · {e(plano(d["seo"]["titulo"]["pt"]).split(":")[0])}'
+        rot = f'Mundo {d["mundo"]} · {e(plano(d["titulo"]["pt"]))}'
         if s == atual:
             itens.append(f'<li aria-current="page"><span>{rot}</span></li>')
         else:
@@ -79,7 +79,7 @@ def json_ld(d):
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Code Fauna", "item": "https://yucavalcante.com/code-fauna/"},
             {"@type": "ListItem", "position": 2, "name": "Owl.bi", "item": URL},
-            {"@type": "ListItem", "position": 3, "name": plano(s["titulo"]["pt"]).split(":")[0], "item": url},
+            {"@type": "ListItem", "position": 3, "name": plano(s["titulo"]["pt"]).split(" (aula")[0], "item": url},
         ],
     }]
     return json.dumps(dado, ensure_ascii=False, indent=1).replace("</", "<\\/")

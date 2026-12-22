@@ -1,0 +1,330 @@
+{
+ "id": "a-ponte-de-variacao",
+ "mundo": "08",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "A ponte de variação (waterfall)",
+  "en": "The variance bridge (waterfall)"
+ },
+ "seo": {
+  "slug": "grafico-cascata-waterfall-ponte-de-variacao",
+  "titulo": {
+   "pt": "Gráfico de cascata (waterfall): a ponte de variação da receita (aula grátis)",
+   "en": "Waterfall chart: the revenue variance bridge (free lesson)"
+  },
+  "descricao": {
+   "pt": "Do resultado do ano passado ao deste ano, degrau por degrau: volume, preço e mix. Monte a ponte de variação num gráfico de cascata, grátis e do zero.",
+   "en": "From last year's result to this year's, step by step: volume, price and mix. Build the variance bridge as a waterfall chart, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "O jeito de mostrar os fatores numa reunião é a **ponte de variação**, o gráfico de **cascata**: começa na receita do ano passado, cada efeito é um degrau que sobe ou desce, e termina na receita deste ano.",
+    "en": "The way to show drivers in a meeting is the **variance bridge**, the **waterfall** chart: it starts at last year's revenue, each effect is a step up or down, and it ends at this year's revenue."
+   },
+   "titulo": {
+    "pt": "Degrau por degrau",
+    "en": "Step by step"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Ponte de variação",
+     "en": "Variance bridge"
+    },
+    "def": {
+     "pt": "Gráfico de cascata que vai do valor antigo ao novo, um degrau por efeito. Precisa fechar.",
+     "en": "A waterfall chart going from the old value to the new one, one step per effect. It must close."
+    }
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "forma": "cascata",
+    "formato": "moeda",
+    "eixoZero": false,
+    "titulo": {
+     "pt": "Ponte da receita: 2025 → 2026",
+     "en": "Revenue bridge: 2025 → 2026"
+    },
+    "passos": [
+     {
+      "rot": {
+       "pt": "Receita 2025",
+       "en": "Revenue 2025"
+      },
+      "v": 11000,
+      "total": true
+     },
+     {
+      "rot": {
+       "pt": "Efeito volume",
+       "en": "Volume effect"
+      },
+      "v": 0
+     },
+     {
+      "rot": {
+       "pt": "Efeito preço",
+       "en": "Price effect"
+      },
+      "v": 550
+     },
+     {
+      "rot": {
+       "pt": "Efeito mix",
+       "en": "Mix effect"
+      },
+      "v": -700
+     },
+     {
+      "rot": {
+       "pt": "Receita 2026",
+       "en": "Revenue 2026"
+      },
+      "v": 10850,
+      "total": true
+     }
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "A regra de ouro: a ponte **precisa fechar**. Início + todos os degraus = fim. Se sobra um pedaço, alguma coisa não foi explicada (e eu desconfio).",
+    "en": "The golden rule: the bridge **must close**. Start + every step = end. If a piece is left over, something wasn't explained (and I get suspicious)."
+   },
+   "titulo": {
+    "pt": "Fechou?",
+    "en": "Does it close?"
+   },
+   "quem": "otavio"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a ponte completa do Café Órion (dois produtos).",
+    "en": "Build Café Órion's complete bridge (two products)."
+   },
+   "bancada": {
+    "tipo": "ponte",
+    "inicio": {
+     "rot": {
+      "pt": "Receita 2025",
+      "en": "Revenue 2025"
+     },
+     "v": 11000
+    },
+    "fim": {
+     "rot": {
+      "pt": "Receita 2026",
+      "en": "Revenue 2026"
+     },
+     "v": 10850
+    },
+    "formato": "moeda",
+    "tol": 0.5,
+    "efeitos": [
+     {
+      "id": "vol",
+      "rot": {
+       "pt": "Efeito volume",
+       "en": "Volume effect"
+      },
+      "v": 0,
+      "fb": {
+       "pt": "As unidades totais não mudaram (1.500 nos dois anos).",
+       "en": "Total units didn't change (1,500 both years)."
+      }
+     },
+     {
+      "id": "preco",
+      "rot": {
+       "pt": "Efeito preço",
+       "en": "Price effect"
+      },
+      "v": 550,
+      "fb": {
+       "pt": "Só o café mudou de preço: +R$ 0,50 × 1.100.",
+       "en": "Only coffee changed price: +$0.50 × 1,100."
+      }
+     },
+     {
+      "id": "mix",
+      "rot": {
+       "pt": "Efeito mix",
+       "en": "Mix effect"
+      },
+      "v": -700,
+      "fb": {
+       "pt": "+100 cafés × 5 − 100 bolos × 12.",
+       "en": "+100 coffees × 5 − 100 cakes × 12."
+      }
+     }
+    ],
+    "ok": {
+     "pt": "11.000 + 0 + 550 − 700 = 10.850. A ponte fecha.",
+     "en": "11,000 + 0 + 550 − 700 = 10,850. The bridge closes."
+    },
+    "titulo": {
+     "pt": "Ponte da receita do Café Órion",
+     "en": "Café Órion revenue bridge"
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Volume: as unidades totais mudaram?",
+     "en": "Volume: did total units change?"
+    },
+    {
+     "pt": "Preço: só o café, sobre as 1.100 unidades novas. Mix: a troca de bolo por café.",
+     "en": "Price: only coffee, on the 1,100 new units. Mix: the cake-to-coffee swap."
+    },
+    {
+     "pt": "Demonstração: volume **0**, preço **550**, mix **−700**.",
+     "en": "Walkthrough: volume **0**, price **550**, mix **−700**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Três degraus explicam os −150.",
+    "en": "Three steps explain the −150."
+   },
+   "id": "a-ponte-de-variacao.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Coloque a ponte na ordem de leitura.",
+    "en": "Put the bridge in reading order."
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "cartoes": [
+     {
+      "texto": {
+       "pt": "Receita 2025",
+       "en": "Revenue 2025"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Efeito volume",
+       "en": "Volume effect"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Efeito preço",
+       "en": "Price effect"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Efeito mix",
+       "en": "Mix effect"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Receita 2026",
+       "en": "Revenue 2026"
+      }
+     }
+    ],
+    "embaralho": [
+     4,
+     2,
+     0,
+     3,
+     1
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A ponte começa onde?",
+     "en": "Where does the bridge start?"
+    },
+    {
+     "pt": "Começa no ano passado e termina neste ano; os efeitos ficam no meio.",
+     "en": "It starts last year and ends this year; the effects go in between."
+    },
+    {
+     "pt": "Demonstração: **Receita 2025 → volume → preço → mix → Receita 2026**.",
+     "en": "Walkthrough: **Revenue 2025 → volume → price → mix → Revenue 2026**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Do antigo para o novo, um efeito por degrau.",
+    "en": "From old to new, one effect per step."
+   },
+   "id": "a-ponte-de-variacao.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual frase resume a ponte para a diretoria?",
+    "en": "Which sentence summarises the bridge for the board?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A receita caiu R$ 150 porque trocamos bolo por café (−700); o aumento do café (+550) quase compensou",
+      "en": "Revenue fell $150 because we swapped cake for coffee (−700); the coffee price rise (+550) almost made up for it"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Causa principal, efeito que compensou e o saldo.",
+      "en": "Main cause, the offsetting effect and the net result."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A receita caiu 1,4%",
+      "en": "Revenue fell 1.4%"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Diz o quê, não o porquê.",
+      "en": "It says what, not why."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O café está caro demais",
+      "en": "Coffee is too expensive"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O preço do café ajudou a receita; o problema foi o bolo.",
+      "en": "Coffee's price helped revenue; the problem was cake."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual degrau é o maior?",
+     "en": "Which step is the biggest?"
+    },
+    {
+     "pt": "Diga a causa e o saldo.",
+     "en": "State the cause and the net result."
+    },
+    {
+     "pt": "Demonstração: **mix −700** é a causa; **preço +550** compensou em parte.",
+     "en": "Walkthrough: **mix −700** is the cause; **price +550** partly made up for it."
+    }
+   ],
+   "explicacao": {
+    "pt": "A ponte vira uma recomendação: olhar por que o bolo vendeu menos.",
+    "en": "The bridge becomes a recommendation: look at why cake sold less."
+   },
+   "id": "a-ponte-de-variacao.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Ponte de variação**: antigo → volume → preço → mix → novo. Precisa fechar.",
+  "en": "**Variance bridge**: old → volume → price → mix → new. It must close."
+ }
+}

@@ -1,0 +1,365 @@
+{
+ "id": "efeito-preco",
+ "mundo": "08",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Efeito preço",
+  "en": "Price effect"
+ },
+ "seo": {
+  "slug": "efeito-preco-volume-receita",
+  "titulo": {
+   "pt": "Efeito preço e efeito volume juntos: a ponte que fecha (aula grátis)",
+   "en": "Price and volume effects together: the bridge that closes (free lesson)"
+  },
+  "descricao": {
+   "pt": "Vendemos mais e cobramos mais: quanto veio de cada um? Calcule o efeito preço sobre o volume novo e feche a ponte de receita, grátis e do zero.",
+   "en": "We sold more and charged more: how much came from each? Calculate the price effect on the new volume and close the revenue bridge, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Em 2026 o café vendeu 1.200 unidades **e** subiu o preço para R$ 5,50. A receita foi de 5.000 para 6.600. O efeito volume continua 1.000. O resto veio do **preço**.",
+    "en": "In 2026 the café sold 1,200 units **and** raised the price to $5.50. Revenue went from 5,000 to 6,600. The volume effect is still 1,000. The rest came from **price**."
+   },
+   "titulo": {
+    "pt": "Mais e mais caro",
+    "en": "More, and pricier"
+   },
+   "bancada": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Café: 2025 contra 2026",
+     "en": "Coffee: 2025 vs 2026"
+    },
+    "colunas": [
+     {
+      "id": "ano",
+      "pt": "Ano",
+      "en": "Year",
+      "tipo": "ano"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     },
+     {
+      "id": "rec",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      2025,
+      1000,
+      5,
+      5000
+     ],
+     [
+      2026,
+      1200,
+      5.5,
+      6600
+     ]
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "Efeito preço = **variação do preço × unidades novas**: R$ 0,50 × 1.200 = R$ 600. Volume (com preço antigo) + preço (com volume novo) = 1.000 + 600 = 1.600, exatamente a variação.",
+    "en": "Price effect = **change in price × new units**: $0.50 × 1,200 = $600. Volume (at old price) + price (at new volume) = 1,000 + 600 = 1,600, exactly the change."
+   },
+   "titulo": {
+    "pt": "Preço sobre o volume novo",
+    "en": "Price on the new volume"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Efeito preço",
+     "en": "Price effect"
+    },
+    "def": {
+     "pt": "Parte da variação que vem do preço: (preço novo − antigo) × unidades novas.",
+     "en": "The part of the change that comes from price: (new − old price) × new units."
+    }
+   },
+   "formula": {
+    "pt": "Efeito preço = (Preço 2026 − Preço 2025) × Unid. 2026",
+    "en": "Price effect = (Price 2026 − Price 2025) × Units 2026"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual o **efeito preço** (R$ 5 → R$ 5,50, com 1.200 unidades em 2026)?",
+    "en": "What's the **price effect** ($5 → $5.50, with 1,200 units in 2026)?"
+   },
+   "valor": 600,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 500,
+     "fb": {
+      "pt": "Você usou as unidades antigas (1.000). O efeito preço usa as novas.",
+      "en": "You used the old units (1,000). The price effect uses the new ones."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Variação do preço × unidades novas.",
+     "en": "Change in price × new units."
+    },
+    {
+     "pt": "5,50 − 5 = 0,50.",
+     "en": "5.50 − 5 = 0.50."
+    },
+    {
+     "pt": "Demonstração: 0,50 × 1.200 = **600**.",
+     "en": "Walkthrough: 0.50 × 1,200 = **600**."
+    }
+   ],
+   "explicacao": {
+    "pt": "R$ 600 vieram do preço.",
+    "en": "$600 came from price."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Café: 2025 contra 2026",
+     "en": "Coffee: 2025 vs 2026"
+    },
+    "colunas": [
+     {
+      "id": "ano",
+      "pt": "Ano",
+      "en": "Year",
+      "tipo": "ano"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     },
+     {
+      "id": "rec",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      2025,
+      1000,
+      5,
+      5000
+     ],
+     [
+      2026,
+      1200,
+      5.5,
+      6600
+     ]
+    ]
+   },
+   "id": "efeito-preco.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Feche a ponte do café com os dois efeitos.",
+    "en": "Close the coffee bridge with both effects."
+   },
+   "bancada": {
+    "tipo": "ponte",
+    "inicio": {
+     "rot": {
+      "pt": "Receita 2025",
+      "en": "Revenue 2025"
+     },
+     "v": 5000
+    },
+    "fim": {
+     "rot": {
+      "pt": "Receita 2026",
+      "en": "Revenue 2026"
+     },
+     "v": 6600
+    },
+    "formato": "moeda",
+    "tol": 0.5,
+    "efeitos": [
+     {
+      "id": "vol",
+      "rot": {
+       "pt": "Efeito volume",
+       "en": "Volume effect"
+      },
+      "v": 1000,
+      "fb": {
+       "pt": "Volume = 200 × R$ 5 (preço antigo).",
+       "en": "Volume = 200 × $5 (old price)."
+      }
+     },
+     {
+      "id": "preco",
+      "rot": {
+       "pt": "Efeito preço",
+       "en": "Price effect"
+      },
+      "v": 600,
+      "fb": {
+       "pt": "Preço = R$ 0,50 × 1.200 (unidades novas).",
+       "en": "Price = $0.50 × 1,200 (new units)."
+      }
+     }
+    ],
+    "ok": {
+     "pt": "5.000 + 1.000 + 600 = 6.600.",
+     "en": "5,000 + 1,000 + 600 = 6,600."
+    },
+    "titulo": {
+     "pt": "Ponte da receita do café",
+     "en": "Coffee revenue bridge"
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Calcule cada efeito separadamente.",
+     "en": "Calculate each effect separately."
+    },
+    {
+     "pt": "Volume com preço antigo, preço com volume novo.",
+     "en": "Volume at old price, price at new volume."
+    },
+    {
+     "pt": "Demonstração: volume **1.000**, preço **600**.",
+     "en": "Walkthrough: volume **1,000**, price **600**."
+    }
+   ],
+   "explicacao": {
+    "pt": "A ponte fecha: 1.000 + 600 = 1.600 de variação.",
+    "en": "The bridge closes: 1,000 + 600 = 1,600 of change."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Qual efeito vai ser maior?",
+     "en": "Which effect will be bigger?"
+    },
+    "opcoes": [
+     {
+      "pt": "Volume",
+      "en": "Volume"
+     },
+     {
+      "pt": "Preço",
+      "en": "Price"
+     },
+     {
+      "pt": "Iguais",
+      "en": "Equal"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "Vender 20% a mais pesou mais que cobrar 10% a mais.",
+     "en": "Selling 20% more weighed more than charging 10% more."
+    }
+   },
+   "id": "efeito-preco.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A diretora pergunta: “o crescimento foi saudável?”. Com a ponte, o que você responde?",
+    "en": "The director asks: “was the growth healthy?”. With the bridge, what do you answer?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A maior parte (1.000 de 1.600) veio de vender mais; o aumento de preço somou 600 sem derrubar as vendas",
+      "en": "Most of it (1,000 of 1,600) came from selling more; the price rise added 600 without hurting sales"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A ponte transforma “subiu 32%” numa explicação.",
+      "en": "The bridge turns “up 32%” into an explanation."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Subiu 32%, então foi saudável",
+      "en": "It rose 32%, so it was healthy"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O número sozinho não diz de onde veio.",
+      "en": "The number alone doesn't say where it came from."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Foi só aumento de preço",
+      "en": "It was only a price rise"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O preço explica 600 de 1.600.",
+      "en": "Price explains 600 of 1,600."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual efeito pesou mais?",
+     "en": "Which effect weighed more?"
+    },
+    {
+     "pt": "Volume 1.000, preço 600.",
+     "en": "Volume 1,000, price 600."
+    },
+    {
+     "pt": "Demonstração: **volume puxou**, preço ajudou: crescimento com mais clientes, não só mais caro.",
+     "en": "Walkthrough: **volume drove it**, price helped: growth with more customers, not just pricier."
+    }
+   ],
+   "explicacao": {
+    "pt": "Decompor é explicar.",
+    "en": "Decomposing is explaining."
+   },
+   "quem": "otavio",
+   "id": "efeito-preco.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Efeito preço** = (preço novo − antigo) × **unidades novas**. Volume + preço = variação total.",
+  "en": "**Price effect** = (new − old price) × **new units**. Volume + price = total change."
+ }
+}

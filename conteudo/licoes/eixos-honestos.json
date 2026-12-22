@@ -1,0 +1,314 @@
+{
+ "id": "eixos-honestos",
+ "mundo": "06",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Eixos honestos e cores com sentido",
+  "en": "Honest axes and meaningful colours"
+ },
+ "seo": {
+  "slug": "grafico-enganoso-eixo-truncado",
+  "titulo": {
+   "pt": "Gráfico enganoso: eixo truncado e cores sem sentido (aula grátis)",
+   "en": "Misleading charts: truncated axes and meaningless colours (free lesson)"
+  },
+  "descricao": {
+   "pt": "Uma barra 4% maior pode parecer o triplo se o eixo não começa no zero. Aprenda a desenhar eixos honestos e a usar cor com sentido, grátis e do zero.",
+   "en": "A bar 4% taller can look three times bigger if the axis doesn't start at zero. Learn to draw honest axes and use colour with meaning, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Olha esse gráfico que chegou ao observatório. A barra de 2026 parece **três vezes** maior que a de 2025. Mas os números são 98 e 102: só **4%** de diferença. O truque: o eixo **não começa no zero**.",
+    "en": "Look at this chart that reached the observatory. The 2026 bar looks **three times** bigger than 2025's. But the numbers are 98 and 102: only a **4%** difference. The trick: the axis **doesn't start at zero**."
+   },
+   "titulo": {
+    "pt": "A barra que cresceu sozinha",
+    "en": "The bar that grew on its own"
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "titulo": {
+     "pt": "Receita: 2025 contra 2026 (R$ mil)",
+     "en": "Revenue: 2025 vs 2026 ($ thousand)"
+    },
+    "eixoZero": false,
+    "pontos": [
+     {
+      "rot": "2025",
+      "v": 98
+     },
+     {
+      "rot": "2026",
+      "v": 102,
+      "destaque": true
+     }
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "Em **barras**, o comprimento é a mensagem, então o eixo começa no **zero**. (Na linha, que mostra variação, dá para aproximar, avisando.) E cor: use **uma** cor de destaque para o que importa, e nunca só a cor para dizer bom ou ruim: junte um rótulo ou um sinal.",
+    "en": "In **bars**, length is the message, so the axis starts at **zero**. (In a line, which shows change, you can zoom in, with a warning.) And colour: use **one** highlight colour for what matters, and never colour alone to say good or bad: add a label or a sign."
+   },
+   "titulo": {
+    "pt": "Zero e um destaque",
+    "en": "Zero and one highlight"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Eixo truncado",
+     "en": "Truncated axis"
+    },
+    "def": {
+     "pt": "Eixo que começa acima de zero. Em barras, exagera as diferenças.",
+     "en": "An axis that starts above zero. In bars, it exaggerates differences."
+    }
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "titulo": {
+     "pt": "O mesmo gráfico com o eixo no zero",
+     "en": "The same chart with the axis at zero"
+    },
+    "eixoZero": true,
+    "pontos": [
+     {
+      "rot": "2025",
+      "v": 98
+     },
+     {
+      "rot": "2026",
+      "v": 102,
+      "destaque": true
+     }
+    ]
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "No gráfico truncado, quanto 2026 (102) cresceu de **verdade** sobre 2025 (98), em %? Uma casa decimal.",
+    "en": "In the truncated chart, how much did 2026 (102) **really** grow over 2025 (98), in %? One decimal place."
+   },
+   "valor": 4.1,
+   "tol": 0.1,
+   "erros": [],
+   "pistas": [
+    {
+     "pt": "Variação = 102 ÷ 98 − 1.",
+     "en": "Change = 102 ÷ 98 − 1."
+    },
+    {
+     "pt": "102 ÷ 98 ≈ 1,041.",
+     "en": "102 ÷ 98 ≈ 1.041."
+    },
+    {
+     "pt": "Demonstração: ≈ **4,1%**, nada de triplicar.",
+     "en": "Walkthrough: ≈ **4.1%**, nowhere near tripling."
+    }
+   ],
+   "explicacao": {
+    "pt": "4,1%: o eixo truncado transformou um passinho num salto.",
+    "en": "4.1%: the truncated axis turned a small step into a leap."
+   },
+   "unidade": "%",
+   "ver": {
+    "tipo": "grafico",
+    "titulo": {
+     "pt": "Receita: 2025 contra 2026 (R$ mil)",
+     "en": "Revenue: 2025 vs 2026 ($ thousand)"
+    },
+    "eixoZero": false,
+    "pontos": [
+     {
+      "rot": "2025",
+      "v": 98
+     },
+     {
+      "rot": "2026",
+      "v": 102,
+      "destaque": true
+     }
+    ]
+   },
+   "id": "eixos-honestos.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual a correção certa para esse gráfico de **barras**?",
+    "en": "What's the right fix for this **bar** chart?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Começar o eixo no zero",
+      "en": "Start the axis at zero"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Em barras, o comprimento precisa ser proporcional ao valor.",
+      "en": "In bars, length must be proportional to the value."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pintar a barra de 2026 de verde forte",
+      "en": "Paint the 2026 bar bright green"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Cor não conserta a proporção errada.",
+      "en": "Colour doesn't fix the wrong proportion."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Tirar os números das barras",
+      "en": "Remove the numbers from the bars"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem os números, o engano fica ainda maior.",
+      "en": "Without the numbers, the deception gets even bigger."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que a barra comunica?",
+     "en": "What does a bar communicate?"
+    },
+    {
+     "pt": "O comprimento só é honesto se começar do zero.",
+     "en": "Length is only honest if it starts from zero."
+    },
+    {
+     "pt": "Demonstração: com o eixo no **zero**, as barras de 98 e 102 ficam quase iguais, como os números.",
+     "en": "Walkthrough: with the axis at **zero**, the 98 and 102 bars look almost equal, like the numbers."
+    }
+   ],
+   "explicacao": {
+    "pt": "Barras sempre do zero.",
+    "en": "Bars always from zero."
+   },
+   "ver": {
+    "tipo": "grafico",
+    "titulo": {
+     "pt": "O mesmo gráfico com o eixo no zero",
+     "en": "The same chart with the axis at zero"
+    },
+    "eixoZero": true,
+    "pontos": [
+     {
+      "rot": "2025",
+      "v": 98
+     },
+     {
+      "rot": "2026",
+      "v": 102,
+      "destaque": true
+     }
+    ]
+   },
+   "id": "eixos-honestos.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Separe as práticas de cor do painel: **com sentido** ou **sem sentido**?",
+    "en": "Sort the dashboard colour practices: **meaningful** or **meaningless**?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "sim",
+      "texto": {
+       "pt": "Com sentido",
+       "en": "Meaningful"
+      }
+     },
+     {
+      "id": "nao",
+      "texto": {
+       "pt": "Sem sentido",
+       "en": "Meaningless"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Uma cor de destaque só para a loja que a pergunta cita",
+       "en": "One highlight colour only for the store the question mentions"
+      },
+      "certa": "sim"
+     },
+     {
+      "texto": {
+       "pt": "Cada barra de uma cor diferente, “para ficar alegre”",
+       "en": "Each bar a different colour, “to make it cheerful”"
+      },
+      "certa": "nao",
+      "fb": {
+       "pt": "Cores demais viram ruído: o olho procura um significado que não existe.",
+       "en": "Too many colours become noise: the eye looks for a meaning that isn't there."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Queda em vermelho e com o sinal “−” ao lado",
+       "en": "Drop in red with a “−” sign next to it"
+      },
+      "certa": "sim",
+      "fb": {
+       "pt": "Cor mais sinal: quem não distingue vermelho também entende.",
+       "en": "Colour plus sign: people who can't see red still understand."
+      }
+     },
+     {
+      "texto": {
+       "pt": "A mesma loja com cores diferentes em dois gráficos",
+       "en": "The same store in different colours on two charts"
+      },
+      "certa": "nao",
+      "fb": {
+       "pt": "Cor da categoria precisa ser a mesma no painel inteiro.",
+       "en": "A category's colour must be the same across the whole dashboard."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A cor está dizendo alguma coisa?",
+     "en": "Is the colour saying something?"
+    },
+    {
+     "pt": "Cor boa é consistente e tem um motivo.",
+     "en": "Good colour is consistent and has a reason."
+    },
+    {
+     "pt": "Demonstração: **com sentido** = um destaque, vermelho com sinal. **Sem sentido** = arco-íris, cores trocadas entre gráficos.",
+     "en": "Walkthrough: **meaningful** = one highlight, red with a sign. **Meaningless** = rainbow, colours swapped between charts."
+    }
+   ],
+   "explicacao": {
+    "pt": "Cor é informação: use pouco e sempre igual.",
+    "en": "Colour is information: use little and always the same way."
+   },
+   "id": "eixos-honestos.3"
+  }
+ ],
+ "diario": {
+  "pt": "Barras com eixo no **zero**; **uma** cor de destaque; cor nunca sozinha para dizer bom ou ruim.",
+  "en": "Bars with the axis at **zero**; **one** highlight colour; never colour alone to say good or bad."
+ }
+}

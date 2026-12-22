@@ -1,0 +1,348 @@
+{
+ "id": "mes-contra-mes-ano-contra-ano",
+ "mundo": "05",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Mês contra mês e ano contra ano",
+  "en": "Month over month and year over year"
+ },
+ "seo": {
+  "slug": "mom-yoy-mes-contra-mes-ano-contra-ano",
+  "titulo": {
+   "pt": "MoM e YoY: mês contra mês e ano contra ano sem se enganar com a sazonalidade (aula grátis)",
+   "en": "MoM and YoY: month over month and year over year without being fooled by seasonality (free lesson)"
+  },
+  "descricao": {
+   "pt": "Janeiro sempre cai depois do Natal. Aprenda quando usar MoM e quando usar YoY, e calcule variações percentuais com dados de verdade, grátis e do zero.",
+   "en": "January always drops after Christmas. Learn when to use MoM and when to use YoY, and calculate percentage changes with real data, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Duas comparações aparecem em todo painel. **Mês contra mês** (MoM): este mês ÷ mês anterior − 1. **Ano contra ano** (YoY): este mês ÷ o **mesmo mês do ano passado** − 1.",
+    "en": "Two comparisons show up on every dashboard. **Month over month** (MoM): this month ÷ previous month − 1. **Year over year** (YoY): this month ÷ **the same month last year** − 1."
+   },
+   "titulo": {
+    "pt": "Duas réguas",
+    "en": "Two rulers"
+   },
+   "termo": {
+    "termo": {
+     "pt": "YoY (ano contra ano)",
+     "en": "YoY (year over year)"
+    },
+    "def": {
+     "pt": "Variação contra o mesmo período do ano anterior. Anula a sazonalidade.",
+     "en": "Change against the same period last year. It cancels out seasonality."
+    }
+   },
+   "formula": {
+    "pt": "Variação = DIVIDIR([Receita]; [Receita ano anterior]) − 1",
+    "en": "Change = DIVIDE([Revenue], [Revenue last year]) − 1"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Olha o gráfico: dezembro sempre explode (Natal) e janeiro sempre cai. Se eu comparar janeiro com dezembro, todo ano vai parecer um desastre. Isso é **sazonalidade**, e o YoY resolve: janeiro contra janeiro.",
+    "en": "Look at the chart: December always spikes (Christmas) and January always drops. If I compare January with December, every year will look like a disaster. That's **seasonality**, and YoY fixes it: January against January."
+   },
+   "titulo": {
+    "pt": "O fantasma de janeiro",
+    "en": "The January ghost"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Sazonalidade",
+     "en": "Seasonality"
+    },
+    "def": {
+     "pt": "Padrão que se repete todo ano no mesmo período (Natal, férias, verão).",
+     "en": "A pattern that repeats every year in the same period (Christmas, holidays, summer)."
+    }
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "forma": "linha",
+    "titulo": {
+     "pt": "Receita mensal do Café Órion (R$ mil)",
+     "en": "Café Órion monthly revenue ($ thousand)"
+    },
+    "pontos": [
+     {
+      "rot": "jan/25",
+      "v": 80
+     },
+     {
+      "rot": "fev/25",
+      "v": 76
+     },
+     {
+      "rot": "mar/25",
+      "v": 84
+     },
+     {
+      "rot": "abr/25",
+      "v": 88
+     },
+     {
+      "rot": "mai/25",
+      "v": 92
+     },
+     {
+      "rot": "jun/25",
+      "v": 90
+     },
+     {
+      "rot": "jul/25",
+      "v": 96
+     },
+     {
+      "rot": "ago/25",
+      "v": 94
+     },
+     {
+      "rot": "set/25",
+      "v": 88
+     },
+     {
+      "rot": "out/25",
+      "v": 86
+     },
+     {
+      "rot": "nov/25",
+      "v": 98
+     },
+     {
+      "rot": "dez/25",
+      "v": 120
+     },
+     {
+      "rot": "jan/26",
+      "v": 88,
+      "destaque": true
+     },
+     {
+      "rot": "fev/26",
+      "v": 84
+     },
+     {
+      "rot": "mar/26",
+      "v": 92
+     },
+     {
+      "rot": "abr/26",
+      "v": 96
+     },
+     {
+      "rot": "mai/26",
+      "v": 100
+     },
+     {
+      "rot": "jun/26",
+      "v": 104
+     }
+    ]
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Junho de 2026 vendeu **104** e maio de 2026 vendeu **100**. Qual a variação **MoM** de junho, em %?",
+    "en": "June 2026 sold **104** and May 2026 sold **100**. What's June's **MoM** change, in %?"
+   },
+   "valor": 4,
+   "tol": 0.05,
+   "erros": [
+    {
+     "valor": 104,
+     "fb": {
+      "pt": "Isso é a razão (×100). Tire 1 antes: 1,04 − 1.",
+      "en": "That's the ratio (×100). Subtract 1 first: 1.04 − 1."
+     }
+    },
+    {
+     "valor": 1.04,
+     "fb": {
+      "pt": "Quase: 1,04 é a razão. A variação é 1,04 − 1, em %.",
+      "en": "Almost: 1.04 is the ratio. The change is 1.04 − 1, in %."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "MoM = este mês ÷ mês anterior − 1.",
+     "en": "MoM = this month ÷ previous month − 1."
+    },
+    {
+     "pt": "104 ÷ 100 = 1,04.",
+     "en": "104 ÷ 100 = 1.04."
+    },
+    {
+     "pt": "Demonstração: 1,04 − 1 = 0,04 = **4%**.",
+     "en": "Walkthrough: 1.04 − 1 = 0.04 = **4%**."
+    }
+   ],
+   "explicacao": {
+    "pt": "+4% contra maio.",
+    "en": "+4% against May."
+   },
+   "unidade": "%",
+   "id": "mes-contra-mes-ano-contra-ano.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte o **YoY de junho**: marque em A o mês de junho de 2026 e em B o mês com que ele deve ser comparado.",
+    "en": "Build **June's YoY**: mark June 2026 in A and, in B, the month it should be compared with."
+   },
+   "bancada": {
+    "tipo": "periodo",
+    "serie": {
+     "2025-01": 80,
+     "2025-02": 76,
+     "2025-03": 84,
+     "2025-04": 88,
+     "2025-05": 92,
+     "2025-06": 90,
+     "2025-07": 96,
+     "2025-08": 94,
+     "2025-09": 88,
+     "2025-10": 86,
+     "2025-11": 98,
+     "2025-12": 120,
+     "2026-01": 88,
+     "2026-02": 84,
+     "2026-03": 92,
+     "2026-04": 96,
+     "2026-05": 100,
+     "2026-06": 104,
+     "2026-07": 52
+    },
+    "parciais": [
+     "2026-07"
+    ],
+    "formato": "num",
+    "periodos": [
+     {
+      "id": "a",
+      "rot": {
+       "pt": "Este mês",
+       "en": "This month"
+      },
+      "alvo": [
+       "2026-06"
+      ]
+     },
+     {
+      "id": "b",
+      "rot": {
+       "pt": "Comparação",
+       "en": "Comparison"
+      },
+      "alvo": [
+       "2025-06"
+      ],
+      "fb": {
+       "pt": "No YoY, o mês de comparação é o mesmo mês, um ano antes.",
+       "en": "In YoY, the comparison month is the same month, one year earlier."
+      }
+     }
+    ],
+    "ok": {
+     "pt": "Junho contra junho: 104 contra 90, +15,6%.",
+     "en": "June against June: 104 against 90, +15.6%."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Ano contra ano: qual mês do ano passado?",
+     "en": "Year over year: which month last year?"
+    },
+    {
+     "pt": "O mesmo mês, um ano antes.",
+     "en": "The same month, one year earlier."
+    },
+    {
+     "pt": "Demonstração: A = **jun/2026**, B = **jun/2025**. 104 ÷ 90 − 1 = 15,6%.",
+     "en": "Walkthrough: A = **Jun 2026**, B = **Jun 2025**. 104 ÷ 90 − 1 = 15.6%."
+    }
+   ],
+   "explicacao": {
+    "pt": "YoY de junho: +15,6%.",
+    "en": "June YoY: +15.6%."
+   },
+   "id": "mes-contra-mes-ano-contra-ano.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Janeiro de 2026 (88) contra dezembro de 2025 (120) dá **−27%**. A Lia quer avisar a diretoria. O que você diz?",
+    "en": "January 2026 (88) against December 2025 (120) gives **−27%**. Lia wants to warn the board. What do you say?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Espera: janeiro sempre cai depois do Natal. Contra janeiro de 2025 (80), cresceu 10%",
+      "en": "Wait: January always drops after Christmas. Against January 2025 (80), it grew 10%"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Sazonalidade: compare com o mesmo mês do ano anterior.",
+      "en": "Seasonality: compare with the same month last year."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Pode avisar: caiu 27%, é grave",
+      "en": "Go ahead: it fell 27%, that's serious"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Todo janeiro cai contra dezembro. Não é notícia.",
+      "en": "Every January drops against December. That's not news."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Melhor comparar janeiro com junho",
+      "en": "Better to compare January with June"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Meses diferentes do ano têm padrões diferentes.",
+      "en": "Different months of the year have different patterns."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que acontece todo dezembro?",
+     "en": "What happens every December?"
+    },
+    {
+     "pt": "Compare janeiro com janeiro.",
+     "en": "Compare January with January."
+    },
+    {
+     "pt": "Demonstração: 88 ÷ 80 − 1 = **+10%**. A queda de 27% é só o Natal indo embora.",
+     "en": "Walkthrough: 88 ÷ 80 − 1 = **+10%**. The 27% drop is just Christmas leaving."
+    }
+   ],
+   "explicacao": {
+    "pt": "Quando há sazonalidade, o YoY conta a história certa.",
+    "en": "When there's seasonality, YoY tells the right story."
+   },
+   "quem": "lia",
+   "id": "mes-contra-mes-ano-contra-ano.3"
+  }
+ ],
+ "diario": {
+  "pt": "**MoM** = contra o mês anterior; **YoY** = contra o mesmo mês do ano passado. Com sazonalidade, use o YoY.",
+  "en": "**MoM** = against the previous month; **YoY** = against the same month last year. With seasonality, use YoY."
+ }
+}

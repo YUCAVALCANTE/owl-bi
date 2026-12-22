@@ -50,7 +50,7 @@ grant execute on function public.apagar_minha_conta() to authenticated;
 ------------------------------------------------------------------------------------------
 -- 3. Certificado com código (base comum do hub, docs/certificados.md). As tabelas e funções já existem
 --    (code-fauna-tudo.sql). O Owl.bi guarda as lições como objeto { id: { concluida: true, ... } }
---    em dados.licoes; o curso fecha com as 16 lições e os 4 desafios dos mundos 01 a 04. Ao acrescentar lições, suba o mínimo.
+--    em dados.licoes; o curso fecha com as 48 lições, os 11 desafios e o projeto final dos 12 mundos. Ao acrescentar lições, suba o mínimo.
 ------------------------------------------------------------------------------------------
 -- O check de certificado_cursos.tabela (code-fauna-tudo.sql) só aceita tabelas conhecidas; recria com progresso_bi.
 -- Lista conhecida + tabelas já cadastradas: rodar este esquema depois do de outro jogo novo nunca derruba a linha dele.
@@ -66,7 +66,7 @@ begin
   execute format('alter table public.certificado_cursos add constraint certificado_cursos_tabela_check check (tabela in (%s))', lista);
 end $$;
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo)
-values ('bi', 'OBI', 'Owl.bi · Business Intelligence e modelagem de dados', 'Owl.bi · Business Intelligence and data modeling', 'progresso_bi', 'licoes', 'concluida', 20)
+values ('bi', 'OBI', 'Owl.bi · Business Intelligence e modelagem de dados', 'Owl.bi · Business Intelligence and data modeling', 'progresso_bi', 'licoes', 'concluida', 60)
 on conflict (jogo) do update set curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
 

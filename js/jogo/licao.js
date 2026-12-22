@@ -68,7 +68,10 @@ export function abrirLicao(def, raiz, opts = {}) {
   const xpAntes = st.xp || 0;
   // a fila de passos: cartões, depois exercícios
   const fila = [...(def.cartoes || []).map((c, k) => ({ tipo: 'cartao', c, k })), ...(def.exercicios || []).map(ex => ({ tipo: 'ex', ex }))];
-  let pos = revisao ? 0 : Math.min(E.licao(def.id).passo || 0, Math.max(0, fila.length - 1));
+  const projeto = def.tipo === 'projeto' && !revisao;
+  // no projeto final cada exercício vale crédito na rubrica, então ele sempre recomeça do início
+  let pos = revisao || projeto ? 0 : Math.min(E.licao(def.id).passo || 0, Math.max(0, fila.length - 1));
+  const credito = {};
   let erros = 0, pistasUsadas = 0, acertosDePrimeira = 0, perguntas = 0, fim = false;
   if (!revisao) ev('licao_inicio', { licao: def.id });
 
@@ -170,6 +173,8 @@ export function abrirLicao(def, raiz, opts = {}) {
     };
     const acertou = fb => {
       if (feito) return; feito = true; btnPista.hidden = true;
+      // crédito na rubrica: de primeira e sem o exemplo resolvido (a solução completa não conta como domínio independente)
+      if (!passo.repetida && !(ex.id in credito)) credito[ex.id] = errouAqui || (pistas.length && nPista >= pistas.length) ? 0 : nPista >= 2 ? 0.75 : 1;
       registrar(true);
       som('ok'); reagir(document.querySelector('.foco .owl-vivo'), 'feliz');
       mostrarRetorno(true, [L('Isso!', 'That\'s it!'), L('Mandou bem!', 'Nice!'), L('Exato!', 'Exactly!')][pos % 3], fb, ex.explicacao);
@@ -179,7 +184,7 @@ export function abrirLicao(def, raiz, opts = {}) {
     };
     const errou = (fb, detalhe) => {
       erros++;
-      if (!errouAqui) { errouAqui = true; registrar(false, detalhe); }
+      if (!errouAqui) { errouAqui = true; registrar(false, detalhe); if (!passo.repetida && !(ex.id in credito)) credito[ex.id] = 0; }
       som('erro');
       return fb;
     };
@@ -303,9 +308,12 @@ export function abrirLicao(def, raiz, opts = {}) {
     atualizarBarra();
     limparRetorno(); limpar(aux);
     if (revisao) { opts.revisao.aoFim?.({ acertosDePrimeira, perguntas, palco, botao, aux }); return; }
+    const nota = projeto ? avaliarRubrica(def, credito) : null;
+    if (nota && !nota.passou) { telaRefazer(nota); return; }
+    if (nota) E.registrarProjeto(def.id, nota.total);
     const semErro = erros === 0;
     const primeira = E.concluirLicao(def.id, { semErro, pistas: pistasUsadas });
-    const ganho = primeira ? (def.tipo === 'desafio' ? XP.desafio : XP.licao) + (semErro ? XP.semErro : 0) : XP.revisao;
+    const ganho = primeira ? (def.tipo === 'desafio' || def.tipo === 'projeto' ? XP.desafio : XP.licao) + (semErro ? XP.semErro : 0) : XP.revisao;
     E.ganharXP(ganho);
     ev('licao_fim', { licao: def.id, acertou: semErro, detalhe: `erros${erros}:pistas${pistasUsadas}` });
     const nAntes = nivelPorXP(xpAntes).nivel, nDepois = nivelPorXP(E.estado().xp).nivel;
@@ -313,7 +321,7 @@ export function abrirLicao(def, raiz, opts = {}) {
     const owl = owlViva('fim-owl');
     limpar(palco).append(h('section', { class: 'fim-licao' },
       h('div', { class: 'fim-cena', 'aria-hidden': 'true' }, ...Array.from({ length: 14 }, (_, k) => h('i', { class: `brilho b${k}` })), h('i', { class: 'cadente c1' }), h('i', { class: 'cadente c2' }), owl),
-      h('p', { class: 'kicker' }, def.tipo === 'desafio' ? L('Desafio vencido', 'Challenge beaten') : L('Lição concluída', 'Lesson complete')),
+      h('p', { class: 'kicker' }, projeto ? L('Projeto final aprovado', 'Final project passed') : def.tipo === 'desafio' ? L('Desafio vencido', 'Challenge beaten') : L('Lição concluída', 'Lesson complete')),
       h('h2', { tabindex: '-1' }, tx(def.titulo)),
       h('ul', { class: 'fim-placar' },
         h('li', {}, h('b', {}, `+${ganho}`), h('span', {}, 'XP')),
@@ -321,6 +329,7 @@ export function abrirLicao(def, raiz, opts = {}) {
         h('li', {}, h('b', {}, String(E.sequencia())), h('span', {}, E.sequencia() === 1 ? L('dia seguido', 'day streak') : L('dias seguidos', 'day streak')))),
       semErro && primeira ? h('p', { class: 'fim-bonus' }, L(`Sem nenhum erro: +${XP.semErro} XP de bônus.`, `Not a single mistake: +${XP.semErro} bonus XP.`)) : null,
       nDepois > nAntes ? h('p', { class: 'fim-nivel', role: 'status' }, L(`Subiu para o nível ${nDepois}: ${nomeNivel(nDepois)}!`, `Up to level ${nDepois}: ${nomeNivel(nDepois)}!`)) : null,
+      nota ? tabelaRubrica(nota) : null,
       def.diario ? h('aside', { class: 'fim-diario' }, h('p', { class: 'termo-rot' }, L('Para o caderno', 'For your notebook')), rico(def.diario)) : null,
       avisoNovas(novas)));
     setTimeout(() => { som(nDepois > nAntes ? 'nivel' : novas.length ? 'conquista' : 'fim'); reagir(owl, 'festa'); }, 120);
@@ -328,11 +337,58 @@ export function abrirLicao(def, raiz, opts = {}) {
     palco.querySelector('h2').focus({ preventScroll: true });
     aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, t('voltarMapa')));
     if (opts.proxima) botao(L('Próxima lição', 'Next lesson'), () => opts.proxima());
+    else if (projeto) botao(L('Ver o certificado', 'See the certificate'), () => { location.hash = '#/certificado'; });
     else botao(L('Voltar ao mapa', 'Back to the map'), () => opts.aoSair?.());
+  }
+
+  // projeto abaixo de 80% (ou com um critério essencial sem crédito): mostra a rubrica e convida a refazer
+  function telaRefazer(nota) {
+    ev('licao_fim', { licao: def.id, acertou: false, detalhe: `rubrica${Math.round(nota.total * 100)}` });
+    const owl = owlViva('fim-owl');
+    limpar(palco).append(h('section', { class: 'fim-licao fim-refazer' },
+      h('div', { class: 'fim-cena fim-cena-calma', 'aria-hidden': 'true' }, owl),
+      h('p', { class: 'kicker' }, L('Projeto final', 'Final project')),
+      h('h2', { tabindex: '-1' }, L(`Quase: ${Math.round(nota.total * 100)}% na rubrica`, `Almost: ${Math.round(nota.total * 100)}% on the rubric`)),
+      h('p', {}, L('Para aprovar, o projeto precisa de 80% ou mais e de todos os critérios essenciais. Nada se perde: refaça com calma, agora você já conhece o caso.',
+        'To pass, the project needs 80% or more and every essential criterion. Nothing is lost: redo it calmly, now that you know the case.')),
+      nota.essenciais.length ? h('div', { class: 'pista' }, h('p', { class: 'pista-rot' }, L('Critérios essenciais que faltaram', 'Essential criteria missed')),
+        h('ul', {}, nota.essenciais.map(x => h('li', {}, tx(x))))) : null,
+      tabelaRubrica(nota)));
+    setTimeout(() => reagir(owl, 'pensa'), 120);
+    palco.querySelector('h2').focus({ preventScroll: true });
+    aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, t('voltarMapa')));
+    botao(L('Refazer o projeto', 'Redo the project'), () => { E.salvarPasso(def.id, 0); abrirLicao(def, raiz, opts); });
   }
 
   mostrar();
   return () => { document.body.classList.remove('em-foco'); };
+}
+
+// ---------- rubrica do projeto final (GDD: compreensão 20%, aplicação 30%, transferência 30%, justificativa 20%) ----------
+export const RUBRICA = [
+  { id: 'compreensao', peso: 0.2, nome: { pt: 'Compreensão', en: 'Understanding' }, ev: { pt: 'Explica conceitos e pré-condições', en: 'Explains concepts and preconditions' } },
+  { id: 'aplicacao', peso: 0.3, nome: { pt: 'Aplicação', en: 'Application' }, ev: { pt: 'Resolve a tarefa e valida o resultado', en: 'Solves the task and validates the result' } },
+  { id: 'transferencia', peso: 0.3, nome: { pt: 'Transferência', en: 'Transfer' }, ev: { pt: 'Adapta o método a um problema novo', en: 'Adapts the method to a new problem' } },
+  { id: 'justificativa', peso: 0.2, nome: { pt: 'Justificativa', en: 'Justification' }, ev: { pt: 'Comunica limites, escolhas e riscos', en: 'Communicates limits, choices and risks' } },
+];
+// credito: { idDoExercicio: 0 | 0.75 | 1 }. Devolve a nota por dimensão, o total ponderado e se passou (≥ 80% e todos os essenciais).
+export function avaliarRubrica(def, credito) {
+  const exs = (def.exercicios || []).filter(e => e.rubrica);
+  const dims = RUBRICA.map(r => {
+    const meus = exs.filter(e => e.rubrica === r.id);
+    const v = meus.length ? meus.reduce((a, e) => a + (credito[e.id] ?? 0), 0) / meus.length : 1;
+    return { ...r, valor: v };
+  });
+  const total = dims.reduce((a, d) => a + d.peso * d.valor, 0);
+  const essenciais = exs.filter(e => e.essencial && !(credito[e.id] > 0)).map(e => e.essencial);
+  return { dims, total, essenciais, passou: total >= 0.8 - 1e-9 && !essenciais.length };
+}
+function tabelaRubrica(nota) {
+  return h('table', { class: 'tab-dados tab-bi tab-mini rubrica' },
+    h('caption', {}, L('Rubrica do projeto', 'Project rubric')),
+    h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, L('Dimensão', 'Dimension')), h('th', { scope: 'col', class: 'num' }, L('Peso', 'Weight')), h('th', { scope: 'col', class: 'num' }, L('Sua nota', 'Your score')))),
+    h('tbody', {}, nota.dims.map(d => h('tr', {}, h('th', { scope: 'row' }, tx(d.nome), h('small', {}, ` · ${tx(d.ev)}`)), h('td', { class: 'num' }, `${Math.round(d.peso * 100)}%`), h('td', { class: 'num' }, `${Math.round(d.valor * 100)}%`)))),
+    h('tfoot', {}, h('tr', {}, h('th', { scope: 'row' }, 'Total'), h('td', { class: 'num' }, '100%'), h('td', { class: 'num' }, h('b', {}, `${Math.round(nota.total * 100)}%`)))));
 }
 
 // Nomes dos níveis: do filhote de coruja à lenda do observatório, como no Silk.web e no Coral.py

@@ -185,6 +185,26 @@ def glifos_simbolos():
     return "\n    ".join(f'<symbol id="g{n}" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{d}</g></symbol>' for n, d in GLIFOS.items())
 
 
+# ícones dos visuais de painel (bancadas painel e grafico): 24 x 24, traço da cor do texto
+VISUAIS = {
+    "barras": '<path d="M4 20V11M10 20V5M16 20V14M21 20H3"/>',
+    "linha": '<path d="M3 17l5-6 4 3 7-8M3 21h18"/>',
+    "pizza": '<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>',
+    "cartao": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14V10M11 14v-2M15 14V9"/>',
+    "tabela": '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M3 14.5h18M9 5v14"/>',
+    "cascata": '<path d="M4 20V8M8 8v4M12 12v-3M16 9v6M20 20V15M3 20h18"/>',
+    "mapa": '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+    "rosca3d": '<ellipse cx="12" cy="10" rx="9" ry="5"/><path d="M3 10v4c0 2.8 4 5 9 5s9-2.2 9-5v-4"/><ellipse cx="12" cy="10" rx="3.5" ry="2"/>',
+    "medidor": '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/>',
+    "segmentador": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 17h8"/><circle cx="17.5" cy="13" r="1.2"/>',
+    "texto": '<path d="M5 6h14M5 10h14M5 14h9M5 18h11"/>',
+}
+
+
+def visuais_simbolos():
+    return "\n    ".join(f'<symbol id="vis-{k}" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{d}</g></symbol>' for k, d in VISUAIS.items())
+
+
 def icone_simbolo():
     corpo = ICONE.split("\n", 1)[1].rsplit("</svg>", 1)[0]
     return f'<symbol id="icone-app" viewBox="0 0 64 64">{corpo}</symbol>'

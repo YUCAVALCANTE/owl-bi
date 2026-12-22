@@ -1,0 +1,341 @@
+{
+ "id": "hierarquia-do-painel",
+ "mundo": "06",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Hierarquia: do resumo ao detalhe",
+  "en": "Hierarchy: from summary to detail"
+ },
+ "seo": {
+  "slug": "layout-de-dashboard-hierarquia",
+  "titulo": {
+   "pt": "Layout de dashboard: a pirâmide invertida, do resumo ao detalhe (aula grátis)",
+   "en": "Dashboard layout: the inverted pyramid, from summary to detail (free lesson)"
+  },
+  "descricao": {
+   "pt": "KPIs no topo, tendência no meio, detalhe embaixo. Monte um painel encaixando visuais e aprenda a regra dos cinco segundos, grátis e do zero.",
+   "en": "KPIs at the top, trend in the middle, detail at the bottom. Build a dashboard by placing visuals and learn the five-second rule, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Um painel se lê como jornal: de cima para baixo, da esquerda para a direita. Por isso eu monto em **pirâmide invertida**: no **topo**, os poucos números que respondem à pergunta; no **meio**, a tendência e a comparação; **embaixo**, o detalhe para quem quiser cavar.",
+    "en": "A dashboard reads like a newspaper: top to bottom, left to right. That's why I build it as an **inverted pyramid**: at the **top**, the few numbers that answer the question; in the **middle**, trend and comparison; at the **bottom**, detail for whoever wants to dig."
+   },
+   "titulo": {
+    "pt": "Pirâmide invertida",
+    "en": "Inverted pyramid"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Pirâmide invertida",
+     "en": "Inverted pyramid"
+    },
+    "def": {
+     "pt": "Organização do painel: resumo no topo, contexto no meio, detalhe embaixo.",
+     "en": "Dashboard layout: summary at the top, context in the middle, detail at the bottom."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "O teste dos **cinco segundos**: se a diretora olhar o painel por cinco segundos, ela sabe se o mês foi bom? Se não, o topo está errado.",
+    "en": "The **five-second test**: if the director looks at the dashboard for five seconds, does she know whether the month was good? If not, the top is wrong."
+   },
+   "titulo": {
+    "pt": "Cinco segundos",
+    "en": "Five seconds"
+   },
+   "quem": "otavio"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte o painel de vendas do Café Órion: encaixe cada visual na área certa.",
+    "en": "Build Café Órion's sales dashboard: place each visual in the right area."
+   },
+   "bancada": {
+    "tipo": "painel",
+    "titulo": {
+     "pt": "Café Órion · Vendas",
+     "en": "Café Órion · Sales"
+    },
+    "vagas": [
+     {
+      "id": "k1",
+      "rot": {
+       "pt": "Topo · número 1",
+       "en": "Top · number 1"
+      },
+      "area": "kpi"
+     },
+     {
+      "id": "k2",
+      "rot": {
+       "pt": "Topo · número 2",
+       "en": "Top · number 2"
+      },
+      "area": "kpi"
+     },
+     {
+      "id": "k3",
+      "rot": {
+       "pt": "Topo · número 3",
+       "en": "Top · number 3"
+      },
+      "area": "kpi"
+     },
+     {
+      "id": "principal",
+      "rot": {
+       "pt": "Centro · tendência",
+       "en": "Middle · trend"
+      },
+      "area": "principal"
+     },
+     {
+      "id": "lado",
+      "rot": {
+       "pt": "Centro · comparação",
+       "en": "Middle · comparison"
+      },
+      "area": "lado"
+     },
+     {
+      "id": "detalhe",
+      "rot": {
+       "pt": "Embaixo · detalhe",
+       "en": "Bottom · detail"
+      },
+      "area": "detalhe"
+     }
+    ],
+    "opcoes": [
+     {
+      "id": "tabela_prod",
+      "texto": {
+       "pt": "Tabela: Detalhe por produto",
+       "en": "Table: Detail by product"
+      },
+      "icone": "tabela"
+     },
+     {
+      "id": "kpi_yoy",
+      "texto": {
+       "pt": "Cartão: Crescimento YoY",
+       "en": "Card: YoY growth"
+      },
+      "icone": "cartao"
+     },
+     {
+      "id": "linha_mes",
+      "texto": {
+       "pt": "Linha: Receita por mês",
+       "en": "Line: Revenue by month"
+      },
+      "icone": "linha"
+     },
+     {
+      "id": "kpi_receita",
+      "texto": {
+       "pt": "Cartão: Receita do mês",
+       "en": "Card: Month revenue"
+      },
+      "icone": "cartao"
+     },
+     {
+      "id": "barras_loja",
+      "texto": {
+       "pt": "Barras: Receita por loja",
+       "en": "Bars: Revenue by store"
+      },
+      "icone": "barras"
+     },
+     {
+      "id": "kpi_ticket",
+      "texto": {
+       "pt": "Cartão: Ticket médio",
+       "en": "Card: Average ticket"
+      },
+      "icone": "cartao"
+     }
+    ],
+    "solucao": {
+     "k1": [
+      "kpi_receita",
+      "kpi_yoy",
+      "kpi_ticket"
+     ],
+     "k2": [
+      "kpi_receita",
+      "kpi_yoy",
+      "kpi_ticket"
+     ],
+     "k3": [
+      "kpi_receita",
+      "kpi_yoy",
+      "kpi_ticket"
+     ],
+     "principal": "linha_mes",
+     "lado": "barras_loja",
+     "detalhe": "tabela_prod"
+    },
+    "ok": {
+     "pt": "Pirâmide invertida: três números no topo, tendência e comparação no meio, detalhe embaixo.",
+     "en": "Inverted pyramid: three numbers at the top, trend and comparison in the middle, detail at the bottom."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "O que precisa ser visto em cinco segundos?",
+     "en": "What needs to be seen in five seconds?"
+    },
+    {
+     "pt": "Os três cartões vão no topo; a tabela, embaixo.",
+     "en": "The three cards go at the top; the table at the bottom."
+    },
+    {
+     "pt": "Demonstração: topo = **três cartões**; centro = **linha por mês** e **barras por loja**; embaixo = **tabela por produto**.",
+     "en": "Walkthrough: top = **three cards**; middle = **line by month** and **bars by store**; bottom = **table by product**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Resumo, contexto, detalhe.",
+    "en": "Summary, context, detail."
+   },
+   "id": "hierarquia-do-painel.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Coloque na **ordem de leitura** de quem abre o painel.",
+    "en": "Put these in the **reading order** of someone opening the dashboard."
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "cartoes": [
+     {
+      "texto": {
+       "pt": "Os números do topo: o mês foi bom?",
+       "en": "The top numbers: was the month good?"
+      }
+     },
+     {
+      "texto": {
+       "pt": "A tendência: está subindo ou caindo?",
+       "en": "The trend: rising or falling?"
+      }
+     },
+     {
+      "texto": {
+       "pt": "A comparação: qual loja puxou o resultado?",
+       "en": "The comparison: which store drove the result?"
+      }
+     },
+     {
+      "texto": {
+       "pt": "O detalhe: qual produto, em qual dia?",
+       "en": "The detail: which product, on which day?"
+      }
+     }
+    ],
+    "embaralho": [
+     2,
+     0,
+     3,
+     1
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Do geral para o específico.",
+     "en": "From general to specific."
+    },
+    {
+     "pt": "Primeiro “foi bom?”, por último “qual produto?”.",
+     "en": "First “was it good?”, last “which product?”."
+    },
+    {
+     "pt": "Demonstração: **números → tendência → comparação → detalhe**.",
+     "en": "Walkthrough: **numbers → trend → comparison → detail**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Quem lê decide quanto aprofundar.",
+    "en": "The reader decides how deep to go."
+   },
+   "id": "hierarquia-do-painel.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Lia quer pôr **doze cartões** no topo, “para não faltar nada”. O que acontece?",
+    "en": "Lia wants to put **twelve cards** at the top, “so nothing's missing”. What happens?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nada se destaca: o topo vira uma parede de números e o teste dos cinco segundos falha",
+      "en": "Nothing stands out: the top becomes a wall of numbers and the five-second test fails"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "De três a cinco números no topo é o bastante.",
+      "en": "Three to five numbers at the top is enough."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Fica mais completo, então é melhor",
+      "en": "It's more complete, so it's better"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Completo não é claro: o leitor não sabe para onde olhar.",
+      "en": "Complete isn't clear: the reader doesn't know where to look."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não muda nada",
+      "en": "It changes nothing"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Cada número a mais disputa a atenção com os outros.",
+      "en": "Every extra number competes for attention with the others."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O topo serve para responder rápido.",
+     "en": "The top is there to answer fast."
+    },
+    {
+     "pt": "Quantos números alguém lê em cinco segundos?",
+     "en": "How many numbers can someone read in five seconds?"
+    },
+    {
+     "pt": "Demonstração: com doze cartões, nada se destaca. **Três a cinco** respondem à pergunta.",
+     "en": "Walkthrough: with twelve cards, nothing stands out. **Three to five** answer the question."
+    }
+   ],
+   "explicacao": {
+    "pt": "Menos números, mais decisão.",
+    "en": "Fewer numbers, more decision."
+   },
+   "quem": "lia",
+   "id": "hierarquia-do-painel.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Pirâmide invertida**: 3 a 5 números no topo, tendência e comparação no meio, detalhe embaixo. Teste dos cinco segundos.",
+  "en": "**Inverted pyramid**: 3 to 5 numbers at the top, trend and comparison in the middle, detail at the bottom. Five-second test."
+ }
+}

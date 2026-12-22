@@ -249,8 +249,8 @@ function mesaAstronomo(prox) {
   const bilhete = h('section', { class: 'bilhete', 'aria-labelledby': 'jr-t' },
     h('span', { class: 'bilhete-tacha', 'aria-hidden': 'true' }),
     def ? h('p', { class: 'kicker' }, `${rotuloMundo(m)} · ${def.tipo === 'desafio' ? L('Desafio', 'Challenge') : L(`uns ${def.minutos} min`, `about ${def.minutos} min`)}`)
-      : h('p', { class: 'kicker' }, L('Mundos 01 a 04 concluídos', 'Worlds 01 to 04 complete')),
-    h('h2', { id: 'jr-t' }, def ? tx(def.titulo) : L('Você chegou ao fim do que já está no ar!', 'You reached the end of what is live!')),
+      : h('p', { class: 'kicker' }, L('Os 12 mundos concluídos', 'All 12 worlds complete')),
+    h('h2', { id: 'jr-t' }, def ? tx(def.titulo) : L('Você percorreu o céu inteiro do observatório!', 'You crossed the observatory\'s whole sky!')),
     def ? rico(def.diario, 'p', { class: 'jr-diario' }) : null,
     def ? h('a', { class: 'btn primario grande btn-latao', href: `#/licao/${prox}` }, comecou ? L('Continuar a jornada', 'Continue the journey') : L('Começar a jornada', 'Start the journey'))
       : h('a', { class: 'btn primario grande btn-latao', href: '#/certificado' }, L('Ver o certificado', 'See the certificate')));

@@ -1,4 +1,4 @@
-// Owl.bi: certificado dos mundos 01 a 04 (16 lições e 4 desafios), com código de validação e QR pela base comum do hub
+// Owl.bi: certificado dos 12 mundos (48 lições, 11 desafios e o projeto final), com código de validação e QR pela base comum do hub
 // (docs/certificados.md da Code Fauna: sigla OBI, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
 import { t, tx, L, getLang } from './i18n.js';
@@ -97,7 +97,7 @@ export function telaCertificado(C, raiz) {
     h('p', { class: 'cert-marca' }, 'Code Fauna · Owl.bi'),
     h('h2', { id: 'cert-h' }, L('Certificado de conclusão', 'Certificate of completion')),
     h('p', { class: 'cert-texto' }, L('Certificamos que', 'This certifies that'), ' ', nomeTxt, ' ',
-      L(`concluiu as 16 lições e os 4 desafios dos quatro primeiros mundos de Owl.bi · Business Intelligence: pergunta de negócio e árvore de métricas, grão, chaves e qualidade dos dados, modelagem dimensional com esquema estrela, e medidas (somas, razões, contagem distinta e contexto de filtro).`, `completed all 16 lessons and 4 challenges in the first four worlds of Owl.bi · Business Intelligence: business questions and metric trees, grain, keys and data quality, dimensional modelling with a star schema, and measures (sums, ratios, distinct counts and filter context).`)),
+      L(`concluiu os 12 mundos de Owl.bi · Business Intelligence (48 lições, 11 desafios e o projeto final avaliado por rubrica): pergunta de negócio e métricas, qualidade dos dados, modelagem dimensional com esquema estrela, medidas e DAX, inteligência de tempo, painéis acessíveis, análise de preço, volume e mix, previsão, storytelling com dados e governança.`, `completed all 12 worlds of Owl.bi · Business Intelligence (48 lessons, 11 challenges and the rubric-scored final project): business questions and metrics, data quality, dimensional modelling with a star schema, measures and DAX, time intelligence, accessible dashboards, price, volume and mix analysis, forecasting, data storytelling and governance.`)),
     h('ul', { class: 'cert-labs' }, C.mundos.filter(m => m.jogavel).map(m => h('li', {}, h('b', {}, L(`Mundo ${m.numero}`, `World ${m.numero}`)), ' · ', h('span', { lang: 'en' }, m.nome), ` · ${tx(m.titulo)}`))),
     carga,
     conquistas.length ? h('div', { class: 'cert-selos' }, conquistas.map(c => h('span', { class: 'selo' }, seloSVG(c, true), h('small', {}, L(c.nome.pt, c.nome.en))))) : null,

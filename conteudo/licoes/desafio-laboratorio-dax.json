@@ -1,0 +1,557 @@
+{
+ "id": "desafio-laboratorio-dax",
+ "mundo": "07",
+ "tipo": "desafio",
+ "minutos": 8,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Desafio: o laboratório da confeitaria",
+  "en": "Challenge: the bakery lab"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A diretoria quer saber **de onde vem a receita de bolo**: que parte do bolo da rede cada loja vende. Crie **% do bolo**.",
+    "en": "The board wants to know **where cake revenue comes from**: what share of the network's cake each store sells. Create **% of cake**."
+   },
+   "bancada": {
+    "tipo": "dax",
+    "tabela": {
+     "pt": "Vendas",
+     "en": "Sales"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "prod",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "Norte",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      10,
+      5
+     ],
+     [
+      "Norte",
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      4,
+      12
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      6,
+      5
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      8,
+      12
+     ],
+     [
+      "Centro",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      12,
+      5
+     ]
+    ],
+    "por": "loja",
+    "nome": {
+     "pt": "% do bolo",
+     "en": "% of cake"
+    },
+    "alvo": {
+     "div": [
+      {
+       "calc": {
+        "f": "SOMAX",
+        "x": {
+         "mul": [
+          {
+           "col": "un"
+          },
+          {
+           "col": "preco"
+          }
+         ]
+        }
+       },
+       "fixa": [
+        {
+         "c": "prod",
+         "v": "Bolo"
+        }
+       ]
+      },
+      {
+       "calc": {
+        "f": "SOMAX",
+        "x": {
+         "mul": [
+          {
+           "col": "un"
+          },
+          {
+           "col": "preco"
+          }
+         ]
+        }
+       },
+       "fixa": [
+        {
+         "c": "prod",
+         "v": "Bolo"
+        }
+       ],
+       "todas": [
+        "loja"
+       ]
+      }
+     ]
+    },
+    "fixas": [
+     {
+      "nome": {
+       "pt": "Receita",
+       "en": "Revenue"
+      },
+      "m": {
+       "f": "SOMAX",
+       "x": {
+        "mul": [
+         {
+          "col": "un"
+         },
+         {
+          "col": "preco"
+         }
+        ]
+       }
+      },
+      "formato": "moeda"
+     },
+     {
+      "nome": {
+       "pt": "Receita Bolo",
+       "en": "Cake revenue"
+      },
+      "m": {
+       "calc": {
+        "f": "SOMAX",
+        "x": {
+         "mul": [
+          {
+           "col": "un"
+          },
+          {
+           "col": "preco"
+          }
+         ]
+        }
+       },
+       "fixa": [
+        {
+         "c": "prod",
+         "v": "Bolo"
+        }
+       ]
+      },
+      "formato": "moeda"
+     }
+    ],
+    "candidatas": [
+     {
+      "texto": {
+       "pt": "DIVIDIR(CALCULATE([Receita]; Vendas[Produto] = \"Bolo\"); [Receita])",
+       "en": "DIVIDE(CALCULATE([Revenue], Sales[Product] = \"Cake\"), [Revenue])"
+      },
+      "m": {
+       "div": [
+        {
+         "calc": {
+          "f": "SOMAX",
+          "x": {
+           "mul": [
+            {
+             "col": "un"
+            },
+            {
+             "col": "preco"
+            }
+           ]
+          }
+         },
+         "fixa": [
+          {
+           "c": "prod",
+           "v": "Bolo"
+          }
+         ]
+        },
+        {
+         "f": "SOMAX",
+         "x": {
+          "mul": [
+           {
+            "col": "un"
+           },
+           {
+            "col": "preco"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "fb": {
+       "pt": "Isso é quanto do faturamento de cada loja vem do bolo (no Norte, 48 de 98), não a parte da loja no bolo da rede.",
+       "en": "That's how much of each store's revenue comes from cake (in Norte, 48 of 98), not the store's share of the network's cake."
+      }
+     },
+     {
+      "texto": {
+       "pt": "DIVIDIR(CALCULATE([Receita]; Vendas[Produto] = \"Bolo\"); CALCULATE([Receita]; Vendas[Produto] = \"Bolo\"; ALL(Vendas[Loja])))",
+       "en": "DIVIDE(CALCULATE([Revenue], Sales[Product] = \"Cake\"), CALCULATE([Revenue], Sales[Product] = \"Cake\", ALL(Sales[Store])))"
+      },
+      "m": {
+       "div": [
+        {
+         "calc": {
+          "f": "SOMAX",
+          "x": {
+           "mul": [
+            {
+             "col": "un"
+            },
+            {
+             "col": "preco"
+            }
+           ]
+          }
+         },
+         "fixa": [
+          {
+           "c": "prod",
+           "v": "Bolo"
+          }
+         ]
+        },
+        {
+         "calc": {
+          "f": "SOMAX",
+          "x": {
+           "mul": [
+            {
+             "col": "un"
+            },
+            {
+             "col": "preco"
+            }
+           ]
+          }
+         },
+         "fixa": [
+          {
+           "c": "prod",
+           "v": "Bolo"
+          }
+         ],
+         "todas": [
+          "loja"
+         ]
+        }
+       ]
+      },
+      "fb": {
+       "pt": "Norte 33,3%, Sul 66,7%, Centro 0%: o bolo mora no Sul.",
+       "en": "Norte 33.3%, Sul 66.7%, Centro 0%: cake lives in Sul."
+      }
+     },
+     {
+      "texto": {
+       "pt": "DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Loja])))",
+       "en": "DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Store])))"
+      },
+      "m": {
+       "div": [
+        {
+         "f": "SOMAX",
+         "x": {
+          "mul": [
+           {
+            "col": "un"
+           },
+           {
+            "col": "preco"
+           }
+          ]
+         }
+        },
+        {
+         "calc": {
+          "f": "SOMAX",
+          "x": {
+           "mul": [
+            {
+             "col": "un"
+            },
+            {
+             "col": "preco"
+            }
+           ]
+          }
+         },
+         "todas": [
+          "loja"
+         ]
+        }
+       ]
+      },
+      "fb": {
+       "pt": "Essa é a % da rede em tudo, não só no bolo.",
+       "en": "That's the share of the network for everything, not just cake."
+      }
+     }
+    ],
+    "formato": "pct"
+   },
+   "pistas": [
+    {
+     "pt": "Numerador: o bolo da loja. Denominador: o bolo da rede.",
+     "en": "Numerator: the store's cake. Denominator: the network's cake."
+    },
+    {
+     "pt": "O denominador precisa do filtro de bolo **e** do ALL na loja.",
+     "en": "The denominator needs the cake filter **and** ALL on store."
+    },
+    {
+     "pt": "Demonstração: **bolo da loja ÷ CALCULATE(bolo; ALL(Loja))**: Sul 96 ÷ 144 = 66,7%.",
+     "en": "Walkthrough: **store cake ÷ CALCULATE(cake, ALL(Store))**: Sul 96 ÷ 144 = 66.7%."
+    }
+   ],
+   "explicacao": {
+    "pt": "CALCULATE com dois ajustes: um filtro a mais (Bolo) e um a menos (Loja).",
+    "en": "CALCULATE with two tweaks: one more filter (Cake) and one fewer (Store)."
+   },
+   "id": "desafio-laboratorio-dax.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual a receita de **bolo da rede inteira**?",
+    "en": "What's the **whole network's** cake revenue?"
+   },
+   "valor": 144,
+   "tol": 0,
+   "erros": [],
+   "pistas": [
+    {
+     "pt": "Bolo no Norte e no Sul; o Centro não vende bolo.",
+     "en": "Cake in Norte and Sul; Centro doesn't sell cake."
+    },
+    {
+     "pt": "4 × 12 e 8 × 12.",
+     "en": "4 × 12 and 8 × 12."
+    },
+    {
+     "pt": "Demonstração: 48 + 96 = **144**.",
+     "en": "Walkthrough: 48 + 96 = **144**."
+    }
+   ],
+   "explicacao": {
+    "pt": "R$ 144 de bolo na rede.",
+    "en": "$144 of cake in the network."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Vendas",
+     "en": "Sales"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "prod",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "Norte",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      10,
+      5
+     ],
+     [
+      "Norte",
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      4,
+      12
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      6,
+      5
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      8,
+      12
+     ],
+     [
+      "Centro",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      12,
+      5
+     ]
+    ]
+   },
+   "id": "desafio-laboratorio-dax.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Lia propõe a medida **SOMA(Vendas[Unidades]) * SOMA(Vendas[Preço])** para a receita de bolo. Qual é o problema?",
+    "en": "Lia proposes the measure **SUM(Sales[Units]) * SUM(Sales[Price])** for cake revenue. What's the problem?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Multiplica totais: em qualquer contexto com mais de uma linha, o número infla",
+      "en": "It multiplies totals: in any context with more than one row, the number inflates"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Bolo na rede: 12 unidades × 24 de preços somados = 288, o dobro dos 144 reais.",
+      "en": "Cake in the network: 12 units × 24 of summed prices = 288, twice the real 144."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nenhum, dá o mesmo que SOMAX",
+      "en": "None, it gives the same as SUMX"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Só dá igual quando há uma linha só.",
+      "en": "It's only the same when there's a single row."
+     }
+    },
+    {
+     "texto": {
+      "pt": "DAX não aceita multiplicar medidas",
+      "en": "DAX doesn't allow multiplying measures"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aceita; o problema é a conta, não a sintaxe.",
+      "en": "It does; the problem is the maths, not the syntax."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Lembra do 1.560?",
+     "en": "Remember the 1,560?"
+    },
+    {
+     "pt": "Teste com o bolo da rede: 4 + 8 unidades, 12 + 12 de preço.",
+     "en": "Test with the network's cake: 4 + 8 units, 12 + 12 of price."
+    },
+    {
+     "pt": "Demonstração: 12 × 24 = **288**, contra 144 com SOMAX.",
+     "en": "Walkthrough: 12 × 24 = **288**, against 144 with SUMX."
+    }
+   ],
+   "explicacao": {
+    "pt": "Laboratório fechado: filtro, ALL e iterador, cada um no seu lugar.",
+    "en": "Lab closed: filter, ALL and iterator, each in its place."
+   },
+   "quem": "lia",
+   "id": "desafio-laboratorio-dax.3"
+  }
+ ],
+ "diario": {
+  "pt": "Participação dentro de um recorte: CALCULATE com o **filtro a mais** no numerador e **filtro a mais + ALL** no denominador.",
+  "en": "Share within a slice: CALCULATE with the **extra filter** in the numerator and **extra filter + ALL** in the denominator."
+ }
+}

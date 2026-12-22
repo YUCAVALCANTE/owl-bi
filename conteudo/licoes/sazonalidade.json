@@ -1,0 +1,761 @@
+{
+ "id": "sazonalidade",
+ "mundo": "09",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Sazonalidade",
+  "en": "Seasonality"
+ },
+ "seo": {
+  "slug": "sazonalidade-previsao-de-vendas",
+  "titulo": {
+   "pt": "Sazonalidade na previsão de vendas: o mesmo mês do ano passado (aula grátis)",
+   "en": "Seasonality in sales forecasting: the same month last year (free lesson)"
+  },
+  "descricao": {
+   "pt": "Sorvete vende no verão. Quando a série tem estação, a melhor linha de base é o mesmo mês do ano anterior. Teste os métodos contra o real, grátis.",
+   "en": "Ice cream sells in summer. When the series has a season, the best baseline is the same month last year. Test the methods against actuals, for free."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A Sorveteria Polar vende muito em janeiro e quase nada em julho, todo ano. Isso é **sazonalidade**. Se eu repetir dezembro para prever março, vou errar feio: março é fim de verão.",
+    "en": "Sorveteria Polar sells a lot in January and almost nothing in July, every year. That's **seasonality**. If I repeat December to forecast March, I'll be way off: March is the end of summer."
+   },
+   "titulo": {
+    "pt": "O verão volta todo ano",
+    "en": "Summer comes back every year"
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "forma": "linha",
+    "titulo": {
+     "pt": "Vendas da Sorveteria Polar, 2024 e 2025 (R$ mil)",
+     "en": "Sorveteria Polar sales, 2024 and 2025 ($ thousand)"
+    },
+    "pontos": [
+     {
+      "rot": {
+       "pt": "jan/24",
+       "en": "Jan 24"
+      },
+      "v": 120
+     },
+     {
+      "rot": {
+       "pt": "fev/24",
+       "en": "Feb 24"
+      },
+      "v": 110
+     },
+     {
+      "rot": {
+       "pt": "mar/24",
+       "en": "Mar 24"
+      },
+      "v": 90
+     },
+     {
+      "rot": {
+       "pt": "abr/24",
+       "en": "Apr 24"
+      },
+      "v": 70
+     },
+     {
+      "rot": {
+       "pt": "mai/24",
+       "en": "May 24"
+      },
+      "v": 50
+     },
+     {
+      "rot": {
+       "pt": "jun/24",
+       "en": "Jun 24"
+      },
+      "v": 40
+     },
+     {
+      "rot": {
+       "pt": "jul/24",
+       "en": "Jul 24"
+      },
+      "v": 38
+     },
+     {
+      "rot": {
+       "pt": "ago/24",
+       "en": "Aug 24"
+      },
+      "v": 45
+     },
+     {
+      "rot": {
+       "pt": "set/24",
+       "en": "Sep 24"
+      },
+      "v": 60
+     },
+     {
+      "rot": {
+       "pt": "out/24",
+       "en": "Oct 24"
+      },
+      "v": 80
+     },
+     {
+      "rot": {
+       "pt": "nov/24",
+       "en": "Nov 24"
+      },
+      "v": 100
+     },
+     {
+      "rot": {
+       "pt": "dez/24",
+       "en": "Dec 24"
+      },
+      "v": 130
+     },
+     {
+      "rot": {
+       "pt": "jan/25",
+       "en": "Jan 25"
+      },
+      "v": 132
+     },
+     {
+      "rot": {
+       "pt": "fev/25",
+       "en": "Feb 25"
+      },
+      "v": 121
+     },
+     {
+      "rot": {
+       "pt": "mar/25",
+       "en": "Mar 25"
+      },
+      "v": 99
+     },
+     {
+      "rot": {
+       "pt": "abr/25",
+       "en": "Apr 25"
+      },
+      "v": 77
+     },
+     {
+      "rot": {
+       "pt": "mai/25",
+       "en": "May 25"
+      },
+      "v": 55
+     },
+     {
+      "rot": {
+       "pt": "jun/25",
+       "en": "Jun 25"
+      },
+      "v": 44
+     },
+     {
+      "rot": {
+       "pt": "jul/25",
+       "en": "Jul 25"
+      },
+      "v": 42
+     },
+     {
+      "rot": {
+       "pt": "ago/25",
+       "en": "Aug 25"
+      },
+      "v": 50
+     },
+     {
+      "rot": {
+       "pt": "set/25",
+       "en": "Sep 25"
+      },
+      "v": 66
+     },
+     {
+      "rot": {
+       "pt": "out/25",
+       "en": "Oct 25"
+      },
+      "v": 88
+     },
+     {
+      "rot": {
+       "pt": "nov/25",
+       "en": "Nov 25"
+      },
+      "v": 110
+     },
+     {
+      "rot": {
+       "pt": "dez/25",
+       "en": "Dec 25"
+      },
+      "v": 143
+     }
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "A linha de base **sazonal** usa o mesmo mês do ano anterior: janeiro de 2026 ≈ janeiro de 2025. Ela respeita a estação, mas não vê o crescimento (a sorveteria cresce uns 10% ao ano).",
+    "en": "The **seasonal** baseline uses the same month last year: January 2026 ≈ January 2025. It respects the season, but doesn't see growth (the shop grows about 10% a year)."
+   },
+   "titulo": {
+    "pt": "Verão com verão",
+    "en": "Summer with summer"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Linha de base sazonal",
+     "en": "Seasonal naive baseline"
+    },
+    "def": {
+     "pt": "Prevê cada mês com o valor do mesmo mês do ano anterior.",
+     "en": "Forecasts each month with the value of the same month last year."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual sinal mostra que uma série tem sazonalidade?",
+    "en": "Which sign shows that a series has seasonality?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Picos e vales que se repetem na mesma época, ano após ano",
+      "en": "Peaks and troughs that repeat at the same time, year after year"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "No gráfico, os dois verões têm o mesmo formato.",
+      "en": "In the chart, both summers have the same shape."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Um único mês muito alto",
+      "en": "A single very high month"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um mês só pode ser um acaso; sazonalidade se repete.",
+      "en": "One month alone can be chance; seasonality repeats."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Uma linha que sobe sempre",
+      "en": "A line that always rises"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso é tendência, não sazonalidade.",
+      "en": "That's trend, not seasonality."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Compare 2024 com 2025 no gráfico.",
+     "en": "Compare 2024 with 2025 in the chart."
+    },
+    {
+     "pt": "Os picos caem nos mesmos meses?",
+     "en": "Do the peaks fall in the same months?"
+    },
+    {
+     "pt": "Demonstração: picos em dez–jan e vales em jun–jul **nos dois anos**: sazonalidade.",
+     "en": "Walkthrough: peaks in Dec–Jan and troughs in Jun–Jul **in both years**: seasonality."
+    }
+   ],
+   "explicacao": {
+    "pt": "Sazonalidade é padrão que volta no calendário.",
+    "en": "Seasonality is a pattern that comes back on the calendar."
+   },
+   "ver": {
+    "tipo": "grafico",
+    "forma": "linha",
+    "titulo": {
+     "pt": "Sorveteria Polar (R$ mil)",
+     "en": "Sorveteria Polar ($ thousand)"
+    },
+    "pontos": [
+     {
+      "rot": {
+       "pt": "jan/24",
+       "en": "Jan 24"
+      },
+      "v": 120
+     },
+     {
+      "rot": {
+       "pt": "fev/24",
+       "en": "Feb 24"
+      },
+      "v": 110
+     },
+     {
+      "rot": {
+       "pt": "mar/24",
+       "en": "Mar 24"
+      },
+      "v": 90
+     },
+     {
+      "rot": {
+       "pt": "abr/24",
+       "en": "Apr 24"
+      },
+      "v": 70
+     },
+     {
+      "rot": {
+       "pt": "mai/24",
+       "en": "May 24"
+      },
+      "v": 50
+     },
+     {
+      "rot": {
+       "pt": "jun/24",
+       "en": "Jun 24"
+      },
+      "v": 40
+     },
+     {
+      "rot": {
+       "pt": "jul/24",
+       "en": "Jul 24"
+      },
+      "v": 38
+     },
+     {
+      "rot": {
+       "pt": "ago/24",
+       "en": "Aug 24"
+      },
+      "v": 45
+     },
+     {
+      "rot": {
+       "pt": "set/24",
+       "en": "Sep 24"
+      },
+      "v": 60
+     },
+     {
+      "rot": {
+       "pt": "out/24",
+       "en": "Oct 24"
+      },
+      "v": 80
+     },
+     {
+      "rot": {
+       "pt": "nov/24",
+       "en": "Nov 24"
+      },
+      "v": 100
+     },
+     {
+      "rot": {
+       "pt": "dez/24",
+       "en": "Dec 24"
+      },
+      "v": 130
+     },
+     {
+      "rot": {
+       "pt": "jan/25",
+       "en": "Jan 25"
+      },
+      "v": 132
+     },
+     {
+      "rot": {
+       "pt": "fev/25",
+       "en": "Feb 25"
+      },
+      "v": 121
+     },
+     {
+      "rot": {
+       "pt": "mar/25",
+       "en": "Mar 25"
+      },
+      "v": 99
+     },
+     {
+      "rot": {
+       "pt": "abr/25",
+       "en": "Apr 25"
+      },
+      "v": 77
+     },
+     {
+      "rot": {
+       "pt": "mai/25",
+       "en": "May 25"
+      },
+      "v": 55
+     },
+     {
+      "rot": {
+       "pt": "jun/25",
+       "en": "Jun 25"
+      },
+      "v": 44
+     },
+     {
+      "rot": {
+       "pt": "jul/25",
+       "en": "Jul 25"
+      },
+      "v": 42
+     },
+     {
+      "rot": {
+       "pt": "ago/25",
+       "en": "Aug 25"
+      },
+      "v": 50
+     },
+     {
+      "rot": {
+       "pt": "set/25",
+       "en": "Sep 25"
+      },
+      "v": 66
+     },
+     {
+      "rot": {
+       "pt": "out/25",
+       "en": "Oct 25"
+      },
+      "v": 88
+     },
+     {
+      "rot": {
+       "pt": "nov/25",
+       "en": "Nov 25"
+      },
+      "v": 110
+     },
+     {
+      "rot": {
+       "pt": "dez/25",
+       "en": "Dec 25"
+      },
+      "v": 143
+     }
+    ]
+   },
+   "id": "sazonalidade.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Preveja janeiro a março de 2026 para a Sorveteria Polar. Teste as três linhas de base.",
+    "en": "Forecast January to March 2026 for Sorveteria Polar. Try all three baselines."
+   },
+   "bancada": {
+    "tipo": "previsao",
+    "hist": [
+     {
+      "rot": {
+       "pt": "jan/24",
+       "en": "Jan 24"
+      },
+      "v": 120
+     },
+     {
+      "rot": {
+       "pt": "fev/24",
+       "en": "Feb 24"
+      },
+      "v": 110
+     },
+     {
+      "rot": {
+       "pt": "mar/24",
+       "en": "Mar 24"
+      },
+      "v": 90
+     },
+     {
+      "rot": {
+       "pt": "abr/24",
+       "en": "Apr 24"
+      },
+      "v": 70
+     },
+     {
+      "rot": {
+       "pt": "mai/24",
+       "en": "May 24"
+      },
+      "v": 50
+     },
+     {
+      "rot": {
+       "pt": "jun/24",
+       "en": "Jun 24"
+      },
+      "v": 40
+     },
+     {
+      "rot": {
+       "pt": "jul/24",
+       "en": "Jul 24"
+      },
+      "v": 38
+     },
+     {
+      "rot": {
+       "pt": "ago/24",
+       "en": "Aug 24"
+      },
+      "v": 45
+     },
+     {
+      "rot": {
+       "pt": "set/24",
+       "en": "Sep 24"
+      },
+      "v": 60
+     },
+     {
+      "rot": {
+       "pt": "out/24",
+       "en": "Oct 24"
+      },
+      "v": 80
+     },
+     {
+      "rot": {
+       "pt": "nov/24",
+       "en": "Nov 24"
+      },
+      "v": 100
+     },
+     {
+      "rot": {
+       "pt": "dez/24",
+       "en": "Dec 24"
+      },
+      "v": 130
+     },
+     {
+      "rot": {
+       "pt": "jan/25",
+       "en": "Jan 25"
+      },
+      "v": 132
+     },
+     {
+      "rot": {
+       "pt": "fev/25",
+       "en": "Feb 25"
+      },
+      "v": 121
+     },
+     {
+      "rot": {
+       "pt": "mar/25",
+       "en": "Mar 25"
+      },
+      "v": 99
+     },
+     {
+      "rot": {
+       "pt": "abr/25",
+       "en": "Apr 25"
+      },
+      "v": 77
+     },
+     {
+      "rot": {
+       "pt": "mai/25",
+       "en": "May 25"
+      },
+      "v": 55
+     },
+     {
+      "rot": {
+       "pt": "jun/25",
+       "en": "Jun 25"
+      },
+      "v": 44
+     },
+     {
+      "rot": {
+       "pt": "jul/25",
+       "en": "Jul 25"
+      },
+      "v": 42
+     },
+     {
+      "rot": {
+       "pt": "ago/25",
+       "en": "Aug 25"
+      },
+      "v": 50
+     },
+     {
+      "rot": {
+       "pt": "set/25",
+       "en": "Sep 25"
+      },
+      "v": 66
+     },
+     {
+      "rot": {
+       "pt": "out/25",
+       "en": "Oct 25"
+      },
+      "v": 88
+     },
+     {
+      "rot": {
+       "pt": "nov/25",
+       "en": "Nov 25"
+      },
+      "v": 110
+     },
+     {
+      "rot": {
+       "pt": "dez/25",
+       "en": "Dec 25"
+      },
+      "v": 143
+     }
+    ],
+    "real": [
+     {
+      "rot": {
+       "pt": "jan/26",
+       "en": "Jan 26"
+      },
+      "v": 145
+     },
+     {
+      "rot": {
+       "pt": "fev/26",
+       "en": "Feb 26"
+      },
+      "v": 133
+     },
+     {
+      "rot": {
+       "pt": "mar/26",
+       "en": "Mar 26"
+      },
+      "v": 108
+     }
+    ],
+    "metodos": [
+     "ultimo",
+     "media3",
+     "sazonal"
+    ],
+    "certo": "sazonal",
+    "titulo": {
+     "pt": "Sorveteria Polar: previsão contra o real (R$ mil)",
+     "en": "Sorveteria Polar: forecast vs actual ($ thousand)"
+    },
+    "fb": {
+     "ultimo": {
+      "pt": "Repetir o último mês aposta que nada muda. Se o último mês foi atípico ou se há sazonalidade, erra muito.",
+      "en": "Repeating the last month bets that nothing changes. If the last month was unusual or there's seasonality, it errs a lot."
+     },
+     "media3": {
+      "pt": "A média dos três últimos amortece um mês fora da curva, mas atrasa quando a série sobe ou desce com a estação.",
+      "en": "The average of the last three smooths out an odd month, but lags when the series rises or falls with the season."
+     },
+     "sazonal": {
+      "pt": "O mesmo mês do ano passado acompanha a estação: verão com verão, inverno com inverno.",
+      "en": "The same month last year follows the season: summer with summer, winter with winter."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Em que época estão jan, fev e mar?",
+     "en": "What season are Jan, Feb and Mar in?"
+    },
+    {
+     "pt": "Qual método respeita a estação?",
+     "en": "Which method respects the season?"
+    },
+    {
+     "pt": "Demonstração: **mesmo mês do ano passado** erra uns 9%; os outros, uns 14%.",
+     "en": "Walkthrough: **same month last year** errs about 9%; the others, about 14%."
+    }
+   ],
+   "explicacao": {
+    "pt": "Com estação forte, a linha de base sazonal ganha.",
+    "en": "With a strong season, the seasonal baseline wins."
+   },
+   "id": "sazonalidade.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "A linha sazonal previu janeiro de 2026 = 132 (janeiro de 2025). O real foi 145. Qual o erro percentual, sem sinal? Uma casa decimal.",
+    "en": "The seasonal baseline forecast January 2026 = 132 (January 2025). Actual was 145. What's the percentage error, unsigned? One decimal place."
+   },
+   "valor": 9.0,
+   "tol": 0.1,
+   "erros": [
+    {
+     "valor": 9.8,
+     "fb": {
+      "pt": "Você dividiu pelo previsto (132). O erro percentual divide pelo real.",
+      "en": "You divided by the forecast (132). Percentage error divides by actual."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Erro % = |previsto − real| ÷ real.",
+     "en": "Error % = |forecast − actual| ÷ actual."
+    },
+    {
+     "pt": "|132 − 145| = 13.",
+     "en": "|132 − 145| = 13."
+    },
+    {
+     "pt": "Demonstração: 13 ÷ 145 ≈ **9,0%**.",
+     "en": "Walkthrough: 13 ÷ 145 ≈ **9.0%**."
+    }
+   ],
+   "explicacao": {
+    "pt": "9%: quase todo o erro é o crescimento anual que a linha sazonal não vê.",
+    "en": "9%: almost all the error is the annual growth the seasonal baseline doesn't see."
+   },
+   "unidade": "%",
+   "id": "sazonalidade.3"
+  }
+ ],
+ "diario": {
+  "pt": "Com **sazonalidade**, a linha de base certa é o mesmo mês do ano anterior. Ela não vê crescimento.",
+  "en": "With **seasonality**, the right baseline is the same month last year. It doesn't see growth."
+ }
+}

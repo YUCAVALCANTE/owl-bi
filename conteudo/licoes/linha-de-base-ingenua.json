@@ -1,0 +1,431 @@
+{
+ "id": "linha-de-base-ingenua",
+ "mundo": "09",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Linha de base ingênua",
+  "en": "Naive baseline"
+ },
+ "seo": {
+  "slug": "previsao-de-vendas-linha-de-base",
+  "titulo": {
+   "pt": "Previsão de vendas: comece pela linha de base ingênua (aula grátis)",
+   "en": "Sales forecasting: start with a naive baseline (free lesson)"
+  },
+  "descricao": {
+   "pt": "Antes de qualquer modelo sofisticado, teste o simples: repetir o último mês ou tirar a média. Compare previsões com o que aconteceu, grátis e do zero.",
+   "en": "Before any sophisticated model, test the simple ones: repeat the last month or take the average. Compare forecasts with what happened, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A Papelaria Cometa quer saber quanto vai vender no primeiro trimestre. Antes de qualquer modelo bonito, eu faço uma **linha de base ingênua**: uma previsão tão simples que qualquer método sério precisa ganhar dela.",
+    "en": "Papelaria Cometa wants to know how much it will sell in the first quarter. Before any fancy model, I make a **naive baseline**: a forecast so simple that any serious method has to beat it."
+   },
+   "titulo": {
+    "pt": "O simples primeiro",
+    "en": "Simple first"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Linha de base",
+     "en": "Baseline"
+    },
+    "def": {
+     "pt": "Previsão simples (repetir o último valor, média, mesmo mês do ano anterior) usada como régua para qualquer método.",
+     "en": "A simple forecast (repeat the last value, average, same month last year) used as the yardstick for any method."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Olha a série: vende uns 50 por mês, mas **dezembro** deu 40, porque a loja fechou uma semana para reforma. Um mês fora da curva pode enganar quem só olha o último ponto.",
+    "en": "Look at the series: it sells about 50 a month, but **December** was 40, because the shop closed for a week for refurbishment. An odd month can fool anyone who only looks at the last point."
+   },
+   "titulo": {
+    "pt": "O dezembro da reforma",
+    "en": "The refurbishment December"
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "forma": "linha",
+    "eixoZero": false,
+    "titulo": {
+     "pt": "Vendas mensais da Papelaria Cometa (R$ mil)",
+     "en": "Papelaria Cometa monthly sales ($ thousand)"
+    },
+    "pontos": [
+     {
+      "rot": {
+       "pt": "jan/25",
+       "en": "Jan 25"
+      },
+      "v": 48
+     },
+     {
+      "rot": {
+       "pt": "fev/25",
+       "en": "Feb 25"
+      },
+      "v": 52
+     },
+     {
+      "rot": {
+       "pt": "mar/25",
+       "en": "Mar 25"
+      },
+      "v": 47
+     },
+     {
+      "rot": {
+       "pt": "abr/25",
+       "en": "Apr 25"
+      },
+      "v": 53
+     },
+     {
+      "rot": {
+       "pt": "mai/25",
+       "en": "May 25"
+      },
+      "v": 50
+     },
+     {
+      "rot": {
+       "pt": "jun/25",
+       "en": "Jun 25"
+      },
+      "v": 49
+     },
+     {
+      "rot": {
+       "pt": "jul/25",
+       "en": "Jul 25"
+      },
+      "v": 55
+     },
+     {
+      "rot": {
+       "pt": "ago/25",
+       "en": "Aug 25"
+      },
+      "v": 46
+     },
+     {
+      "rot": {
+       "pt": "set/25",
+       "en": "Sep 25"
+      },
+      "v": 51
+     },
+     {
+      "rot": {
+       "pt": "out/25",
+       "en": "Oct 25"
+      },
+      "v": 50
+     },
+     {
+      "rot": {
+       "pt": "nov/25",
+       "en": "Nov 25"
+      },
+      "v": 54
+     },
+     {
+      "rot": {
+       "pt": "dez/25",
+       "en": "Dec 25"
+      },
+      "v": 40
+     }
+    ]
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é o papel da linha de base ingênua?",
+    "en": "What's the role of the naive baseline?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Ser a régua: um método mais sofisticado só vale se errar menos que ela",
+      "en": "To be the yardstick: a more sophisticated method is only worth it if it errs less"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Se o modelo caro não ganha do ingênuo, fique com o ingênuo.",
+      "en": "If the expensive model doesn't beat the naive one, keep the naive one."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Ser a previsão final, sempre",
+      "en": "To be the final forecast, always"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Às vezes é; mas o papel dela é servir de comparação.",
+      "en": "Sometimes it is; but its role is to serve as a comparison."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nenhum, é só para iniciantes",
+      "en": "None, it's just for beginners"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Profissionais começam por ela justamente para não se enganar.",
+      "en": "Professionals start with it precisely so as not to fool themselves."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Como saber se um método é bom?",
+     "en": "How do you know a method is good?"
+    },
+    {
+     "pt": "Comparando o erro dele com o de alguma coisa simples.",
+     "en": "By comparing its error with something simple's."
+    },
+    {
+     "pt": "Demonstração: a linha de base é a **régua**. Método que não erra menos que ela não se paga.",
+     "en": "Walkthrough: the baseline is the **yardstick**. A method that doesn't err less than it doesn't pay off."
+    }
+   ],
+   "explicacao": {
+    "pt": "Toda previsão começa com: “erra menos que o ingênuo?”.",
+    "en": "Every forecast starts with: “does it err less than the naive one?”."
+   },
+   "id": "linha-de-base-ingenua.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Escolha a linha de base para o 1º trimestre de 2026 e compare com o que aconteceu.",
+    "en": "Choose the baseline for Q1 2026 and compare with what happened."
+   },
+   "bancada": {
+    "tipo": "previsao",
+    "hist": [
+     {
+      "rot": {
+       "pt": "jan/25",
+       "en": "Jan 25"
+      },
+      "v": 48
+     },
+     {
+      "rot": {
+       "pt": "fev/25",
+       "en": "Feb 25"
+      },
+      "v": 52
+     },
+     {
+      "rot": {
+       "pt": "mar/25",
+       "en": "Mar 25"
+      },
+      "v": 47
+     },
+     {
+      "rot": {
+       "pt": "abr/25",
+       "en": "Apr 25"
+      },
+      "v": 53
+     },
+     {
+      "rot": {
+       "pt": "mai/25",
+       "en": "May 25"
+      },
+      "v": 50
+     },
+     {
+      "rot": {
+       "pt": "jun/25",
+       "en": "Jun 25"
+      },
+      "v": 49
+     },
+     {
+      "rot": {
+       "pt": "jul/25",
+       "en": "Jul 25"
+      },
+      "v": 55
+     },
+     {
+      "rot": {
+       "pt": "ago/25",
+       "en": "Aug 25"
+      },
+      "v": 46
+     },
+     {
+      "rot": {
+       "pt": "set/25",
+       "en": "Sep 25"
+      },
+      "v": 51
+     },
+     {
+      "rot": {
+       "pt": "out/25",
+       "en": "Oct 25"
+      },
+      "v": 50
+     },
+     {
+      "rot": {
+       "pt": "nov/25",
+       "en": "Nov 25"
+      },
+      "v": 54
+     },
+     {
+      "rot": {
+       "pt": "dez/25",
+       "en": "Dec 25"
+      },
+      "v": 40
+     }
+    ],
+    "real": [
+     {
+      "rot": {
+       "pt": "jan/26",
+       "en": "Jan 26"
+      },
+      "v": 51
+     },
+     {
+      "rot": {
+       "pt": "fev/26",
+       "en": "Feb 26"
+      },
+      "v": 49
+     },
+     {
+      "rot": {
+       "pt": "mar/26",
+       "en": "Mar 26"
+      },
+      "v": 52
+     }
+    ],
+    "metodos": [
+     "ultimo",
+     "media3"
+    ],
+    "certo": "media3",
+    "titulo": {
+     "pt": "Papelaria Cometa: previsão contra o real (R$ mil)",
+     "en": "Papelaria Cometa: forecast vs actual ($ thousand)"
+    },
+    "fb": {
+     "ultimo": {
+      "pt": "Repetir dezembro (40) carrega a semana de reforma para o ano inteiro: erro médio de 21%.",
+      "en": "Repeating December (40) carries the refurbishment week into the whole year: 21% average error."
+     },
+     "media3": {
+      "pt": "A média de out, nov e dez (48) dilui o mês fora da curva: erro médio de 5%.",
+      "en": "The average of Oct, Nov and Dec (48) dilutes the odd month: 5% average error."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Qual foi o último mês? Ele é típico?",
+     "en": "What was the last month? Is it typical?"
+    },
+    {
+     "pt": "Teste os dois métodos e olhe o erro médio.",
+     "en": "Try both methods and look at the average error."
+    },
+    {
+     "pt": "Demonstração: **média dos 3 últimos** (48) erra uns 5%; repetir dezembro (40) erra uns 21%.",
+     "en": "Walkthrough: **average of the last 3** (48) errs about 5%; repeating December (40) errs about 21%."
+    }
+   ],
+   "explicacao": {
+    "pt": "A média amortece o mês atípico.",
+    "en": "The average smooths out the unusual month."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "Repetir dezembro (40) vai prever…",
+     "en": "Repeating December (40) will forecast…"
+    },
+    "opcoes": [
+     {
+      "pt": "abaixo do real",
+      "en": "below actual"
+     },
+     {
+      "pt": "acima do real",
+      "en": "above actual"
+     },
+     {
+      "pt": "bem perto do real",
+      "en": "very close to actual"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "Dezembro foi baixo por causa da reforma; janeiro voltou ao normal (51).",
+     "en": "December was low because of the refurbishment; January went back to normal (51)."
+    }
+   },
+   "id": "linha-de-base-ingenua.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "A média dos três últimos meses (out 50, nov 54, dez 40) dá quanto?",
+    "en": "The average of the last three months (Oct 50, Nov 54, Dec 40) is how much?"
+   },
+   "valor": 48,
+   "tol": 0,
+   "erros": [],
+   "pistas": [
+    {
+     "pt": "Some e divida por 3.",
+     "en": "Add up and divide by 3."
+    },
+    {
+     "pt": "50 + 54 + 40 = 144.",
+     "en": "50 + 54 + 40 = 144."
+    },
+    {
+     "pt": "Demonstração: 144 ÷ 3 = **48**.",
+     "en": "Walkthrough: 144 ÷ 3 = **48**."
+    }
+   ],
+   "explicacao": {
+    "pt": "48 por mês: a previsão da média móvel.",
+    "en": "48 a month: the moving-average forecast."
+   },
+   "unidade": {
+    "pt": "R$ mil",
+    "en": "$ thousand"
+   },
+   "id": "linha-de-base-ingenua.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Linha de base ingênua** (último valor, média dos últimos, mesmo mês do ano anterior) é a régua: método bom erra menos que ela.",
+  "en": "A **naive baseline** (last value, average of recent ones, same month last year) is the yardstick: a good method errs less than it."
+ }
+}

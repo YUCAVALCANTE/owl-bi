@@ -1,0 +1,355 @@
+{
+ "id": "o-caso-da-rede-mercurio",
+ "mundo": "12",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "O caso da rede Mercúrio",
+  "en": "The Mercury network case"
+ },
+ "seo": {
+  "slug": "caso-de-bi-do-inicio-ao-fim",
+  "titulo": {
+   "pt": "Caso de BI do início ao fim: da pergunta à decisão (aula grátis)",
+   "en": "A BI case from start to finish: from question to decision (free lesson)"
+  },
+  "descricao": {
+   "pt": "Um caso integrador de Business Intelligence: pergunta de negócio, métricas acionáveis e o plano do projeto, com a Rede Mercúrio. Grátis e do zero.",
+   "en": "An integrating Business Intelligence case: business question, actionable metrics and the project plan, with Rede Mercúrio. Free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Último mundo. A **Rede Mercúrio**, de livrarias com café, chegou ao observatório com uma decisão grande: **abrir a quarta loja ou reformar a Serra**, a que menos vende. Vamos usar tudo que você aprendeu, da pergunta à recomendação.",
+    "en": "The last world. **Rede Mercúrio**, a chain of bookshops with cafés, came to the observatory with a big decision: **open a fourth store or refurbish Serra**, the weakest seller. We'll use everything you've learned, from the question to the recommendation."
+   },
+   "titulo": {
+    "pt": "A última constelação",
+    "en": "The last constellation"
+   },
+   "bancada": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Vendas da Rede Mercúrio (julho)",
+     "en": "Rede Mercúrio sales (July)"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "prod",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "Centro",
+      {
+       "pt": "Livros",
+       "en": "Books"
+      },
+      30,
+      40
+     ],
+     [
+      "Centro",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      200,
+      6
+     ],
+     [
+      "Porto",
+      {
+       "pt": "Livros",
+       "en": "Books"
+      },
+      20,
+      40
+     ],
+     [
+      "Porto",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      300,
+      6
+     ],
+     [
+      "Serra",
+      {
+       "pt": "Livros",
+       "en": "Books"
+      },
+      25,
+      40
+     ],
+     [
+      "Serra",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      50,
+      6
+     ]
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "O Sr. Otávio é o conselheiro da rede. Ele avisa: “não quero um painel com tudo. Quero saber **onde investir o próximo real**”.",
+    "en": "Mr Otávio is the network's adviser. He warns: “I don't want a dashboard with everything. I want to know **where to invest the next real**”."
+   },
+   "quem": "otavio"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é a pergunta de negócio do caso?",
+    "en": "What's the case's business question?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Onde o próximo investimento traz mais receita: loja nova ou reforma da Serra?",
+      "en": "Where does the next investment bring more revenue: a new store or refurbishing Serra?"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Ligada à decisão, com o critério (receita).",
+      "en": "Tied to the decision, with the criterion (revenue)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quanto a rede vendeu em julho?",
+      "en": "How much did the network sell in July?"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É um dado útil, mas não decide nada sozinho.",
+      "en": "It's useful data, but it decides nothing alone."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quais são todos os números da rede?",
+      "en": "What are all the network's numbers?"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O painel com tudo que o Sr. Otávio não quer.",
+      "en": "The everything-dashboard Mr Otávio doesn't want."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual decisão a rede precisa tomar?",
+     "en": "What decision does the network need to make?"
+    },
+    {
+     "pt": "Pergunta boa nasce da decisão.",
+     "en": "A good question is born from the decision."
+    },
+    {
+     "pt": "Demonstração: **loja nova ou reforma, pelo critério da receita**.",
+     "en": "Walkthrough: **new store or refurbishment, by the revenue criterion**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Toda a análise vai servir a essa pergunta.",
+    "en": "The whole analysis will serve this question."
+   },
+   "id": "o-caso-da-rede-mercurio.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Quais métricas ajudam essa decisão?",
+    "en": "Which metrics help this decision?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "ajuda",
+      "texto": {
+       "pt": "Ajuda a decidir",
+       "en": "Helps decide"
+      }
+     },
+     {
+      "id": "nao",
+      "texto": {
+       "pt": "Não muda a decisão",
+       "en": "Doesn't change the decision"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Receita por loja e por m²",
+       "en": "Revenue per store and per m²"
+      },
+      "certa": "ajuda"
+     },
+     {
+      "texto": {
+       "pt": "Seguidores da rede no Instagram",
+       "en": "The network's Instagram followers"
+      },
+      "certa": "nao",
+      "fb": {
+       "pt": "Não muda a escolha entre loja nova e reforma.",
+       "en": "It doesn't change the choice between new store and refurbishment."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Variação da receita da Serra contra o ano passado",
+       "en": "Serra's revenue change against last year"
+      },
+      "certa": "ajuda"
+     },
+     {
+      "texto": {
+       "pt": "Número de livros no catálogo",
+       "en": "Number of books in the catalogue"
+      },
+      "certa": "nao",
+      "fb": {
+       "pt": "Tamanho do catálogo não diz onde investir.",
+       "en": "Catalogue size doesn't say where to invest."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A métrica mudaria a decisão?",
+     "en": "Would the metric change the decision?"
+    },
+    {
+     "pt": "Receita e variação, sim; seguidores, não.",
+     "en": "Revenue and change, yes; followers, no."
+    },
+    {
+     "pt": "Demonstração: **ajudam** = receita por loja e m², variação da Serra. **Não** = Instagram, catálogo.",
+     "en": "Walkthrough: **help** = revenue per store and m², Serra's change. **Don't** = Instagram, catalogue."
+    }
+   ],
+   "explicacao": {
+    "pt": "Métricas que mudam a decisão.",
+    "en": "Metrics that change the decision."
+   },
+   "id": "o-caso-da-rede-mercurio.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Coloque o plano do caso na ordem em que você aprendeu.",
+    "en": "Put the case plan in the order you learned it."
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "cartoes": [
+     {
+      "texto": {
+       "pt": "Pergunta e métricas",
+       "en": "Question and metrics"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Conferir os dados (grão, duplicatas)",
+       "en": "Check the data (grain, duplicates)"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Modelo estrela",
+       "en": "Star model"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Medidas",
+       "en": "Measures"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Painel e variação",
+       "en": "Dashboard and variance"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nota executiva",
+       "en": "Executive note"
+      }
+     }
+    ],
+    "embaralho": [
+     5,
+     2,
+     0,
+     4,
+     1,
+     3
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Do Mundo 01 ao 10.",
+     "en": "From World 01 to 10."
+    },
+    {
+     "pt": "Pergunta primeiro, nota por último.",
+     "en": "Question first, note last."
+    },
+    {
+     "pt": "Demonstração: **pergunta → dados → modelo → medidas → painel → nota**.",
+     "en": "Walkthrough: **question → data → model → measures → dashboard → note**."
+    }
+   ],
+   "explicacao": {
+    "pt": "O caminho do observatório, inteiro.",
+    "en": "The observatory's whole path."
+   },
+   "id": "o-caso-da-rede-mercurio.3"
+  }
+ ],
+ "diario": {
+  "pt": "Caso integrador: começa na **decisão** (loja nova ou reforma) e percorre dados, modelo, medidas, painel e nota.",
+  "en": "Integrating case: starts from the **decision** (new store or refurbishment) and goes through data, model, measures, dashboard and note."
+ }
+}

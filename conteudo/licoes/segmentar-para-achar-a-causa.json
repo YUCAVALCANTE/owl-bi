@@ -1,0 +1,288 @@
+{
+ "id": "segmentar-para-achar-a-causa",
+ "mundo": "10",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Segmentar para achar a causa",
+  "en": "Segmenting to find the cause"
+ },
+ "seo": {
+  "slug": "analise-de-causa-segmentacao-drill-down",
+  "titulo": {
+   "pt": "Achar a causa de uma queda: segmentar a variação (aula grátis)",
+   "en": "Finding the cause of a drop: segmenting the change (free lesson)"
+  },
+  "descricao": {
+   "pt": "A receita caiu. Por região, canal ou categoria? Abra a variação por cada dimensão até ver onde ela se concentra. Análise de causa na prática, grátis.",
+   "en": "Revenue fell. By region, channel or category? Break the change down by each dimension until you see where it concentrates. Root-cause analysis in practice, free."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A receita da Nebulosa caiu 40. Onde? Eu **segmento**: abro a variação por cada dimensão (região, canal, categoria) e procuro aquela em que a queda **se concentra** num pedaço. Se ela se espalha igual, a causa está em outro lugar.",
+    "en": "Nebulosa's revenue fell 40. Where? I **segment**: break the change down by each dimension (region, channel, category) and look for the one where the drop **concentrates** in one piece. If it spreads evenly, the cause is elsewhere."
+   },
+   "titulo": {
+    "pt": "Abrir a variação",
+    "en": "Break the change down"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Segmentar",
+     "en": "Segment"
+    },
+    "def": {
+     "pt": "Abrir um número por uma dimensão para ver quais partes explicam a variação.",
+     "en": "Break a number down by a dimension to see which parts explain the change."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Concentrada quer dizer: **um** pedaço explica quase tudo. É lá que mora a pergunta seguinte.",
+    "en": "Concentrated means: **one** piece explains almost everything. That's where the next question lives."
+   },
+   "quem": "lia"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A queda de 40 se espalha igual pelas quatro regiões (−10 em cada). O que isso diz?",
+    "en": "The drop of 40 spreads evenly across the four regions (−10 each). What does that say?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A causa não é regional: precisa abrir por outra dimensão",
+      "en": "The cause isn't regional: break it down by another dimension"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Se fosse regional, uma região cairia mais.",
+      "en": "If it were regional, one region would fall more."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Todas as regiões têm um problema",
+      "en": "Every region has a problem"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Pode ser uma causa só, comum a todas, que aparece em outra dimensão.",
+      "en": "It may be a single cause, common to all, that shows up in another dimension."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O Norte é o culpado",
+      "en": "Norte is the culprit"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O Norte caiu igual aos outros.",
+      "en": "Norte fell just like the others."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quando a variação se espalha igual, essa dimensão explica alguma coisa?",
+     "en": "When the change spreads evenly, does that dimension explain anything?"
+    },
+    {
+     "pt": "Tente outra dimensão.",
+     "en": "Try another dimension."
+    },
+    {
+     "pt": "Demonstração: −10 em cada região = **sem concentração**. Abra por canal ou categoria.",
+     "en": "Walkthrough: −10 in each region = **no concentration**. Break down by channel or category."
+    }
+   ],
+   "explicacao": {
+    "pt": "Espalhado igual: siga procurando.",
+    "en": "Evenly spread: keep looking."
+   },
+   "id": "segmentar-para-achar-a-causa.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Abra a queda da receita por cada dimensão e aponte onde está a causa.",
+    "en": "Break the revenue drop down by each dimension and point to where the cause is."
+   },
+   "bancada": {
+    "tipo": "segmentar",
+    "formato": "num",
+    "total": {
+     "rot": {
+      "pt": "Receita da Farmácia Nebulosa, maio → junho (R$ mil)",
+      "en": "Farmácia Nebulosa revenue, May → June ($ thousand)"
+     },
+     "antes": 500,
+     "depois": 460
+    },
+    "dims": [
+     {
+      "id": "regiao",
+      "nome": {
+       "pt": "região",
+       "en": "region"
+      },
+      "partes": [
+       {
+        "nome": "Norte",
+        "antes": 125,
+        "depois": 115
+       },
+       {
+        "nome": "Sul",
+        "antes": 125,
+        "depois": 115
+       },
+       {
+        "nome": "Centro",
+        "antes": 125,
+        "depois": 115
+       },
+       {
+        "nome": "Leste",
+        "antes": 125,
+        "depois": 115
+       }
+      ],
+      "fb": {
+       "pt": "Por região a queda se espalha igual (−10 em cada uma). A causa não está aqui.",
+       "en": "By region the drop spreads evenly (−10 in each). The cause isn't here."
+      }
+     },
+     {
+      "id": "canal",
+      "nome": {
+       "pt": "canal",
+       "en": "channel"
+      },
+      "partes": [
+       {
+        "nome": {
+         "pt": "Loja física",
+         "en": "Store"
+        },
+        "antes": 300,
+        "depois": 298
+       },
+       {
+        "nome": {
+         "pt": "Aplicativo",
+         "en": "App"
+        },
+        "antes": 200,
+        "depois": 162
+       }
+      ],
+      "fb": {
+       "pt": "O aplicativo caiu 38 dos 40: −19%. A loja física ficou estável.",
+       "en": "The app fell 38 of the 40: −19%. The store stayed stable."
+      }
+     },
+     {
+      "id": "categoria",
+      "nome": {
+       "pt": "categoria",
+       "en": "category"
+      },
+      "partes": [
+       {
+        "nome": {
+         "pt": "Remédios",
+         "en": "Medicines"
+        },
+        "antes": 300,
+        "depois": 276
+       },
+       {
+        "nome": {
+         "pt": "Higiene",
+         "en": "Personal care"
+        },
+        "antes": 200,
+        "depois": 184
+       }
+      ],
+      "fb": {
+       "pt": "Por categoria, as duas caem 8%: espalhado de novo.",
+       "en": "By category, both fall 8%: spread out again."
+      }
+     }
+    ],
+    "certa": "canal"
+   },
+   "pistas": [
+    {
+     "pt": "Abra por região, canal e categoria.",
+     "en": "Break down by region, channel and category."
+    },
+    {
+     "pt": "Procure um pedaço que explique quase todo o −40.",
+     "en": "Look for one piece that explains almost all of the −40."
+    },
+    {
+     "pt": "Demonstração: **por canal**, o aplicativo cai 38 dos 40.",
+     "en": "Walkthrough: **by channel**, the app falls 38 of the 40."
+    }
+   ],
+   "explicacao": {
+    "pt": "A queda está no aplicativo.",
+    "en": "The drop is in the app."
+   },
+   "id": "segmentar-para-achar-a-causa.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quanto o aplicativo caiu, em % (200 → 162)?",
+    "en": "How much did the app fall, in % (200 → 162)?"
+   },
+   "valor": -19,
+   "tol": 0.05,
+   "erros": [
+    {
+     "valor": 19,
+     "fb": {
+      "pt": "Foi uma queda: o sinal é negativo.",
+      "en": "It was a drop: the sign is negative."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "162 ÷ 200 − 1.",
+     "en": "162 ÷ 200 − 1."
+    },
+    {
+     "pt": "162 ÷ 200 = 0,81.",
+     "en": "162 ÷ 200 = 0.81."
+    },
+    {
+     "pt": "Demonstração: 0,81 − 1 = **−19%**.",
+     "en": "Walkthrough: 0.81 − 1 = **−19%**."
+    }
+   ],
+   "explicacao": {
+    "pt": "−19% no aplicativo, contra −0,7% na loja.",
+    "en": "−19% in the app, against −0.7% in the store."
+   },
+   "unidade": "%",
+   "id": "segmentar-para-achar-a-causa.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Segmentar**: abrir a variação por dimensão até achar onde ela se **concentra**. Espalhado igual = siga procurando.",
+  "en": "**Segment**: break the change down by dimension until you find where it **concentrates**. Evenly spread = keep looking."
+ }
+}

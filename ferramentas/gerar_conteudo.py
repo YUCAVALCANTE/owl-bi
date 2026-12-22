@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Owl.bi · conteúdo do jogo: os 12 mundos, as lições e os desafios dos mundos 01 a 04 (o MVP do GDD).
+"""Owl.bi · conteúdo do jogo: os 12 mundos, com lições, desafios e o projeto final
+(mundos 01 a 04 aqui; 05 a 08 em mundos_05_08.py; 09 a 12 e o projeto em mundos_09_12.py).
 
 Fonte única do conteúdo jogável. Gera conteudo/mundos.json e conteudo/licoes/<id>.json:
     python3 ferramentas/gerar_conteudo.py            # grava os arquivos
@@ -30,110 +31,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 DEST = RAIZ / "conteudo"
 
 
-def P(pt, en):
-    return {"pt": pt, "en": en}
+from conteudo_base import *  # noqa: F401,F403  (P, op, cartao, esc, num, banc, prev, erro, pistas, col, tabela, dados, classificar, ordenar...)
 
-
-def op(pt, en, ok=False, fb_pt="", fb_en=""):
-    o = {"texto": P(pt, en), "ok": ok}
-    if fb_pt:
-        o["fb"] = P(fb_pt, fb_en)
-    return o
-
-
-def cartao(texto, titulo=None, quem=None, termo=None, formula=None, bancada=None):
-    c = {"texto": texto}
-    if titulo:
-        c["titulo"] = titulo
-    if quem:
-        c["quem"] = quem
-    if termo:
-        c["termo"] = {"termo": termo[0], "def": termo[1]}
-    if formula:
-        c["formula"] = formula
-    if bancada:
-        c["bancada"] = bancada
-    return c
-
-
-def esc(pergunta, opcoes, pistas, explica, quem=None, formula=None, bancada=None):
-    e = {"tipo": "escolha", "pergunta": pergunta, "opcoes": opcoes, "pistas": pistas, "explicacao": explica}
-    if quem:
-        e["quem"] = quem
-    if formula:
-        e["formula"] = formula
-    if bancada:
-        e["ver"] = bancada
-    return e
-
-
-def num(pergunta, valor, pistas, explica, erros=(), tol=0, unidade=None, quem=None, formula=None, bancada=None):
-    e = {"tipo": "numero", "pergunta": pergunta, "valor": valor, "tol": tol, "erros": list(erros), "pistas": pistas, "explicacao": explica}
-    if unidade:
-        e["unidade"] = unidade
-    if quem:
-        e["quem"] = quem
-    if formula:
-        e["formula"] = formula
-    if bancada:
-        e["ver"] = bancada
-    return e
-
-
-def banc(pergunta, bancada, pistas, explica, previsao=None, quem=None):
-    e = {"tipo": "bancada", "pergunta": pergunta, "bancada": bancada, "pistas": pistas, "explicacao": explica}
-    if previsao:
-        e["previsao"] = previsao
-    if quem:
-        e["quem"] = quem
-    return e
-
-
-def prev(pergunta, opcoes, certa, explica):
-    return {"pergunta": pergunta, "opcoes": opcoes, "certa": certa, "explica": explica}
-
-
-def erro(valor, pt, en):
-    return {"valor": valor, "fb": P(pt, en)}
-
-
-def pistas(a, b, c):
-    """Três degraus: pergunta orientadora, exemplo parcial e demonstração comentada (a última conta como resposta)."""
-    return [P(*a), P(*b), P(*c)]
-
-
-def col(id_, pt, en, tipo="texto"):
-    return {"id": id_, "pt": pt, "en": en, "tipo": tipo}
-
-
-def tabela(nome, colunas, linhas, **kw):
-    d = {"tabela": nome, "colunas": colunas, "linhas": linhas}
-    d.update({k: v for k, v in kw.items() if v is not None})
-    return d
-
-
-def dados(t, legenda=None):
-    return {"tipo": "dados", **t, **({"legenda": legenda} if legenda else {})}
-
-
-def classificar(itens, categorias):
-    """itens: [(texto, id_da_categoria_certa, fb)]; categorias: [(id, texto)]"""
-    return {"tipo": "classificar", "categorias": [{"id": c, "texto": t} for c, t in categorias],
-            "itens": [{"texto": t, "certa": c, **({"fb": fb} if fb else {})} for t, c, fb in itens]}
-
-
-def ordenar(cartoes, embaralho):
-    return {"tipo": "ordenar", "cartoes": [{"texto": c} for c in cartoes], "embaralho": embaralho}
-
-
-def tab_(nome_pt, nome_en, cols, nome_curto=None):
-    return P(nome_pt, nome_en)
-
-
-Q_OWL, Q_LIA, Q_OTAVIO = "owl", "lia", "otavio"
-SIM_NAO = [("ajuda", P("Ajuda a decidir", "Helps decide")), ("nao", P("Não muda a decisão", "Doesn't change the decision"))]
-VAIDADE = [("vaidade", P("Vaidade", "Vanity")), ("acao", P("Acionável", "Actionable"))]
-FATO_DIM = [("fato", P("Fato", "Fact")), ("dim", P("Dimensão", "Dimension"))]
 
 # ===================================================================================================
 # MUNDO 01 · BRIEF (PERGUNTA)
@@ -1234,7 +1133,7 @@ d_measures = {
 }
 
 # ===================================================================================================
-# MUNDOS: os 12 do GDD; 01 a 04 jogáveis, 05 a 12 aparecem apagados no céu, com as aulas previstas
+# MUNDOS: os 12 do GDD, todos jogáveis (a lista de aulas previstas ficou como registro do plano)
 # ===================================================================================================
 MUNDOS = [
     # (número, nome do GDD, ato, título PT/EN, cor, competência PT/EN, missão PT/EN, aulas previstas)
@@ -1299,6 +1198,16 @@ LICOES = {
 }
 DESAFIOS = {"01": d_brief, "02": d_data, "03": d_model, "04": d_measures}
 
+# Mundos 05 a 12: conteúdo em arquivos próprios (mesmas peças de conteudo_base.py)
+from mundos_05_08 import ABERTURAS_05_08, LICOES_05_08, DESAFIOS_05_08  # noqa: E402
+ABERTURAS.update(ABERTURAS_05_08)
+LICOES.update(LICOES_05_08)
+DESAFIOS.update(DESAFIOS_05_08)
+from mundos_09_12 import ABERTURAS_09_12, LICOES_09_12, DESAFIOS_09_12  # noqa: E402
+ABERTURAS.update(ABERTURAS_09_12)
+LICOES.update(LICOES_09_12)
+DESAFIOS.update(DESAFIOS_09_12)
+
 
 def mundos():
     out = []
@@ -1313,7 +1222,8 @@ def mundos():
 
 
 TODAS = [x for no in LICOES for x in LICOES[no] + [DESAFIOS[no]]]
-TIPOS_BANCADA = {"dados", "classificar", "ordenar", "arvore", "linhas", "estrela", "medida", "tabela"}
+TIPOS_BANCADA = {"dados", "classificar", "ordenar", "arvore", "linhas", "estrela", "medida", "tabela",
+                 "grafico", "periodo", "painel", "dax", "ponte", "previsao", "segmentar"}
 
 
 def conferir_conteudo():
@@ -1344,6 +1254,18 @@ def conferir_conteudo():
                 if b["tipo"] == "estrela":
                     for d in b["dims"]:
                         assert d["liga"] in b["fato"].get("ligaveis", b["fato"]["colunas"]), (ex["id"], d["id"])
+            if u["tipo"] == "projeto":
+                assert ex.get("rubrica") in ("compreensao", "aplicacao", "transferencia", "justificativa"), ex["id"]
+            if b and b["tipo"] == "previsao":
+                assert b["certo"] in b["metodos"], ex["id"]
+            if b and b["tipo"] == "segmentar":
+                assert b["certa"] in {d["id"] for d in b["dims"]}, ex["id"]
+                for d in b["dims"]:
+                    assert sum(x["antes"] for x in d["partes"]) == b["total"]["antes"] and sum(x["depois"] for x in d["partes"]) == b["total"]["depois"], (ex["id"], d["id"])
+            if b and b["tipo"] == "ponte":
+                assert abs(b["inicio"]["v"] + sum(e["v"] for e in b["efeitos"]) - b["fim"]["v"]) < 1e-6, ex["id"]
+            if b and b["tipo"] == "periodo":
+                assert all(k in b["serie"] for p_ in b["periodos"] for k in p_["alvo"]), ex["id"]
             if ex.get("previsao"):
                 assert 0 <= ex["previsao"]["certa"] < len(ex["previsao"]["opcoes"])
         if u["tipo"] == "licao":

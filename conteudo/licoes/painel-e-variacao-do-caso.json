@@ -1,0 +1,432 @@
+{
+ "id": "painel-e-variacao-do-caso",
+ "mundo": "12",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Painel e análise de variação",
+  "en": "Dashboard and variance analysis"
+ },
+ "seo": {
+  "slug": "painel-e-analise-de-variacao-caso-bi",
+  "titulo": {
+   "pt": "Painel de vendas e análise de variação num caso de BI (aula grátis)",
+   "en": "Sales dashboard and variance analysis in a BI case (free lesson)"
+  },
+  "descricao": {
+   "pt": "Monte o painel da decisão e explique a variação da receita com volume, preço e mix, numa ponte que fecha. Caso prático de BI, grátis e do zero.",
+   "en": "Build the decision dashboard and explain the revenue change with volume, price and mix, in a bridge that closes. A practical BI case, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Com o modelo e as medidas prontos, falta o **painel** que a diretoria vai abrir e a **ponte** que explica por que a receita do segundo trimestre mudou.",
+    "en": "With the model and measures ready, what's left is the **dashboard** the board will open and the **bridge** that explains why second-quarter revenue changed."
+   },
+   "titulo": {
+    "pt": "Mostrar e explicar",
+    "en": "Show and explain"
+   }
+  },
+  {
+   "texto": {
+    "pt": "No 2º trimestre, a Mercúrio vendeu **12.000** unidades (eram 10.000), subiu o preço do livro (R$ 40 → 42) e do café (R$ 6 → 6,50), mas o mix mudou: proporcionalmente, **menos livros** (os caros) e **mais café**.",
+    "en": "In Q2, Mercúrio sold **12,000** units (up from 10,000), raised the price of books ($40 → 42) and coffee ($6 → 6.50), but the mix changed: proportionally, **fewer books** (the pricey ones) and **more coffee**."
+   },
+   "titulo": {
+    "pt": "O trimestre",
+    "en": "The quarter"
+   },
+   "bancada": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Rede Mercúrio: 2º trimestre",
+     "en": "Rede Mercúrio: Q2"
+    },
+    "colunas": [
+     {
+      "id": "prod",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "u25",
+      "pt": "Unid. 2025",
+      "en": "Units 2025",
+      "tipo": "num"
+     },
+     {
+      "id": "p25",
+      "pt": "Preço 2025",
+      "en": "Price 2025",
+      "tipo": "moeda"
+     },
+     {
+      "id": "u26",
+      "pt": "Unid. 2026",
+      "en": "Units 2026",
+      "tipo": "num"
+     },
+     {
+      "id": "p26",
+      "pt": "Preço 2026",
+      "en": "Price 2026",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Livros",
+       "en": "Books"
+      },
+      2000,
+      40,
+      1800,
+      42
+     ],
+     [
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      8000,
+      6,
+      10200,
+      6.5
+     ]
+    ]
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte o painel da Rede Mercúrio.",
+    "en": "Build Rede Mercúrio's dashboard."
+   },
+   "bancada": {
+    "tipo": "painel",
+    "titulo": {
+     "pt": "Rede Mercúrio · Onde investir",
+     "en": "Rede Mercúrio · Where to invest"
+    },
+    "vagas": [
+     {
+      "id": "k1",
+      "rot": {
+       "pt": "Topo · número 1",
+       "en": "Top · number 1"
+      },
+      "area": "kpi"
+     },
+     {
+      "id": "k2",
+      "rot": {
+       "pt": "Topo · número 2",
+       "en": "Top · number 2"
+      },
+      "area": "kpi"
+     },
+     {
+      "id": "k3",
+      "rot": {
+       "pt": "Topo · número 3",
+       "en": "Top · number 3"
+      },
+      "area": "kpi"
+     },
+     {
+      "id": "principal",
+      "rot": {
+       "pt": "Centro · tendência",
+       "en": "Middle · trend"
+      },
+      "area": "principal"
+     },
+     {
+      "id": "lado",
+      "rot": {
+       "pt": "Centro · comparação",
+       "en": "Middle · comparison"
+      },
+      "area": "lado"
+     },
+     {
+      "id": "detalhe",
+      "rot": {
+       "pt": "Embaixo · detalhe",
+       "en": "Bottom · detail"
+      },
+      "area": "detalhe"
+     }
+    ],
+    "opcoes": [
+     {
+      "id": "medidor",
+      "texto": {
+       "pt": "Medidor: Satisfação",
+       "en": "Gauge: Satisfaction"
+      },
+      "icone": "medidor",
+      "fb": {
+       "pt": "Um medidor ocupa muito espaço para um número só, e satisfação nem é pergunta deste painel.",
+       "en": "A gauge takes lots of space for a single number, and satisfaction isn't even this dashboard's question."
+      }
+     },
+     {
+      "id": "kpi_receita",
+      "texto": {
+       "pt": "Cartão: Receita do mês",
+       "en": "Card: Month revenue"
+      },
+      "icone": "cartao"
+     },
+     {
+      "id": "barras_loja",
+      "texto": {
+       "pt": "Barras: Receita por loja",
+       "en": "Bars: Revenue by store"
+      },
+      "icone": "barras"
+     },
+     {
+      "id": "tabela_prod",
+      "texto": {
+       "pt": "Tabela: Detalhe por produto",
+       "en": "Table: Detail by product"
+      },
+      "icone": "tabela"
+     },
+     {
+      "id": "kpi_yoy",
+      "texto": {
+       "pt": "Cartão: Crescimento YoY",
+       "en": "Card: YoY growth"
+      },
+      "icone": "cartao"
+     },
+     {
+      "id": "linha_mes",
+      "texto": {
+       "pt": "Linha: Receita por mês",
+       "en": "Line: Revenue by month"
+      },
+      "icone": "linha"
+     },
+     {
+      "id": "kpi_ticket",
+      "texto": {
+       "pt": "Cartão: Ticket médio",
+       "en": "Card: Average ticket"
+      },
+      "icone": "cartao"
+     }
+    ],
+    "solucao": {
+     "k1": [
+      "kpi_receita",
+      "kpi_yoy",
+      "kpi_ticket"
+     ],
+     "k2": [
+      "kpi_receita",
+      "kpi_yoy",
+      "kpi_ticket"
+     ],
+     "k3": [
+      "kpi_receita",
+      "kpi_yoy",
+      "kpi_ticket"
+     ],
+     "principal": "linha_mes",
+     "lado": "barras_loja",
+     "detalhe": "tabela_prod"
+    },
+    "ok": {
+     "pt": "Números no topo, tendência e comparação por loja no meio, detalhe embaixo.",
+     "en": "Numbers at the top, trend and per-store comparison in the middle, detail at the bottom."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Pirâmide invertida.",
+     "en": "Inverted pyramid."
+    },
+    {
+     "pt": "O medidor fica de fora.",
+     "en": "The gauge stays out."
+    },
+    {
+     "pt": "Demonstração: topo = **três cartões**; centro = **linha** e **barras por loja**; embaixo = **tabela**.",
+     "en": "Walkthrough: top = **three cards**; middle = **line** and **bars by store**; bottom = **table**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Painel da decisão montado.",
+    "en": "Decision dashboard built."
+   },
+   "id": "painel-e-variacao-do-caso.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Feche a ponte da receita do 2º trimestre: 128.000 → 141.900. Preço médio de 2025 = R$ 12,80; mix de 2025 = 20% livros, 80% café.",
+    "en": "Close the Q2 revenue bridge: 128,000 → 141,900. 2025 average price = $12.80; 2025 mix = 20% books, 80% coffee."
+   },
+   "bancada": {
+    "tipo": "ponte",
+    "inicio": {
+     "rot": {
+      "pt": "Receita T2 2025",
+      "en": "Revenue Q2 2025"
+     },
+     "v": 128000
+    },
+    "fim": {
+     "rot": {
+      "pt": "Receita T2 2026",
+      "en": "Revenue Q2 2026"
+     },
+     "v": 141900
+    },
+    "formato": "moeda",
+    "tol": 0.5,
+    "efeitos": [
+     {
+      "id": "vol",
+      "rot": {
+       "pt": "Efeito volume",
+       "en": "Volume effect"
+      },
+      "v": 25600,
+      "fb": {
+       "pt": "(12.000 − 10.000) × R$ 12,80.",
+       "en": "(12,000 − 10,000) × $12.80."
+      }
+     },
+     {
+      "id": "preco",
+      "rot": {
+       "pt": "Efeito preço",
+       "en": "Price effect"
+      },
+      "v": 8700,
+      "fb": {
+       "pt": "Livros: 2 × 1.800 = 3.600; café: 0,50 × 10.200 = 5.100.",
+       "en": "Books: 2 × 1,800 = 3,600; coffee: 0.50 × 10,200 = 5,100."
+      }
+     },
+     {
+      "id": "mix",
+      "rot": {
+       "pt": "Efeito mix",
+       "en": "Mix effect"
+      },
+      "v": -20400,
+      "fb": {
+       "pt": "Com o mix antigo, seriam 2.400 livros e 9.600 cafés. Foram 1.800 e 10.200: −600 × 40 + 600 × 6.",
+       "en": "At the old mix, it would be 2,400 books and 9,600 coffees. It was 1,800 and 10,200: −600 × 40 + 600 × 6."
+      }
+     }
+    ],
+    "ok": {
+     "pt": "128.000 + 25.600 + 8.700 − 20.400 = 141.900.",
+     "en": "128,000 + 25,600 + 8,700 − 20,400 = 141,900."
+    },
+    "titulo": {
+     "pt": "Ponte da receita da Rede Mercúrio",
+     "en": "Rede Mercúrio revenue bridge"
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Volume: unidades a mais × preço médio antigo.",
+     "en": "Volume: extra units × old average price."
+    },
+    {
+     "pt": "Mix: compare 2.400/9.600 com 1.800/10.200.",
+     "en": "Mix: compare 2,400/9,600 with 1,800/10,200."
+    },
+    {
+     "pt": "Demonstração: volume **25.600**, preço **8.700**, mix **−20.400**.",
+     "en": "Walkthrough: volume **25,600**, price **8,700**, mix **−20,400**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Volume puxou; o mix contra os livros comeu quase tudo.",
+    "en": "Volume drove it; the mix against books ate almost all of it."
+   },
+   "id": "painel-e-variacao-do-caso.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O que a ponte diz para a decisão da Mercúrio?",
+    "en": "What does the bridge say about Mercúrio's decision?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A rede atrai mais gente (volume), mas vende proporcionalmente menos livros: a decisão precisa olhar onde os livros caíram",
+      "en": "The network draws more people (volume), but sells proportionally fewer books: the decision must look at where books fell"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A pergunta seguinte é segmentar a queda dos livros.",
+      "en": "The next question is to segment the books drop."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Está tudo ótimo: a receita subiu",
+      "en": "Everything is great: revenue rose"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O mix de −20.400 é um sinal grande.",
+      "en": "The −20,400 mix is a big signal."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O aumento de preço foi o problema",
+      "en": "The price rise was the problem"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O preço somou +8.700.",
+      "en": "Price added +8,700."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual degrau é negativo e grande?",
+     "en": "Which step is negative and big?"
+    },
+    {
+     "pt": "O mix: menos livros.",
+     "en": "The mix: fewer books."
+    },
+    {
+     "pt": "Demonstração: **volume bom, mix ruim**: segmentar os livros.",
+     "en": "Walkthrough: **good volume, bad mix**: segment books."
+    }
+   ],
+   "explicacao": {
+    "pt": "A ponte aponta a próxima pergunta.",
+    "en": "The bridge points to the next question."
+   },
+   "id": "painel-e-variacao-do-caso.3"
+  }
+ ],
+ "diario": {
+  "pt": "Painel da decisão + ponte que fecha: **volume +25.600, preço +8.700, mix −20.400**. Próximo passo: segmentar os livros.",
+  "en": "Decision dashboard + closing bridge: **volume +25,600, price +8,700, mix −20,400**. Next step: segment books."
+ }
+}

@@ -1,5 +1,6 @@
-// Owl.bi · ponta a ponta: um navegador joga as 16 lições e os 4 desafios até o fim, com as respostas tiradas do próprio conteúdo
-// (árvore de métricas, chave, duplicatas, constelação estrela e medidas), e confere: as armadilhas são pegas (média de preços,
+// Owl.bi · ponta a ponta: um navegador joga as 48 lições, os 11 desafios e o projeto final até o fim, com as respostas tiradas do próprio conteúdo
+// (árvore de métricas, chave, duplicatas, constelação estrela, medidas, períodos, gráficos, painel, DAX, ponte, previsão e
+// segmentação), e confere: o projeto final reprova com erro num critério essencial e aprova depois de refeito, as armadilhas são pegas (média de preços,
 // duplicata errada, coluna repetida), errar faz a pergunta voltar, XP sobe, o céu libera em ordem e o telescópio vira,
 // caderno, coleção, revisão, diagnóstico e certificado abrem, métricas não saem em localhost e o console fica limpo.
 // Uso: node testes/jogo.mjs http://localhost:8765/   (servidor na raiz do repositório)
@@ -89,6 +90,39 @@ async function resolverBancada(ex) {
     }
     await area.getByRole('button', { name: /Conferir a ordem/ }).click();
     await esperar(1800);
+  } else if (d.tipo === 'grafico') {
+    await area.locator(`.gr-tipo[data-tipo="${d.certo}"]`).click();
+    await area.getByRole('button', { name: /Usar este gráfico/ }).click();
+  } else if (d.tipo === 'periodo') {
+    for (const [i, per] of d.periodos.entries()) {
+      if (d.periodos.length > 1) await area.locator('.pe-qual').nth(i).click();
+      for (const k of per.alvo) await area.locator(`.pe-mes[data-mes="${k}"]`).click();
+    }
+    await area.getByRole('button', { name: /Conferir os períodos/ }).click();
+  } else if (d.tipo === 'painel') {
+    const usados = new Set();
+    for (const v of d.vagas) {
+      const sol = d.solucao[v.id];
+      const op = (Array.isArray(sol) ? sol : [sol]).find(o => !usados.has(o));
+      usados.add(op);
+      await area.locator(`.pn-vaga[data-vaga="${v.id}"]`).click();
+      await area.locator('.pn-chip', { hasText: limpo(d.opcoes.find(o => o.id === op).texto) }).first().click();
+    }
+    await area.getByRole('button', { name: /Conferir o painel/ }).click();
+  } else if (d.tipo === 'dax') {
+    const i = d.candidatas.findIndex(c => JSON.stringify(c.m) === JSON.stringify(d.alvo));
+    await area.locator('.dx-formula input').nth(i).check();
+    await area.getByRole('button', { name: /Conferir a fórmula/ }).click();
+  } else if (d.tipo === 'ponte') {
+    const campos = area.locator('.pt-campo');
+    for (const [i, e] of d.efeitos.entries()) if (!e.dado) await campos.nth(i).fill(String(e.v).replace('.', ','));
+    await area.getByRole('button', { name: /Conferir a ponte/ }).click();
+  } else if (d.tipo === 'previsao') {
+    await area.locator(`.pv-metodo input[value="${d.certo}"]`).check();
+    await area.getByRole('button', { name: /Ficar com esta linha de base/ }).click();
+  } else if (d.tipo === 'segmentar') {
+    await area.locator(`[data-dim="${d.certa}"]`).click();
+    await area.getByRole('button', { name: /A causa está aqui/ }).click();
   } else if (d.tipo === 'classificar') {
     const fs_ = area.locator('.cl-item');
     for (let i = 0; i < d.itens.length; i++) await fs_.nth(i).locator(`input[value="${d.itens[i].certa}"]`).check();
@@ -160,7 +194,7 @@ async function jogar(id, { errarPrimeira = false } = {}) {
   await p.waitForSelector('.foco-btn');
   let errou = !errarPrimeira, viuRepetida = false, vezes = {};
   for (let g = 0; g < 120; g++) {
-    if (await p.locator('.fim-licao').count()) { await esperar(900); await print(`fim-${id}`); return { viuRepetida }; }
+    if (await p.locator('.fim-licao').count()) { await esperar(900); await print(`fim-${id}`); return { viuRepetida, refazer: await p.locator('.fim-refazer').count() > 0 }; }
     const t = (await btn().textContent()).trim();
     if (t === 'Entendi' || t === 'Continuar') { await btn().click(); await esperar(60); continue; }
     const exId = await p.locator('.exercicio').getAttribute('data-ex');
@@ -209,7 +243,7 @@ ok(await p.locator('.c-botao').nth(2).getAttribute('aria-pressed') === 'true', '
 ok(await p.locator('.tubo').evaluate(e => e.style.transform) !== tubo0, 'o telescópio não virou para o mundo escolhido');
 ok(/Modelo/.test(await p.locator('.carta').textContent()), 'a carta celeste não mostrou o Mundo 03');
 await p.locator('.c-botao').nth(11).click(); await esperar(200);
-ok(await p.locator('.carta-breve').count() === 1, 'o último mundo deveria estar "em breve"');
+ok(await p.locator('.carta-breve').count() === 0 && /Inteligência/.test(await p.locator('.carta').textContent()), 'o último mundo deveria estar jogável (sem "em breve")');
 await p.reload(); await p.waitForSelector('.bilhete');
 ok(await p.locator('.a-fechada').count() >= 4, 'as lições seguintes deveriam estar travadas');
 ok(await p.locator('.owl-carta-pouso .owl-vivo').count() === 1, 'a Owl não está pousada na estrela da próxima lição');
@@ -219,9 +253,22 @@ ok(!(await p.locator('.foco').count()), 'abriu uma lição travada pelo endereç
 
 await conferirArmadilhas();
 
-// 2. joga tudo
+// 2. joga tudo (o projeto final primeiro com um erro num critério essencial: tem de pedir para refazer)
+const PROJETO = IDS.find(id => DEF[id].tipo === 'projeto');
 for (const [k, id] of IDS.entries()) {
+  if (id === PROJETO) {
+    const r0 = await jogar(id, { errarPrimeira: true });
+    ok(r0.refazer, 'o projeto final aprovou mesmo com erro num critério essencial');
+    ok(await p.locator('.rubrica').count() === 1, 'a tela de refazer não mostrou a rubrica');
+    const st0 = await p.evaluate(() => JSON.parse(localStorage.getItem('owl-bi:v1')));
+    ok(!st0.licoes[id]?.concluida, 'o projeto reprovado ficou como concluído');
+    await p.goto(`${BASE}?lang=pt#/`); await p.waitForSelector('.bilhete'); // sai da tela de refazer (mesmo endereço não recarrega)
+  }
   const r = await jogar(id, { errarPrimeira: k === 0 });
+  if (id === PROJETO) {
+    ok(!r.refazer && /Projeto final aprovado/.test(await p.locator('.fim-licao').textContent()), 'o projeto final feito sem erro não aprovou');
+    ok(await p.locator('.rubrica').count() === 1, 'o fim do projeto não mostrou a rubrica');
+  }
   if (k === 0) ok(r.viuRepetida, 'a pergunta errada não voltou no fim da lição');
   if (r.travou) break;
   process.stdout.write(`  ✓ ${id}\n`);
@@ -259,7 +306,7 @@ const st2 = await p2.evaluate(() => JSON.parse(localStorage.getItem('owl-bi:v1')
 ok(MUNDOS[0].licoes.every(id => st2.licoes[id]?.concluida), 'o diagnóstico não liberou o Mundo 01');
 // inglês
 await p.goto(`${BASE}?lang=en#/`); await p.waitForSelector('.bilhete');
-ok(/Worlds? 01/.test(await p.locator('.bilhete').textContent()) && /Question/.test(await p.locator('.ceu').textContent()), 'a versão em inglês não traduziu o céu e o cartão');
+ok(/Worlds? 01|All 12 worlds/.test(await p.locator('.bilhete').textContent()) && /Question/.test(await p.locator('.ceu').textContent()), 'a versão em inglês não traduziu o céu e o cartão');
 
 ok(envios.length === 0, 'métricas foram enviadas em localhost');
 ok(erros.length === 0, 'erros no console:\n    ' + erros.join('\n    '));
