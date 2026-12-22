@@ -1,0 +1,336 @@
+{
+ "id": "desafio-a-historia-do-cafe",
+ "mundo": "10",
+ "tipo": "desafio",
+ "minutos": 8,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Desafio: a história do Café Órion",
+  "en": "Challenge: Café Órion's story"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "O Café Órion perdeu 10% dos clientes em setembro. Ache onde a queda se concentra.",
+    "en": "Café Órion lost 10% of its customers in September. Find where the drop concentrates."
+   },
+   "bancada": {
+    "tipo": "segmentar",
+    "formato": "num",
+    "total": {
+     "rot": {
+      "pt": "Clientes por dia no Café Órion, agosto → setembro",
+      "en": "Customers per day at Café Órion, August → September"
+     },
+     "antes": 600,
+     "depois": 540
+    },
+    "dims": [
+     {
+      "id": "loja",
+      "nome": {
+       "pt": "loja",
+       "en": "store"
+      },
+      "partes": [
+       {
+        "nome": "Norte",
+        "antes": 200,
+        "depois": 180
+       },
+       {
+        "nome": "Sul",
+        "antes": 200,
+        "depois": 180
+       },
+       {
+        "nome": "Centro",
+        "antes": 200,
+        "depois": 180
+       }
+      ],
+      "fb": {
+       "pt": "As três lojas caem 10%: espalhado.",
+       "en": "All three stores fall 10%: spread out."
+      }
+     },
+     {
+      "id": "turno",
+      "nome": {
+       "pt": "turno",
+       "en": "shift"
+      },
+      "partes": [
+       {
+        "nome": {
+         "pt": "Manhã",
+         "en": "Morning"
+        },
+        "antes": 300,
+        "depois": 244
+       },
+       {
+        "nome": {
+         "pt": "Tarde",
+         "en": "Afternoon"
+        },
+        "antes": 200,
+        "depois": 198
+       },
+       {
+        "nome": {
+         "pt": "Noite",
+         "en": "Evening"
+        },
+        "antes": 100,
+        "depois": 98
+       }
+      ],
+      "fb": {
+       "pt": "A manhã perdeu 56 dos 60 clientes: −19%. Setembro é quando as aulas da faculdade vizinha mudaram de horário.",
+       "en": "Mornings lost 56 of the 60 customers: −19%. September is when the nearby university's classes changed times."
+      }
+     },
+     {
+      "id": "produto",
+      "nome": {
+       "pt": "produto principal",
+       "en": "main product"
+      },
+      "partes": [
+       {
+        "nome": {
+         "pt": "Café",
+         "en": "Coffee"
+        },
+        "antes": 400,
+        "depois": 360
+       },
+       {
+        "nome": {
+         "pt": "Bolo",
+         "en": "Cake"
+        },
+        "antes": 200,
+        "depois": 180
+       }
+      ],
+      "fb": {
+       "pt": "Café e bolo caem 10% cada: espalhado.",
+       "en": "Coffee and cake fall 10% each: spread out."
+      }
+     }
+    ],
+    "certa": "turno"
+   },
+   "pistas": [
+    {
+     "pt": "Abra por loja, turno e produto.",
+     "en": "Break down by store, shift and product."
+    },
+    {
+     "pt": "Qual pedaço explica quase todo o −60?",
+     "en": "Which piece explains almost all of the −60?"
+    },
+    {
+     "pt": "Demonstração: **por turno**, a manhã cai 56 dos 60.",
+     "en": "Walkthrough: **by shift**, mornings fall 56 of the 60."
+    }
+   ],
+   "explicacao": {
+    "pt": "A queda é da manhã.",
+    "en": "The drop is in the mornings."
+   },
+   "id": "desafio-a-historia-do-cafe.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é a mensagem do relatório?",
+    "en": "What's the report's message?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Clientes caem 10% em setembro, quase tudo de manhã, quando as aulas da faculdade vizinha mudaram de horário",
+      "en": "Customers fall 10% in September, almost all in the morning, when the nearby university's classes changed times"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Fato, número e causa provável.",
+      "en": "Fact, number and likely cause."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Análise de clientes de setembro",
+      "en": "September customer analysis"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Rótulo, não mensagem.",
+      "en": "Label, not message."
+     }
+    },
+    {
+     "texto": {
+      "pt": "As três lojas estão com problema",
+      "en": "All three stores have a problem"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Por loja a queda é igual: a causa é o turno.",
+      "en": "By store the drop is even: the cause is the shift."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Mensagem = fato + número + causa.",
+     "en": "Message = fact + number + cause."
+    },
+    {
+     "pt": "Onde a queda se concentrou?",
+     "en": "Where did the drop concentrate?"
+    },
+    {
+     "pt": "Demonstração: **“Clientes caem 10%, quase tudo de manhã...”**.",
+     "en": "Walkthrough: **“Customers fall 10%, almost all in the morning...”**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mensagem pronta para o título.",
+    "en": "Message ready for the title."
+   },
+   "id": "desafio-a-historia-do-cafe.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "E a recomendação?",
+    "en": "And the recommendation?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Gerentes das três lojas testam um combo de café da manhã às 9h30 (novo intervalo das aulas) por 4 semanas; medir clientes da manhã",
+      "en": "Managers of all three stores test a breakfast combo at 9:30 (the new class break) for 4 weeks; measure morning customers"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O quê, quem, quando e métrica.",
+      "en": "What, who, when and metric."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Atrair mais clientes",
+      "en": "Attract more customers"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Vago.",
+      "en": "Vague."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Fechar de manhã",
+      "en": "Close in the mornings"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A manhã ainda é o maior turno (244 clientes).",
+      "en": "Mornings are still the biggest shift (244 customers)."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Ligue a ação à causa: o horário das aulas mudou.",
+     "en": "Link the action to the cause: class times changed."
+    },
+    {
+     "pt": "Tem dono, prazo e métrica?",
+     "en": "Does it have an owner, deadline and metric?"
+    },
+    {
+     "pt": "Demonstração: **combo às 9h30, gerentes, 4 semanas, clientes da manhã**.",
+     "en": "Walkthrough: **combo at 9:30, managers, 4 weeks, morning customers**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Recomendação ligada à causa.",
+    "en": "A recommendation tied to the cause."
+   },
+   "id": "desafio-a-historia-do-cafe.3"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a síntese executiva na ordem da pirâmide.",
+    "en": "Build the executive summary in pyramid order."
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "cartoes": [
+     {
+      "texto": {
+       "pt": "Clientes caem 10% em setembro, quase tudo de manhã",
+       "en": "Customers fall 10% in September, almost all in the morning"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Manhã −19% (−56 clientes); tarde e noite estáveis; mudança no horário das aulas",
+       "en": "Morning −19% (−56 customers); afternoon and evening stable; change in class times"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Testar combo às 9h30 nas três lojas por 4 semanas",
+       "en": "Test a 9:30 combo in all three stores for 4 weeks"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Risco: a causa é provável, não provada; o teste vai confirmar",
+       "en": "Risk: the cause is likely, not proven; the test will confirm it"
+      }
+     }
+    ],
+    "embaralho": [
+     1,
+     3,
+     0,
+     2
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Mensagem primeiro.",
+     "en": "Message first."
+    },
+    {
+     "pt": "Evidência, recomendação, risco.",
+     "en": "Evidence, recommendation, risk."
+    },
+    {
+     "pt": "Demonstração: **mensagem → evidência → recomendação → risco**.",
+     "en": "Walkthrough: **message → evidence → recommendation → risk**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mundo 10 completo: você conta a história que os dados contam.",
+    "en": "World 10 complete: you tell the story the data tells."
+   },
+   "quem": "otavio",
+   "id": "desafio-a-historia-do-cafe.4"
+  }
+ ],
+ "diario": {
+  "pt": "História com dados: **segmentar** até achar a causa, **mensagem** com número, **recomendação** acionável e **riscos** à vista.",
+  "en": "Data story: **segment** until you find the cause, a **message** with a number, an actionable **recommendation** and **risks** in view."
+ }
+}

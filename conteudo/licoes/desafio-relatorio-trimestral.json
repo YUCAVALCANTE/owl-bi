@@ -1,0 +1,296 @@
+{
+ "id": "desafio-relatorio-trimestral",
+ "mundo": "05",
+ "tipo": "desafio",
+ "minutos": 7,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Desafio: o relatório do trimestre",
+  "en": "Challenge: the quarterly report"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A diretoria do Café Órion pede o **2º trimestre de 2026** comparado com o período certo. Marque A e B.",
+    "en": "Café Órion's board asks for **Q2 2026** compared with the right period. Mark A and B."
+   },
+   "bancada": {
+    "tipo": "periodo",
+    "serie": {
+     "2025-01": 80,
+     "2025-02": 76,
+     "2025-03": 84,
+     "2025-04": 88,
+     "2025-05": 92,
+     "2025-06": 90,
+     "2025-07": 96,
+     "2025-08": 94,
+     "2025-09": 88,
+     "2025-10": 86,
+     "2025-11": 98,
+     "2025-12": 120,
+     "2026-01": 88,
+     "2026-02": 84,
+     "2026-03": 92,
+     "2026-04": 96,
+     "2026-05": 100,
+     "2026-06": 104,
+     "2026-07": 52
+    },
+    "parciais": [
+     "2026-07"
+    ],
+    "formato": "num",
+    "periodos": [
+     {
+      "id": "a",
+      "rot": {
+       "pt": "T2 2026",
+       "en": "Q2 2026"
+      },
+      "alvo": [
+       "2026-04",
+       "2026-05",
+       "2026-06"
+      ],
+      "fb": {
+       "pt": "O 2º trimestre vai de abril a junho.",
+       "en": "The 2nd quarter runs from April to June."
+      }
+     },
+     {
+      "id": "b",
+      "rot": {
+       "pt": "Comparação",
+       "en": "Comparison"
+      },
+      "alvo": [
+       "2025-04",
+       "2025-05",
+       "2025-06"
+      ],
+      "fb": {
+       "pt": "Trimestre contra o mesmo trimestre do ano anterior.",
+       "en": "Quarter against the same quarter last year."
+      }
+     }
+    ],
+    "ok": {
+     "pt": "T2 2026 = 300 contra T2 2025 = 270: +11,1%.",
+     "en": "Q2 2026 = 300 against Q2 2025 = 270: +11.1%."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Quais meses formam o 2º trimestre?",
+     "en": "Which months make up the 2nd quarter?"
+    },
+    {
+     "pt": "Abril, maio e junho. A comparação é o mesmo trimestre do ano anterior.",
+     "en": "April, May and June. The comparison is the same quarter last year."
+    },
+    {
+     "pt": "Demonstração: A = **abr, mai, jun/2026**; B = **abr, mai, jun/2025**.",
+     "en": "Walkthrough: A = **Apr, May, Jun 2026**; B = **Apr, May, Jun 2025**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Trimestre contra trimestre equivalente.",
+    "en": "Quarter against the equivalent quarter."
+   },
+   "id": "desafio-relatorio-trimestral.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual o crescimento do trimestre (300 contra 270), em %? Uma casa decimal.",
+    "en": "What's the quarter's growth (300 against 270), in %? One decimal place."
+   },
+   "valor": 11.1,
+   "tol": 0.1,
+   "erros": [],
+   "pistas": [
+    {
+     "pt": "300 ÷ 270 − 1.",
+     "en": "300 ÷ 270 − 1."
+    },
+    {
+     "pt": "300 ÷ 270 ≈ 1,111.",
+     "en": "300 ÷ 270 ≈ 1.111."
+    },
+    {
+     "pt": "Demonstração: **11,1%**.",
+     "en": "Walkthrough: **11.1%**."
+    }
+   ],
+   "explicacao": {
+    "pt": "+11,1% no trimestre.",
+    "en": "+11.1% for the quarter."
+   },
+   "unidade": "%",
+   "id": "desafio-relatorio-trimestral.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A Lia rascunhou comparações para o relatório. Quais são **justas** e quais **enganam**?",
+    "en": "Lia drafted comparisons for the report. Which are **fair** and which **mislead**?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "justa",
+      "texto": {
+       "pt": "Justa",
+       "en": "Fair"
+      }
+     },
+     {
+      "id": "engana",
+      "texto": {
+       "pt": "Engana",
+       "en": "Misleading"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Junho/2026 contra junho/2025",
+       "en": "June 2026 against June 2025"
+      },
+      "certa": "justa"
+     },
+     {
+      "texto": {
+       "pt": "Julho/2026 (até dia 15) contra julho/2025 inteiro",
+       "en": "July 2026 (to the 15th) against all of July 2025"
+      },
+      "certa": "engana",
+      "fb": {
+       "pt": "Quinze dias contra trinta e um.",
+       "en": "Fifteen days against thirty-one."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Janeiro/2026 contra dezembro/2025",
+       "en": "January 2026 against December 2025"
+      },
+      "certa": "engana",
+      "fb": {
+       "pt": "Sazonalidade: o Natal fica em dezembro.",
+       "en": "Seasonality: Christmas is in December."
+      }
+     },
+     {
+      "texto": {
+       "pt": "YTD até junho/2026 contra YTD até junho/2025",
+       "en": "YTD to June 2026 against YTD to June 2025"
+      },
+      "certa": "justa"
+     },
+     {
+      "texto": {
+       "pt": "2026 até junho contra 2025 inteiro",
+       "en": "2026 to June against all of 2025"
+      },
+      "certa": "engana",
+      "fb": {
+       "pt": "Seis meses contra doze.",
+       "en": "Six months against twelve."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Os dois lados têm a mesma duração e a mesma época do ano?",
+     "en": "Do both sides have the same length and the same time of year?"
+    },
+    {
+     "pt": "Desconfie de mês incompleto, de dezembro e de “ano inteiro”.",
+     "en": "Be wary of incomplete months, of December and of “whole year”."
+    },
+    {
+     "pt": "Demonstração: **justas** = jun contra jun, YTD contra YTD. **Enganam** = julho pela metade, janeiro contra dezembro, seis contra doze meses.",
+     "en": "Walkthrough: **fair** = Jun vs Jun, YTD vs YTD. **Misleading** = half July, January vs December, six vs twelve months."
+    }
+   ],
+   "explicacao": {
+    "pt": "Relatório revisado: só comparações equivalentes.",
+    "en": "Report reviewed: only equivalent comparisons."
+   },
+   "quem": "lia",
+   "id": "desafio-relatorio-trimestral.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual manchete vai para o relatório?",
+    "en": "Which headline goes in the report?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Receita do 2º trimestre cresce 11,1% contra o mesmo trimestre de 2025; julho ainda em andamento",
+      "en": "Q2 revenue grows 11.1% against the same quarter of 2025; July still in progress"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Período equivalente e aviso do mês parcial.",
+      "en": "Equivalent period and a warning about the partial month."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Receita de julho despenca 46%",
+      "en": "July revenue plunges 46%"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Mês incompleto contra mês cheio.",
+      "en": "An incomplete month against a full one."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Receita cresce 25% em junho",
+      "en": "Revenue grows 25% in June"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nenhuma comparação equivalente dá 25%.",
+      "en": "No equivalent comparison gives 25%."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A manchete usa um período equivalente?",
+     "en": "Does the headline use an equivalent period?"
+    },
+    {
+     "pt": "Ela avisa o que ainda não fechou?",
+     "en": "Does it flag what hasn't closed yet?"
+    },
+    {
+     "pt": "Demonstração: **T2 contra T2 (+11,1%)**, com julho marcado como em andamento.",
+     "en": "Walkthrough: **Q2 against Q2 (+11.1%)**, with July flagged as in progress."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mundo 05 completo: o tempo não engana mais você.",
+    "en": "World 05 complete: time can't fool you any more."
+   },
+   "quem": "otavio",
+   "id": "desafio-relatorio-trimestral.4"
+  }
+ ],
+ "diario": {
+  "pt": "Relatório de tempo: **período equivalente** (trimestre contra trimestre, YTD contra YTD) e aviso de mês parcial.",
+  "en": "Time report: **equivalent period** (quarter vs quarter, YTD vs YTD) and a partial-month warning."
+ }
+}

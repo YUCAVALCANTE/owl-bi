@@ -1,0 +1,455 @@
+{
+ "id": "a-tabela-calendario",
+ "mundo": "05",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "A tabela calendário",
+  "en": "The calendar table"
+ },
+ "seo": {
+  "slug": "tabela-calendario-power-bi",
+  "titulo": {
+   "pt": "Tabela calendário no Power BI: por que todo modelo precisa de uma (aula grátis)",
+   "en": "Calendar table in Power BI: why every model needs one (free lesson)"
+  },
+  "descricao": {
+   "pt": "Datas soltas na tabela de vendas pulam dias e quebram comparações. Aprenda a tabela calendário: um dia por linha, mês, trimestre e ano, ligada ao fato. Grátis.",
+   "en": "Loose dates in the sales table skip days and break comparisons. Learn the calendar table: one day per row, month, quarter and year, linked to the fact. Free."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Novo cliente no observatório: o **Café Órion** quer comparar meses e anos. Antes de qualquer conta, eu olho as datas da tabela de vendas: dia 3 e dia 4 não aparecem. O café fechou? Ou ninguém registrou?",
+    "en": "New client at the observatory: **Café Órion** wants to compare months and years. Before any maths, I look at the dates in the sales table: the 3rd and the 4th are missing. Was the café closed? Or did nobody record them?"
+   },
+   "titulo": {
+    "pt": "O tempo tem buracos",
+    "en": "Time has holes"
+   },
+   "bancada": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Vendas do Café Órion",
+     "en": "Café Órion sales"
+    },
+    "colunas": [
+     {
+      "id": "data",
+      "pt": "Data",
+      "en": "Date",
+      "tipo": "texto"
+     },
+     {
+      "id": "receita",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "01/01/2026",
+      410
+     ],
+     [
+      "02/01/2026",
+      380
+     ],
+     [
+      "05/01/2026",
+      395
+     ]
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "Por isso todo modelo ganha uma **tabela calendário**: uma linha para **cada dia**, sem pular nenhum, com as colunas que a gente usa para agrupar (mês, trimestre, ano, dia da semana). Ela é uma dimensão: liga na data do fato, 1 para N.",
+    "en": "That's why every model gets a **calendar table**: one row for **every day**, skipping none, with the columns we group by (month, quarter, year, weekday). It's a dimension: it links to the fact's date, one to many."
+   },
+   "titulo": {
+    "pt": "Um dia por linha",
+    "en": "One day per row"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Tabela calendário",
+     "en": "Calendar table"
+    },
+    "def": {
+     "pt": "Dimensão com um dia por linha, contínua, com mês, trimestre e ano. As funções de tempo precisam dela.",
+     "en": "A dimension with one day per row, continuous, with month, quarter and year. Time functions need it."
+    }
+   },
+   "bancada": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Calendário (começo)",
+     "en": "Calendar (start)"
+    },
+    "colunas": [
+     {
+      "id": "data",
+      "pt": "Data",
+      "en": "Date",
+      "tipo": "texto"
+     },
+     {
+      "id": "dia",
+      "pt": "Dia da semana",
+      "en": "Weekday",
+      "tipo": "texto"
+     },
+     {
+      "id": "mes",
+      "pt": "Mês",
+      "en": "Month",
+      "tipo": "texto"
+     },
+     {
+      "id": "tri",
+      "pt": "Trimestre",
+      "en": "Quarter",
+      "tipo": "texto"
+     },
+     {
+      "id": "ano",
+      "pt": "Ano",
+      "en": "Year",
+      "tipo": "ano"
+     }
+    ],
+    "linhas": [
+     [
+      "01/01/2026",
+      {
+       "pt": "qui",
+       "en": "Thu"
+      },
+      {
+       "pt": "jan",
+       "en": "Jan"
+      },
+      "T1",
+      2026
+     ],
+     [
+      "02/01/2026",
+      {
+       "pt": "sex",
+       "en": "Fri"
+      },
+      {
+       "pt": "jan",
+       "en": "Jan"
+      },
+      "T1",
+      2026
+     ],
+     [
+      "03/01/2026",
+      {
+       "pt": "sáb",
+       "en": "Sat"
+      },
+      {
+       "pt": "jan",
+       "en": "Jan"
+      },
+      "T1",
+      2026
+     ],
+     [
+      "04/01/2026",
+      {
+       "pt": "dom",
+       "en": "Sun"
+      },
+      {
+       "pt": "jan",
+       "en": "Jan"
+      },
+      "T1",
+      2026
+     ]
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "Então os dias sem venda continuam existindo no calendário, só com receita em branco?",
+    "en": "So the days without sales still exist in the calendar, just with blank revenue?"
+   },
+   "quem": "lia"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Por que não usar as datas da própria tabela de vendas para agrupar por mês?",
+    "en": "Why not use the dates from the sales table itself to group by month?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Porque ela só tem os dias em que houve venda: os buracos somem e as funções de tempo precisam de datas contínuas",
+      "en": "Because it only has the days with sales: the gaps vanish and time functions need continuous dates"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Isso: o calendário é contínuo e o fato aponta para ele.",
+      "en": "Right: the calendar is continuous and the fact points to it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque datas de vendas costumam estar erradas",
+      "en": "Because sales dates are usually wrong"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "As datas podem estar certas; o problema é que faltam dias.",
+      "en": "The dates can be right; the problem is the missing days."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque a tabela de vendas é grande demais",
+      "en": "Because the sales table is too big"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Tamanho não é o problema: os buracos são.",
+      "en": "Size isn't the problem: the gaps are."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que acontece com o dia 3, que não teve venda?",
+     "en": "What happens to the 3rd, which had no sales?"
+    },
+    {
+     "pt": "Uma função como “acumulado no ano” precisa andar dia a dia.",
+     "en": "A function like “year to date” needs to walk day by day."
+    },
+    {
+     "pt": "Demonstração: a tabela de vendas pula do dia 2 para o 5. O **calendário** tem os dias 3 e 4, e as funções de tempo andam por ele.",
+     "en": "Walkthrough: the sales table jumps from the 2nd to the 5th. The **calendar** has the 3rd and 4th, and time functions walk through it."
+    }
+   ],
+   "explicacao": {
+    "pt": "Calendário contínuo, ligado ao fato pela data: é a base de toda comparação no tempo.",
+    "en": "A continuous calendar, linked to the fact by date: the basis of every comparison over time."
+   },
+   "id": "a-tabela-calendario.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Um calendário completo para o ano de **2026** tem quantas linhas?",
+    "en": "A complete calendar for the year **2026** has how many rows?"
+   },
+   "valor": 365,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 366,
+     "fb": {
+      "pt": "2026 não é bissexto (2028 é).",
+      "en": "2026 isn't a leap year (2028 is)."
+     }
+    },
+    {
+     "valor": 12,
+     "fb": {
+      "pt": "Isso seria uma linha por mês. O calendário tem uma linha por dia.",
+      "en": "That would be one row per month. The calendar has one row per day."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Uma linha por dia.",
+     "en": "One row per day."
+    },
+    {
+     "pt": "2026 é bissexto? (Bissexto é divisível por 4.)",
+     "en": "Is 2026 a leap year? (Leap years divide by 4.)"
+    },
+    {
+     "pt": "Demonstração: 2026 não é bissexto, então são **365** dias, **365** linhas.",
+     "en": "Walkthrough: 2026 isn't a leap year, so it has **365** days, **365** rows."
+    }
+   ],
+   "explicacao": {
+    "pt": "365 linhas, mesmo nos dias em que o café ficou fechado.",
+    "en": "365 rows, even on days the café was closed."
+   },
+   "unidade": {
+    "pt": "linhas",
+    "en": "rows"
+   },
+   "id": "a-tabela-calendario.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Separe as colunas: quais moram no **Calendário** e quais moram em **Vendas**?",
+    "en": "Sort the columns: which ones live in the **Calendar** and which in **Sales**?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "cal",
+      "texto": {
+       "pt": "Calendário (dimensão)",
+       "en": "Calendar (dimension)"
+      }
+     },
+     {
+      "id": "venda",
+      "texto": {
+       "pt": "Vendas (fato)",
+       "en": "Sales (fact)"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Trimestre",
+       "en": "Quarter"
+      },
+      "certa": "cal"
+     },
+     {
+      "texto": {
+       "pt": "Dia da semana",
+       "en": "Weekday"
+      },
+      "certa": "cal"
+     },
+     {
+      "texto": {
+       "pt": "Receita",
+       "en": "Revenue"
+      },
+      "certa": "venda",
+      "fb": {
+       "pt": "Receita é um número que se soma: mora no fato.",
+       "en": "Revenue is a number you add up: it lives in the fact."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Nome do mês",
+       "en": "Month name"
+      },
+      "certa": "cal"
+     },
+     {
+      "texto": {
+       "pt": "Unidades vendidas",
+       "en": "Units sold"
+      },
+      "certa": "venda",
+      "fb": {
+       "pt": "Quantidade é medida do acontecimento: fato.",
+       "en": "Quantity measures the event: fact."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que descreve o dia? O que mede a venda?",
+     "en": "What describes the day? What measures the sale?"
+    },
+    {
+     "pt": "Trimestre, mês e dia da semana são jeitos de agrupar datas.",
+     "en": "Quarter, month and weekday are ways of grouping dates."
+    },
+    {
+     "pt": "Demonstração: **trimestre, dia da semana e mês** no Calendário; **receita e unidades** em Vendas.",
+     "en": "Walkthrough: **quarter, weekday and month** in the Calendar; **revenue and units** in Sales."
+    }
+   ],
+   "explicacao": {
+    "pt": "O calendário descreve o tempo; o fato guarda os números.",
+    "en": "The calendar describes time; the fact holds the numbers."
+   },
+   "id": "a-tabela-calendario.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Depois de criar o calendário, o que falta para as funções de tempo funcionarem?",
+    "en": "After creating the calendar, what's still needed for time functions to work?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Ligar a data dele à data de Vendas (1 para N) e marcá-lo como tabela de datas",
+      "en": "Link its date to the Sales date (one to many) and mark it as the date table"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Com a relação e a marcação, o filtro de mês desce do calendário para as vendas.",
+      "en": "With the relationship and the marking, the month filter flows from the calendar to sales."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Apagar a coluna de data de Vendas",
+      "en": "Delete the date column from Sales"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem a data no fato, não tem como ligar as duas tabelas.",
+      "en": "Without the date in the fact, there's no way to link the two tables."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Copiar todas as vendas para dentro do calendário",
+      "en": "Copy every sale into the calendar"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso seria a tabela gigante achatada do Mundo 03.",
+      "en": "That would be the flattened giant table from World 03."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Lembra do esquema estrela?",
+     "en": "Remember the star schema?"
+    },
+    {
+     "pt": "Dimensão e fato se ligam por uma chave.",
+     "en": "Dimension and fact link through a key."
+    },
+    {
+     "pt": "Demonstração: Calendário[Data] **1 → N** Vendas[Data], e o calendário marcado como **tabela de datas**.",
+     "en": "Walkthrough: Calendar[Date] **1 → N** Sales[Date], and the calendar marked as the **date table**."
+    }
+   ],
+   "explicacao": {
+    "pt": "O calendário é só mais uma ponta da estrela.",
+    "en": "The calendar is just one more point of the star."
+   },
+   "id": "a-tabela-calendario.4"
+  }
+ ],
+ "diario": {
+  "pt": "**Tabela calendário**: um dia por linha, contínua, ligada à data do fato (1 → N) e marcada como tabela de datas.",
+  "en": "**Calendar table**: one day per row, continuous, linked to the fact's date (1 → N) and marked as the date table."
+ }
+}

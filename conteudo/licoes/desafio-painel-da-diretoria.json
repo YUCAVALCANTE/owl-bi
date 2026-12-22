@@ -1,0 +1,339 @@
+{
+ "id": "desafio-painel-da-diretoria",
+ "mundo": "06",
+ "tipo": "desafio",
+ "minutos": 7,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Desafio: o painel da diretoria",
+  "en": "Challenge: the board's dashboard"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "A diretoria do Café Órion vai decidir **onde abrir a próxima loja**. Monte o painel; cuidado: alguns visuais não deveriam entrar.",
+    "en": "Café Órion's board will decide **where to open the next store**. Build the dashboard; careful: some visuals shouldn't go in."
+   },
+   "bancada": {
+    "tipo": "painel",
+    "titulo": {
+     "pt": "Café Órion · Onde abrir a próxima loja",
+     "en": "Café Órion · Where to open the next store"
+    },
+    "vagas": [
+     {
+      "id": "k1",
+      "rot": {
+       "pt": "Topo · número 1",
+       "en": "Top · number 1"
+      },
+      "area": "kpi"
+     },
+     {
+      "id": "k2",
+      "rot": {
+       "pt": "Topo · número 2",
+       "en": "Top · number 2"
+      },
+      "area": "kpi"
+     },
+     {
+      "id": "k3",
+      "rot": {
+       "pt": "Topo · número 3",
+       "en": "Top · number 3"
+      },
+      "area": "kpi"
+     },
+     {
+      "id": "principal",
+      "rot": {
+       "pt": "Centro · tendência",
+       "en": "Middle · trend"
+      },
+      "area": "principal"
+     },
+     {
+      "id": "lado",
+      "rot": {
+       "pt": "Centro · comparação",
+       "en": "Middle · comparison"
+      },
+      "area": "lado"
+     },
+     {
+      "id": "detalhe",
+      "rot": {
+       "pt": "Embaixo · detalhe",
+       "en": "Bottom · detail"
+      },
+      "area": "detalhe"
+     }
+    ],
+    "opcoes": [
+     {
+      "id": "rosca3d",
+      "texto": {
+       "pt": "Rosca 3D: Receita por loja",
+       "en": "3D donut: Revenue by store"
+      },
+      "icone": "rosca3d",
+      "fb": {
+       "pt": "Rosca 3D distorce as fatias (a da frente parece maior). Para comparar lojas, barras.",
+       "en": "A 3D donut distorts the slices (the front one looks bigger). To compare stores, bars."
+      }
+     },
+     {
+      "id": "kpi_receita",
+      "texto": {
+       "pt": "Cartão: Receita do mês",
+       "en": "Card: Month revenue"
+      },
+      "icone": "cartao"
+     },
+     {
+      "id": "tabela_prod",
+      "texto": {
+       "pt": "Tabela: Detalhe por produto",
+       "en": "Table: Detail by product"
+      },
+      "icone": "tabela"
+     },
+     {
+      "id": "medidor",
+      "texto": {
+       "pt": "Medidor: Satisfação",
+       "en": "Gauge: Satisfaction"
+      },
+      "icone": "medidor",
+      "fb": {
+       "pt": "Um medidor ocupa muito espaço para um número só, e satisfação nem é pergunta deste painel.",
+       "en": "A gauge takes lots of space for a single number, and satisfaction isn't even this dashboard's question."
+      }
+     },
+     {
+      "id": "kpi_yoy",
+      "texto": {
+       "pt": "Cartão: Crescimento YoY",
+       "en": "Card: YoY growth"
+      },
+      "icone": "cartao"
+     },
+     {
+      "id": "linha_mes",
+      "texto": {
+       "pt": "Linha: Receita por mês",
+       "en": "Line: Revenue by month"
+      },
+      "icone": "linha"
+     },
+     {
+      "id": "barras_loja",
+      "texto": {
+       "pt": "Barras: Receita por loja",
+       "en": "Bars: Revenue by store"
+      },
+      "icone": "barras"
+     },
+     {
+      "id": "kpi_ticket",
+      "texto": {
+       "pt": "Cartão: Ticket médio",
+       "en": "Card: Average ticket"
+      },
+      "icone": "cartao"
+     }
+    ],
+    "solucao": {
+     "k1": [
+      "kpi_receita",
+      "kpi_yoy",
+      "kpi_ticket"
+     ],
+     "k2": [
+      "kpi_receita",
+      "kpi_yoy",
+      "kpi_ticket"
+     ],
+     "k3": [
+      "kpi_receita",
+      "kpi_yoy",
+      "kpi_ticket"
+     ],
+     "principal": "linha_mes",
+     "lado": "barras_loja",
+     "detalhe": "tabela_prod"
+    },
+    "ok": {
+     "pt": "Sem rosca 3D, sem medidor: cada visual responde à pergunta da diretoria.",
+     "en": "No 3D donut, no gauge: every visual answers the board's question."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Cada visual responde à pergunta da diretoria?",
+     "en": "Does each visual answer the board's question?"
+    },
+    {
+     "pt": "Rosca 3D distorce; o medidor é de outra pergunta.",
+     "en": "The 3D donut distorts; the gauge belongs to another question."
+    },
+    {
+     "pt": "Demonstração: topo = **três cartões**; centro = **linha** e **barras por loja**; embaixo = **tabela**. Rosca 3D e medidor ficam de fora.",
+     "en": "Walkthrough: top = **three cards**; middle = **line** and **bars by store**; bottom = **table**. The 3D donut and gauge stay out."
+    }
+   ],
+   "explicacao": {
+    "pt": "Um painel que responde a uma decisão.",
+    "en": "A dashboard that answers a decision."
+   },
+   "id": "desafio-painel-da-diretoria.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Para o visual do centro, a pergunta é **“qual loja cresce mais rápido?”** (receita de junho por loja). Que gráfico?",
+    "en": "For the middle visual, the question is **“which store grows fastest?”** (June revenue by store). Which chart?"
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "titulo": {
+     "pt": "Receita por loja em junho (R$ mil)",
+     "en": "Revenue by store in June ($ thousand)"
+    },
+    "pontos": [
+     {
+      "rot": "Norte",
+      "v": 32
+     },
+     {
+      "rot": "Sul",
+      "v": 24
+     },
+     {
+      "rot": "Centro",
+      "v": 21
+     },
+     {
+      "rot": "Praia",
+      "v": 15
+     },
+     {
+      "rot": "Serra",
+      "v": 12
+     }
+    ],
+    "escolher": [
+     "pizza",
+     "barras",
+     "cartao",
+     "linha"
+    ],
+    "certo": "barras",
+    "fb": {
+     "barras": {
+      "pt": "Barras lado a lado: o olho compara comprimentos com precisão.",
+      "en": "Bars side by side: the eye compares lengths precisely."
+     },
+     "linha": {
+      "pt": "Linha liga pontos em sequência, como meses. Lojas não têm ordem no tempo.",
+      "en": "A line joins points in sequence, like months. Stores have no order in time."
+     },
+     "pizza": {
+      "pt": "Com cinco fatias parecidas, ninguém sabe dizer se o Centro vende mais que o Sul.",
+      "en": "With five similar slices, nobody can tell whether Centro sells more than Sul."
+     },
+     "cartao": {
+      "pt": "O cartão mostraria um número só, sem comparar as lojas.",
+      "en": "A card would show a single number, with no store comparison."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "É uma comparação entre lojas.",
+     "en": "It's a comparison between stores."
+    },
+    {
+     "pt": "Comprimentos lado a lado.",
+     "en": "Lengths side by side."
+    },
+    {
+     "pt": "Demonstração: **barras**, em ordem.",
+     "en": "Walkthrough: **bars**, sorted."
+    }
+   ],
+   "explicacao": {
+    "pt": "Barras ordenadas: a líder aparece primeiro.",
+    "en": "Sorted bars: the leader shows first."
+   },
+   "id": "desafio-painel-da-diretoria.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O painel vai para a intranet. Qual texto alternativo vai no gráfico de barras?",
+    "en": "The dashboard goes on the intranet. Which alt text goes on the bar chart?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Receita de junho por loja: Norte lidera (R$ 32 mil), seguida de Sul (24) e Centro (21); Praia e Serra ficam abaixo de 15",
+      "en": "June revenue by store: Norte leads ($32 thousand), followed by Sul (24) and Centro (21); Praia and Serra are below 15"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Assunto, período e conclusão, com os números que importam.",
+      "en": "Subject, period and conclusion, with the numbers that matter."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Barras azuis e uma dourada",
+      "en": "Blue bars and one gold one"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Aparência, não informação.",
+      "en": "Look, not information."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Veja o gráfico",
+      "en": "See the chart"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Justamente o que a pessoa não consegue fazer.",
+      "en": "Exactly what the person can't do."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que você diria ao telefone?",
+     "en": "What would you say on the phone?"
+    },
+    {
+     "pt": "Assunto, período e conclusão.",
+     "en": "Subject, period and conclusion."
+    },
+    {
+     "pt": "Demonstração: “Receita de junho por loja: **Norte lidera...**”.",
+     "en": "Walkthrough: “June revenue by store: **Norte leads...**”."
+    }
+   ],
+   "explicacao": {
+    "pt": "Painel pronto para todo mundo da diretoria.",
+    "en": "Dashboard ready for everyone on the board."
+   },
+   "id": "desafio-painel-da-diretoria.3"
+  }
+ ],
+ "diario": {
+  "pt": "Painel de decisão: pirâmide invertida, gráfico pela pergunta, nada de 3D, e texto alternativo com a conclusão.",
+  "en": "Decision dashboard: inverted pyramid, chart from the question, no 3D, and alt text with the conclusion."
+ }
+}

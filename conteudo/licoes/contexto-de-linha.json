@@ -1,0 +1,497 @@
+{
+ "id": "contexto-de-linha",
+ "mundo": "07",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Contexto de linha e colunas calculadas",
+  "en": "Row context and calculated columns"
+ },
+ "seo": {
+  "slug": "dax-contexto-de-linha-coluna-calculada",
+  "titulo": {
+   "pt": "DAX: contexto de linha e coluna calculada (aula grátis)",
+   "en": "DAX: row context and calculated columns (free lesson)"
+  },
+  "descricao": {
+   "pt": "Uma coluna calculada faz a conta linha por linha. Entenda o contexto de linha do DAX num laboratório que mostra a coluna nova em cada linha, grátis e do zero.",
+   "en": "A calculated column does the maths row by row. Understand DAX row context in a lab that shows the new column on every row, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Bem-vinda ao **laboratório DAX** do observatório. DAX é a linguagem das medidas no Power BI. A tabela de vendas tem unidades e preço, mas não tem receita. Uma **coluna calculada** resolve: ela faz a conta **em cada linha**, olhando só os valores daquela linha.",
+    "en": "Welcome to the observatory's **DAX lab**. DAX is the measure language in Power BI. The sales table has units and price, but no revenue. A **calculated column** solves it: it does the maths **on each row**, looking only at that row's values."
+   },
+   "titulo": {
+    "pt": "Uma conta por linha",
+    "en": "One calculation per row"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Contexto de linha",
+     "en": "Row context"
+    },
+    "def": {
+     "pt": "Quando o DAX calcula “nesta linha”: cada coluna devolve o valor da linha atual.",
+     "en": "When DAX calculates “on this row”: each column returns the current row's value."
+    }
+   },
+   "formula": {
+    "pt": "Receita = Vendas[Unidades] * Vendas[Preço]",
+    "en": "Revenue = Sales[Units] * Sales[Price]"
+   },
+   "bancada": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Vendas",
+     "en": "Sales"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "prod",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "Norte",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      10,
+      5
+     ],
+     [
+      "Norte",
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      4,
+      12
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      6,
+      5
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      8,
+      12
+     ],
+     [
+      "Centro",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      12,
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "A diferença para a medida: a coluna calculada é feita **uma vez**, quando os dados carregam, e fica guardada na tabela. A medida é calculada **na hora**, para cada filtro do painel.",
+    "en": "The difference from a measure: a calculated column is computed **once**, when the data loads, and is stored in the table. A measure is calculated **on the fly**, for each dashboard filter."
+   },
+   "titulo": {
+    "pt": "Guardada contra na hora",
+    "en": "Stored versus on the fly"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Crie a coluna **Receita** em Vendas: escolha a fórmula e veja o resultado em cada linha.",
+    "en": "Create the **Revenue** column in Sales: choose the formula and see the result on each row."
+   },
+   "bancada": {
+    "tipo": "dax",
+    "tabela": {
+     "pt": "Vendas",
+     "en": "Sales"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "prod",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "Norte",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      10,
+      5
+     ],
+     [
+      "Norte",
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      4,
+      12
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      6,
+      5
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      8,
+      12
+     ],
+     [
+      "Centro",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      12,
+      5
+     ]
+    ],
+    "por": "loja",
+    "nome": {
+     "pt": "Receita",
+     "en": "Revenue"
+    },
+    "alvo": {
+     "mul": [
+      {
+       "col": "un"
+      },
+      {
+       "col": "preco"
+      }
+     ]
+    },
+    "fixas": [],
+    "candidatas": [
+     {
+      "texto": {
+       "pt": "Vendas[Unidades] + Vendas[Preço]",
+       "en": "Sales[Units] + Sales[Price]"
+      },
+      "m": {
+       "soma": [
+        {
+         "col": "un"
+        },
+        {
+         "col": "preco"
+        }
+       ]
+      },
+      "fb": {
+       "pt": "Somar unidades com preço mistura coisas diferentes: 10 + 5 = 15 não é receita.",
+       "en": "Adding units to price mixes different things: 10 + 5 = 15 isn't revenue."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Vendas[Unidades] * Vendas[Preço]",
+       "en": "Sales[Units] * Sales[Price]"
+      },
+      "m": {
+       "mul": [
+        {
+         "col": "un"
+        },
+        {
+         "col": "preco"
+        }
+       ]
+      },
+      "fb": {
+       "pt": "Unidades × preço em cada linha: 50, 48, 30, 96 e 60.",
+       "en": "Units × price on each row: 50, 48, 30, 96 and 60."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Vendas[Preço]",
+       "en": "Sales[Price]"
+      },
+      "m": {
+       "col": "preco"
+      },
+      "fb": {
+       "pt": "Só o preço: falta multiplicar pelas unidades.",
+       "en": "Price only: it still needs multiplying by units."
+      }
+     }
+    ],
+    "modo": "coluna",
+    "formato": "moeda"
+   },
+   "pistas": [
+    {
+     "pt": "Receita de uma linha = ?",
+     "en": "Revenue of one row = ?"
+    },
+    {
+     "pt": "Quantas unidades, a quanto cada uma.",
+     "en": "How many units, at how much each."
+    },
+    {
+     "pt": "Demonstração: **Vendas[Unidades] * Vendas[Preço]**: na primeira linha, 10 × 5 = 50.",
+     "en": "Walkthrough: **Sales[Units] * Sales[Price]**: on the first row, 10 × 5 = 50."
+    }
+   ],
+   "explicacao": {
+    "pt": "A coluna calculada usa o contexto de linha: cada linha faz a própria conta.",
+    "en": "The calculated column uses row context: each row does its own maths."
+   },
+   "id": "contexto-de-linha.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Somando a nova coluna, qual a **receita total** das cinco linhas?",
+    "en": "Adding up the new column, what's the **total revenue** of the five rows?"
+   },
+   "valor": 284,
+   "tol": 0,
+   "erros": [],
+   "pistas": [
+    {
+     "pt": "Some 50 + 48 + 30 + 96 + 60.",
+     "en": "Add 50 + 48 + 30 + 96 + 60."
+    },
+    {
+     "pt": "50 + 48 = 98; 30 + 96 = 126.",
+     "en": "50 + 48 = 98; 30 + 96 = 126."
+    },
+    {
+     "pt": "Demonstração: 98 + 126 + 60 = **284**.",
+     "en": "Walkthrough: 98 + 126 + 60 = **284**."
+    }
+   ],
+   "explicacao": {
+    "pt": "R$ 284 no total.",
+    "en": "$284 in total."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Vendas",
+     "en": "Sales"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "prod",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "Norte",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      10,
+      5
+     ],
+     [
+      "Norte",
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      4,
+      12
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      6,
+      5
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      8,
+      12
+     ],
+     [
+      "Centro",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      12,
+      5
+     ]
+    ]
+   },
+   "id": "contexto-de-linha.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Se o painel filtrar só a loja **Sul**, o que acontece com a coluna calculada Receita?",
+    "en": "If the dashboard filters only the **Sul** store, what happens to the calculated column Revenue?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Nada: os valores já estão guardados em cada linha; o filtro só escolhe quais linhas entram na soma",
+      "en": "Nothing: the values are already stored on each row; the filter only picks which rows go into the sum"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A coluna não se recalcula; quem responde ao filtro é a medida que soma a coluna.",
+      "en": "The column doesn't recalculate; what responds to the filter is the measure that sums the column."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Ela é recalculada só para o Sul",
+      "en": "It gets recalculated just for Sul"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Colunas calculadas não se recalculam por filtro.",
+      "en": "Calculated columns don't recalculate per filter."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Ela some",
+      "en": "It disappears"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "As linhas continuam lá; o filtro só esconde as outras lojas do cálculo.",
+      "en": "The rows are still there; the filter just hides the other stores from the calculation."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quando a coluna é calculada?",
+     "en": "When is the column calculated?"
+    },
+    {
+     "pt": "Uma vez, ao carregar os dados.",
+     "en": "Once, when the data loads."
+    },
+    {
+     "pt": "Demonstração: a coluna fica **guardada**; a **medida** SOMA(Receita) é que muda com o filtro: 30 + 96 = 126 no Sul.",
+     "en": "Walkthrough: the column is **stored**; the **measure** SUM(Revenue) is what changes with the filter: 30 + 96 = 126 in Sul."
+    }
+   ],
+   "explicacao": {
+    "pt": "Coluna: linha a linha, guardada. Medida: na hora, por filtro.",
+    "en": "Column: row by row, stored. Measure: on the fly, per filter."
+   },
+   "id": "contexto-de-linha.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Contexto de linha**: a coluna calculada faz a conta em cada linha e fica guardada. A medida responde ao filtro.",
+  "en": "**Row context**: a calculated column does the maths on each row and is stored. A measure responds to the filter."
+ }
+}

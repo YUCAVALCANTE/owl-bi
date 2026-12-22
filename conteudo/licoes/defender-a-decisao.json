@@ -1,0 +1,318 @@
+{
+ "id": "defender-a-decisao",
+ "mundo": "12",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Defender a decisão para a diretoria",
+  "en": "Defending the decision to the board"
+ },
+ "seo": {
+  "slug": "apresentar-analise-de-dados-para-diretoria",
+  "titulo": {
+   "pt": "Como defender uma decisão com dados para a diretoria (aula grátis)",
+   "en": "How to defend a data-driven decision to the board (free lesson)"
+  },
+  "descricao": {
+   "pt": "Da causa à recomendação: segmente a queda, escolha a ação, antecipe as objeções e escreva a nota executiva. O fechamento do caso de BI, grátis.",
+   "en": "From cause to recommendation: segment the drop, choose the action, anticipate objections and write the executive note. The BI case's finale, free."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Hora de responder ao Sr. Otávio: **loja nova ou reforma da Serra?** Primeiro, achar onde os livros caíram. Depois, a recomendação, com evidência e riscos.",
+    "en": "Time to answer Mr Otávio: **new store or refurbishing Serra?** First, find where books fell. Then, the recommendation, with evidence and risks."
+   },
+   "titulo": {
+    "pt": "A reunião",
+    "en": "The meeting"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Uma diretoria sempre faz **objeções**. Eu me preparo para as três mais comuns: “e se for passageiro?”, “quanto custa?” e “como vamos saber se deu certo?”.",
+    "en": "A board always raises **objections**. I prepare for the three most common: “what if it's temporary?”, “how much does it cost?” and “how will we know it worked?”."
+   },
+   "titulo": {
+    "pt": "As objeções",
+    "en": "The objections"
+   },
+   "quem": "otavio"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Abra a queda dos livros e ache onde ela se concentra.",
+    "en": "Break down the books drop and find where it concentrates."
+   },
+   "bancada": {
+    "tipo": "segmentar",
+    "formato": "num",
+    "total": {
+     "rot": {
+      "pt": "Livros vendidos na Rede Mercúrio, T2 2025 → T2 2026",
+      "en": "Books sold at Rede Mercúrio, Q2 2025 → Q2 2026"
+     },
+     "antes": 2000,
+     "depois": 1800
+    },
+    "dims": [
+     {
+      "id": "loja",
+      "nome": {
+       "pt": "loja",
+       "en": "store"
+      },
+      "partes": [
+       {
+        "nome": "Centro",
+        "antes": 800,
+        "depois": 790
+       },
+       {
+        "nome": "Porto",
+        "antes": 700,
+        "depois": 690
+       },
+       {
+        "nome": "Serra",
+        "antes": 500,
+        "depois": 320
+       }
+      ],
+      "fb": {
+       "pt": "A Serra perdeu 180 dos 200 livros: −36%. As outras lojas ficaram estáveis.",
+       "en": "Serra lost 180 of the 200 books: −36%. The other stores stayed stable."
+      }
+     },
+     {
+      "id": "canal",
+      "nome": {
+       "pt": "canal",
+       "en": "channel"
+      },
+      "partes": [
+       {
+        "nome": {
+         "pt": "Loja",
+         "en": "Store"
+        },
+        "antes": 1500,
+        "depois": 1350
+       },
+       {
+        "nome": {
+         "pt": "Site",
+         "en": "Website"
+        },
+        "antes": 500,
+        "depois": 450
+       }
+      ],
+      "fb": {
+       "pt": "Loja e site caem 10% cada: espalhado.",
+       "en": "Store and website fall 10% each: spread out."
+      }
+     },
+     {
+      "id": "genero",
+      "nome": {
+       "pt": "gênero",
+       "en": "genre"
+      },
+      "partes": [
+       {
+        "nome": {
+         "pt": "Ficção",
+         "en": "Fiction"
+        },
+        "antes": 1200,
+        "depois": 1080
+       },
+       {
+        "nome": {
+         "pt": "Não ficção",
+         "en": "Non-fiction"
+        },
+        "antes": 800,
+        "depois": 720
+       }
+      ],
+      "fb": {
+       "pt": "Os dois gêneros caem 10%: espalhado.",
+       "en": "Both genres fall 10%: spread out."
+      }
+     }
+    ],
+    "certa": "loja"
+   },
+   "pistas": [
+    {
+     "pt": "Abra por loja, canal e gênero.",
+     "en": "Break down by store, channel and genre."
+    },
+    {
+     "pt": "Qual pedaço explica quase todo o −200?",
+     "en": "Which piece explains almost all of the −200?"
+    },
+    {
+     "pt": "Demonstração: **por loja**, a Serra perde 180.",
+     "en": "Walkthrough: **by store**, Serra loses 180."
+    }
+   ],
+   "explicacao": {
+    "pt": "A queda dos livros é da Serra.",
+    "en": "The books drop is Serra's."
+   },
+   "id": "defender-a-decisao.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é a recomendação para a Rede Mercúrio?",
+    "en": "What's the recommendation for Rede Mercúrio?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Reformar a Serra primeiro: ela concentra a queda dos livros (−36%); medir os livros da Serra mês a mês e só depois avaliar a loja nova",
+      "en": "Refurbish Serra first: it concentrates the books drop (−36%); measure Serra's books month by month and only then assess the new store"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Ação ligada à causa, com métrica e sequência.",
+      "en": "Action tied to the cause, with a metric and a sequence."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Abrir a quarta loja agora",
+      "en": "Open the fourth store now"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Abre loja nova com um problema sem resolver na Serra.",
+      "en": "It opens a new store with an unsolved problem at Serra."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Fechar a Serra",
+      "en": "Close Serra"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A Serra ainda faz 21% da receita; a queda tem causa localizada.",
+      "en": "Serra still makes 21% of revenue; the drop has a localised cause."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Onde a causa está?",
+     "en": "Where's the cause?"
+    },
+    {
+     "pt": "A ação deve atacar a causa e ter métrica.",
+     "en": "The action should attack the cause and have a metric."
+    },
+    {
+     "pt": "Demonstração: **reforma da Serra**, medida pelos livros da Serra.",
+     "en": "Walkthrough: **refurbish Serra**, measured by Serra's books."
+    }
+   ],
+   "explicacao": {
+    "pt": "Decisão defendida com causa e métrica.",
+    "en": "A decision defended with cause and metric."
+   },
+   "id": "defender-a-decisao.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Ligue cada objeção da diretoria à resposta preparada.",
+    "en": "Match each board objection to the prepared answer."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "dados",
+      "texto": {
+       "pt": "Série de três meses com a queda",
+       "en": "Three-month series showing the drop"
+      }
+     },
+     {
+      "id": "custo",
+      "texto": {
+       "pt": "Custo da reforma contra a receita recuperável",
+       "en": "Refurbishment cost against recoverable revenue"
+      }
+     },
+     {
+      "id": "metrica",
+      "texto": {
+       "pt": "Livros da Serra por mês, com meta de voltar a 500 por trimestre",
+       "en": "Serra's books per month, targeting a return to 500 per quarter"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "“E se a queda da Serra for passageira?”",
+       "en": "“What if Serra's drop is temporary?”"
+      },
+      "certa": "dados",
+      "fb": {
+       "pt": "Responda com a série: a queda vem há um trimestre inteiro.",
+       "en": "Answer with the series: the drop has lasted a whole quarter."
+      }
+     },
+     {
+      "texto": {
+       "pt": "“Quanto custa e quanto volta?”",
+       "en": "“How much does it cost and how much comes back?”"
+      },
+      "certa": "custo"
+     },
+     {
+      "texto": {
+       "pt": "“Como saber se deu certo?”",
+       "en": "“How will we know it worked?”"
+      },
+      "certa": "metrica"
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Cada objeção pede um tipo de evidência.",
+     "en": "Each objection calls for a type of evidence."
+    },
+    {
+     "pt": "Passageira → série; custo → conta; deu certo → métrica.",
+     "en": "Temporary → series; cost → maths; worked → metric."
+    },
+    {
+     "pt": "Demonstração: **passageira → série; custo → custo × retorno; deu certo → livros da Serra por mês**.",
+     "en": "Walkthrough: **temporary → series; cost → cost × return; worked → Serra's books per month**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Objeção antecipada é objeção respondida.",
+    "en": "An anticipated objection is an answered objection."
+   },
+   "id": "defender-a-decisao.3"
+  }
+ ],
+ "diario": {
+  "pt": "Defender a decisão: **causa** (segmentar), **recomendação** com métrica e **objeções** respondidas com evidência.",
+  "en": "Defending the decision: **cause** (segment), **recommendation** with a metric and **objections** answered with evidence."
+ }
+}

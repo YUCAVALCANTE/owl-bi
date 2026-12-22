@@ -1,0 +1,344 @@
+{
+ "id": "cenarios",
+ "mundo": "09",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Cenários otimista e pessimista",
+  "en": "Optimistic and pessimistic scenarios"
+ },
+ "seo": {
+  "slug": "cenarios-otimista-pessimista-previsao",
+  "titulo": {
+   "pt": "Cenários otimista, base e pessimista numa previsão (aula grátis)",
+   "en": "Optimistic, base and pessimistic scenarios in a forecast (free lesson)"
+  },
+  "descricao": {
+   "pt": "Uma previsão honesta vem com faixa: cenário base, otimista e pessimista, cada um com a sua premissa. Monte os três, grátis e do zero.",
+   "en": "An honest forecast comes with a range: base, optimistic and pessimistic scenarios, each with its own assumption. Build all three, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Ninguém sabe o futuro. Por isso eu não entrego **um** número: entrego **cenários**. O **base** usa a premissa mais provável (a sorveteria cresce 10%, como no último ano). O **otimista** e o **pessimista** mudam a premissa (15% e 0%).",
+    "en": "Nobody knows the future. That's why I don't deliver **one** number: I deliver **scenarios**. The **base** uses the most likely assumption (the shop grows 10%, like last year). The **optimistic** and **pessimistic** change the assumption (15% and 0%)."
+   },
+   "titulo": {
+    "pt": "Três futuros",
+    "en": "Three futures"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Cenário",
+     "en": "Scenario"
+    },
+    "def": {
+     "pt": "Previsão feita com uma premissa explícita. Base = a mais provável; otimista e pessimista = os limites razoáveis.",
+     "en": "A forecast made with an explicit assumption. Base = the most likely; optimistic and pessimistic = the reasonable limits."
+    }
+   },
+   "formula": {
+    "pt": "Cenário = mesmo mês do ano anterior × (1 + crescimento)",
+    "en": "Scenario = same month last year × (1 + growth)"
+   }
+  },
+  {
+   "texto": {
+    "pt": "No gráfico, a faixa entre o pessimista e o otimista mostra a **incerteza**. Quanto mais longe no futuro, mais larga ela deveria ser.",
+    "en": "In the chart, the band between pessimistic and optimistic shows the **uncertainty**. The further into the future, the wider it should be."
+   },
+   "titulo": {
+    "pt": "A faixa",
+    "en": "The band"
+   },
+   "bancada": {
+    "tipo": "grafico",
+    "forma": "linha",
+    "titulo": {
+     "pt": "Sorveteria Polar: 2025 e cenários para jan–mar/26 (R$ mil)",
+     "en": "Sorveteria Polar: 2025 and scenarios for Jan–Mar 26 ($ thousand)"
+    },
+    "pontos": [
+     {
+      "rot": {
+       "pt": "jan/25",
+       "en": "Jan 25"
+      },
+      "v": 132
+     },
+     {
+      "rot": {
+       "pt": "fev/25",
+       "en": "Feb 25"
+      },
+      "v": 121
+     },
+     {
+      "rot": {
+       "pt": "mar/25",
+       "en": "Mar 25"
+      },
+      "v": 99
+     },
+     {
+      "rot": {
+       "pt": "abr/25",
+       "en": "Apr 25"
+      },
+      "v": 77
+     },
+     {
+      "rot": {
+       "pt": "mai/25",
+       "en": "May 25"
+      },
+      "v": 55
+     },
+     {
+      "rot": {
+       "pt": "jun/25",
+       "en": "Jun 25"
+      },
+      "v": 44
+     },
+     {
+      "rot": {
+       "pt": "jul/25",
+       "en": "Jul 25"
+      },
+      "v": 42
+     },
+     {
+      "rot": {
+       "pt": "ago/25",
+       "en": "Aug 25"
+      },
+      "v": 50
+     },
+     {
+      "rot": {
+       "pt": "set/25",
+       "en": "Sep 25"
+      },
+      "v": 66
+     },
+     {
+      "rot": {
+       "pt": "out/25",
+       "en": "Oct 25"
+      },
+      "v": 88
+     },
+     {
+      "rot": {
+       "pt": "nov/25",
+       "en": "Nov 25"
+      },
+      "v": 110
+     },
+     {
+      "rot": {
+       "pt": "dez/25",
+       "en": "Dec 25"
+      },
+      "v": 143
+     }
+    ],
+    "prev": [
+     {
+      "rot": {
+       "pt": "jan/26",
+       "en": "Jan 26"
+      },
+      "v": 145.2
+     },
+     {
+      "rot": {
+       "pt": "fev/26",
+       "en": "Feb 26"
+      },
+      "v": 133.1
+     },
+     {
+      "rot": {
+       "pt": "mar/26",
+       "en": "Mar 26"
+      },
+      "v": 108.9
+     }
+    ],
+    "banda": [
+     [
+      132,
+      151.8
+     ],
+     [
+      121,
+      139.2
+     ],
+     [
+      99,
+      113.9
+     ]
+    ]
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Cenário **base** de janeiro de 2026: janeiro de 2025 (132) com crescimento de 10%. Quanto dá?",
+    "en": "**Base** scenario for January 2026: January 2025 (132) with 10% growth. How much?"
+   },
+   "valor": 145.2,
+   "tol": 0.05,
+   "erros": [],
+   "pistas": [
+    {
+     "pt": "132 × (1 + 0,10).",
+     "en": "132 × (1 + 0.10)."
+    },
+    {
+     "pt": "132 × 1,1.",
+     "en": "132 × 1.1."
+    },
+    {
+     "pt": "Demonstração: **145,2**.",
+     "en": "Walkthrough: **145.2**."
+    }
+   ],
+   "explicacao": {
+    "pt": "145,2: e o real foi 145. A premissa de 10% acertou em cheio.",
+    "en": "145.2: and actual was 145. The 10% assumption hit the mark."
+   },
+   "unidade": {
+    "pt": "R$ mil",
+    "en": "$ thousand"
+   },
+   "id": "cenarios.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "E o cenário **otimista** (crescimento de 15%) para janeiro? Uma casa decimal.",
+    "en": "And the **optimistic** scenario (15% growth) for January? One decimal place."
+   },
+   "valor": 151.8,
+   "tol": 0.05,
+   "erros": [],
+   "pistas": [
+    {
+     "pt": "132 × 1,15.",
+     "en": "132 × 1.15."
+    },
+    {
+     "pt": "132 × 0,15 = 19,8.",
+     "en": "132 × 0.15 = 19.8."
+    },
+    {
+     "pt": "Demonstração: 132 + 19,8 = **151,8**.",
+     "en": "Walkthrough: 132 + 19.8 = **151.8**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Faixa de janeiro: 132 (pessimista) a 151,8 (otimista).",
+    "en": "January range: 132 (pessimistic) to 151.8 (optimistic)."
+   },
+   "unidade": {
+    "pt": "R$ mil",
+    "en": "$ thousand"
+   },
+   "id": "cenarios.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Separe o que é **premissa** (o que a gente supõe) e o que é **resultado** (o que sai da conta).",
+    "en": "Sort what's an **assumption** (what we suppose) and what's a **result** (what comes out of the maths)."
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "premissa",
+      "texto": {
+       "pt": "Premissa",
+       "en": "Assumption"
+      }
+     },
+     {
+      "id": "resultado",
+      "texto": {
+       "pt": "Resultado",
+       "en": "Result"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "A sorveteria cresce 10% ao ano",
+       "en": "The shop grows 10% a year"
+      },
+      "certa": "premissa"
+     },
+     {
+      "texto": {
+       "pt": "Janeiro de 2026 = 145,2 mil",
+       "en": "January 2026 = 145.2 thousand"
+      },
+      "certa": "resultado",
+      "fb": {
+       "pt": "É a conta feita a partir da premissa.",
+       "en": "It's the maths done from the assumption."
+      }
+     },
+     {
+      "texto": {
+       "pt": "O verão de 2026 será parecido com o de 2025",
+       "en": "Summer 2026 will be similar to 2025's"
+      },
+      "certa": "premissa",
+      "fb": {
+       "pt": "Supor que a estação se repete também é premissa.",
+       "en": "Assuming the season repeats is also an assumption."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Faixa de 132 a 151,8 mil em janeiro",
+       "en": "Range of 132 to 151.8 thousand in January"
+      },
+      "certa": "resultado"
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Premissa é o que você supõe antes de calcular.",
+     "en": "An assumption is what you suppose before calculating."
+    },
+    {
+     "pt": "Resultado é o número que sai.",
+     "en": "A result is the number that comes out."
+    },
+    {
+     "pt": "Demonstração: **premissas** = crescer 10%, verão parecido. **Resultados** = 145,2 e a faixa.",
+     "en": "Walkthrough: **assumptions** = grow 10%, similar summer. **Results** = 145.2 and the range."
+    }
+   ],
+   "explicacao": {
+    "pt": "Cenário bom deixa a premissa à vista: quem discorda dela sabe o que mudar.",
+    "en": "A good scenario keeps the assumption visible: anyone who disagrees knows what to change."
+   },
+   "id": "cenarios.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Cenários** = base, otimista e pessimista, cada um com a **premissa** à vista. A faixa mostra a incerteza.",
+  "en": "**Scenarios** = base, optimistic and pessimistic, each with its **assumption** visible. The range shows the uncertainty."
+ }
+}

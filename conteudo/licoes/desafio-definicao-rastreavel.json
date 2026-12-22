@@ -1,0 +1,305 @@
+{
+ "id": "desafio-definicao-rastreavel",
+ "mundo": "11",
+ "tipo": "desafio",
+ "minutos": 7,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Desafio: publicar uma definição rastreável",
+  "en": "Challenge: publishing a traceable definition"
+ },
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A Nebulosa vai publicar o indicador **Ticket médio**. Qual ficha está pronta?",
+    "en": "Nebulosa is publishing the **Average ticket** indicator. Which entry is ready?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Receita líquida ÷ número de vendas (VendaId distintas), por loja e dia, sem devoluções; dono: Comercial; atualiza às 6h",
+      "en": "Net revenue ÷ number of sales (distinct SaleIds), by store and day, excluding returns; owner: Sales; refreshed at 6 am"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Fórmula, grão, filtro, dono e atualização.",
+      "en": "Formula, grain, filter, owner and refresh."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Média dos preços dos produtos",
+      "en": "Average of product prices"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esse é o KPI inflado do Mundo 04.",
+      "en": "That's the inflated KPI from World 04."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quanto cada cliente gasta, mais ou menos",
+      "en": "How much each customer spends, roughly"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "“Mais ou menos” não vai para um dicionário.",
+      "en": "“Roughly” doesn't go in a dictionary."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Lembra do KPI inflado?",
+     "en": "Remember the inflated KPI?"
+    },
+    {
+     "pt": "Procure fórmula com DIVIDIR, grão, filtro, dono e atualização.",
+     "en": "Look for a formula with DIVIDE, grain, filter, owner and refresh."
+    },
+    {
+     "pt": "Demonstração: **receita ÷ vendas distintas, por loja e dia, sem devoluções, Comercial, 6h**.",
+     "en": "Walkthrough: **revenue ÷ distinct sales, by store and day, no returns, Sales, 6 am**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Ficha completa.",
+    "en": "Complete entry."
+   },
+   "id": "desafio-definicao-rastreavel.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a linhagem do Ticket médio, da fonte ao painel.",
+    "en": "Build the Average ticket lineage, from source to dashboard."
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "cartoes": [
+     {
+      "texto": {
+       "pt": "Caixa das lojas",
+       "en": "Store tills"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Extração às 5h",
+       "en": "Extraction at 5 am"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Tabela tratada (sem devoluções nem duplicatas)",
+       "en": "Cleaned table (no returns or duplicates)"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Medida Ticket médio = DIVIDIR(Receita; Vendas)",
+       "en": "Average ticket measure = DIVIDE(Revenue, Sales)"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Painel do Comercial",
+       "en": "Sales dashboard"
+      }
+     }
+    ],
+    "embaralho": [
+     3,
+     0,
+     4,
+     2,
+     1
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Da fonte ao painel.",
+     "en": "From source to dashboard."
+    },
+    {
+     "pt": "A medida vem depois da tabela tratada.",
+     "en": "The measure comes after the cleaned table."
+    },
+    {
+     "pt": "Demonstração: **caixa → extração → tratada → medida → painel**.",
+     "en": "Walkthrough: **till → extraction → cleaned → measure → dashboard**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Definição com endereço em cada degrau.",
+    "en": "A definition with an address on every step."
+   },
+   "id": "desafio-definicao-rastreavel.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Que regras de qualidade protegem o Ticket médio?",
+    "en": "Which quality rules protect the Average ticket?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "completo",
+      "texto": {
+       "pt": "Completude",
+       "en": "Completeness"
+      }
+     },
+     {
+      "id": "unico",
+      "texto": {
+       "pt": "Unicidade",
+       "en": "Uniqueness"
+      }
+     },
+     {
+      "id": "valido",
+      "texto": {
+       "pt": "Validade",
+       "en": "Validity"
+      }
+     },
+     {
+      "id": "atual",
+      "texto": {
+       "pt": "Atualidade",
+       "en": "Timeliness"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "VendaId única na tabela tratada",
+       "en": "Unique SaleId in the cleaned table"
+      },
+      "certa": "unico",
+      "fb": {
+       "pt": "Venda duplicada soma a receita em dobro sem aumentar as vendas distintas: o ticket infla.",
+       "en": "A duplicated sale doubles the revenue without adding distinct sales: the ticket inflates."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Receita da venda maior que zero",
+       "en": "Sale revenue greater than zero"
+      },
+      "certa": "valido"
+     },
+     {
+      "texto": {
+       "pt": "Carga concluída até 6h",
+       "en": "Load finished by 6 am"
+      },
+      "certa": "atual"
+     },
+     {
+      "texto": {
+       "pt": "Toda venda com loja preenchida",
+       "en": "Every sale with a store filled in"
+      },
+      "certa": "completo",
+      "fb": {
+       "pt": "Sem loja, a venda some do ticket por loja.",
+       "en": "Without a store, the sale vanishes from the per-store ticket."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Uma regra para cada dimensão.",
+     "en": "One rule for each dimension."
+    },
+    {
+     "pt": "Única, válida, na hora, completa.",
+     "en": "Unique, valid, on time, complete."
+    },
+    {
+     "pt": "Demonstração: **VendaId → unicidade; > 0 → validade; 6h → atualidade; loja → completude**.",
+     "en": "Walkthrough: **SaleId → uniqueness; > 0 → validity; 6 am → timeliness; store → completeness**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Indicador governado: definido, rastreável e vigiado.",
+    "en": "A governed indicator: defined, traceable and watched."
+   },
+   "id": "desafio-definicao-rastreavel.3"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O gerente do Norte reclama que o Ticket médio dele “sumiu” do painel. A RLS está certa (Região = Norte). O que você confere primeiro?",
+    "en": "The Norte manager complains his Average ticket “vanished” from the dashboard. RLS is right (Region = Norte). What do you check first?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A regra de completude: vendas do Norte podem ter chegado sem região e ficado fora do filtro",
+      "en": "The completeness rule: Norte sales may have arrived without a region and fallen outside the filter"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Linha sem região não passa em nenhum filtro de RLS.",
+      "en": "A row without a region doesn't pass any RLS filter."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Trocar a RLS para mostrar tudo",
+      "en": "Change RLS to show everything"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso quebra a segurança para resolver um problema de qualidade.",
+      "en": "That breaks security to fix a quality problem."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Recriar o painel do zero",
+      "en": "Rebuild the dashboard from scratch"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O painel não é o problema.",
+      "en": "The dashboard isn't the problem."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que acontece com uma linha cuja região está vazia?",
+     "en": "What happens to a row whose region is empty?"
+    },
+    {
+     "pt": "Ela passa no filtro Região = Norte?",
+     "en": "Does it pass the Region = Norte filter?"
+    },
+    {
+     "pt": "Demonstração: região vazia → **some da RLS**. Confira a completude.",
+     "en": "Walkthrough: empty region → **vanishes from RLS**. Check completeness."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mundo 11 completo: segurança, qualidade e linhagem trabalhando juntas.",
+    "en": "World 11 complete: security, quality and lineage working together."
+   },
+   "quem": "otavio",
+   "id": "desafio-definicao-rastreavel.4"
+  }
+ ],
+ "diario": {
+  "pt": "Definição rastreável = ficha no **dicionário** + **linhagem** + **regras de qualidade** + **RLS** coerente.",
+  "en": "A traceable definition = **dictionary** entry + **lineage** + **quality rules** + consistent **RLS**."
+ }
+}

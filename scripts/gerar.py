@@ -189,7 +189,7 @@ pagina = f'''<!doctype html>
         <div class="hero-acoes">
           <a class="btn primario" href="../">{T(L("Jogar agora", "Play now"))}</a>
           <a class="btn" href="#ementa">{T(L("Ver a ementa", "See the syllabus"))}</a>
-          <span class="status"><i aria-hidden="true"></i>{T(L("Mundos 01 a 04 jogáveis · grátis", "Worlds 01 to 04 playable · free"))}</span>
+          <span class="status"><i aria-hidden="true"></i>{T(L("12 mundos jogáveis · grátis", "12 worlds playable · free"))}</span>
         </div>
         <ul class="stats">{stats_html}</ul>
       </div>

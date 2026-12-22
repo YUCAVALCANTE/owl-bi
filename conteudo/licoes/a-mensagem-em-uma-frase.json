@@ -1,0 +1,261 @@
+{
+ "id": "a-mensagem-em-uma-frase",
+ "mundo": "10",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "A mensagem em uma frase",
+  "en": "The message in one sentence"
+ },
+ "seo": {
+  "slug": "storytelling-com-dados-mensagem-principal",
+  "titulo": {
+   "pt": "Storytelling com dados: a mensagem em uma frase (aula grátis)",
+   "en": "Data storytelling: the message in one sentence (free lesson)"
+  },
+  "descricao": {
+   "pt": "Título que conclui em vez de título que rotula. Aprenda a escrever a mensagem principal de uma análise e a estrutura contexto, problema, causa e recomendação.",
+   "en": "A title that concludes instead of a title that labels. Learn to write an analysis' main message and the context, problem, cause and recommendation structure."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A Farmácia Nebulosa perdeu R$ 40 mil de receita em junho. A diretora tem **dois minutos** para ler. Se a análise não couber numa frase, ela não vai ler o resto. Eu treino isso: **qual é a mensagem?**",
+    "en": "Farmácia Nebulosa lost $40 thousand in revenue in June. The director has **two minutes** to read. If the analysis doesn't fit in one sentence, she won't read the rest. I practise this: **what's the message?**"
+   },
+   "titulo": {
+    "pt": "Dois minutos",
+    "en": "Two minutes"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Uma boa mensagem tem **o quê** (o fato, com número), **por quê** (a causa) e **e agora** (a implicação). “Receita de junho” é rótulo. “Receita cai 8% em junho, puxada pelo aplicativo” é mensagem.",
+    "en": "A good message has **what** (the fact, with a number), **why** (the cause) and **so what** (the implication). “June revenue” is a label. “Revenue falls 8% in June, driven by the app” is a message."
+   },
+   "titulo": {
+    "pt": "Rótulo contra mensagem",
+    "en": "Label versus message"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Título-mensagem",
+     "en": "Message title"
+    },
+    "def": {
+     "pt": "Título que diz a conclusão (fato + causa), não só o assunto.",
+     "en": "A title that states the conclusion (fact + cause), not just the subject."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual título é uma **mensagem**?",
+    "en": "Which title is a **message**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Receita cai 8% em junho, puxada pela queda do aplicativo",
+      "en": "Revenue falls 8% in June, driven by the app's drop"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Fato, número e causa.",
+      "en": "Fact, number and cause."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Análise de receita de junho",
+      "en": "June revenue analysis"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "É o assunto, não a conclusão.",
+      "en": "That's the subject, not the conclusion."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Gráficos de vendas",
+      "en": "Sales charts"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Descreve o formato, não o que se descobriu.",
+      "en": "It describes the format, not what was found."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Qual dos títulos você entenderia sem ver o gráfico?",
+     "en": "Which title would you understand without seeing the chart?"
+    },
+    {
+     "pt": "Procure número e causa.",
+     "en": "Look for a number and a cause."
+    },
+    {
+     "pt": "Demonstração: **“Receita cai 8% em junho, puxada pelo aplicativo”** já conta a história.",
+     "en": "Walkthrough: **“Revenue falls 8% in June, driven by the app”** already tells the story."
+    }
+   ],
+   "explicacao": {
+    "pt": "O título carrega a conclusão.",
+    "en": "The title carries the conclusion."
+   },
+   "id": "a-mensagem-em-uma-frase.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Coloque a história da análise na ordem que a diretora deve ouvir.",
+    "en": "Put the analysis story in the order the director should hear it."
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "cartoes": [
+     {
+      "texto": {
+       "pt": "Contexto: a receita vinha estável em R$ 500 mil",
+       "en": "Context: revenue had been stable at $500 thousand"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Problema: caiu para R$ 460 mil em junho",
+       "en": "Problem: it fell to $460 thousand in June"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Causa: o aplicativo perdeu 19%",
+       "en": "Cause: the app lost 19%"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Recomendação: corrigir o checkout do aplicativo",
+       "en": "Recommendation: fix the app's checkout"
+      }
+     }
+    ],
+    "embaralho": [
+     3,
+     1,
+     0,
+     2
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Comece pelo que ela já sabe.",
+     "en": "Start with what she already knows."
+    },
+    {
+     "pt": "Depois o que mudou, por que mudou e o que fazer.",
+     "en": "Then what changed, why it changed and what to do."
+    },
+    {
+     "pt": "Demonstração: **contexto → problema → causa → recomendação**.",
+     "en": "Walkthrough: **context → problem → cause → recommendation**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Contexto, problema, causa, recomendação: a espinha de toda apresentação.",
+    "en": "Context, problem, cause, recommendation: the backbone of every presentation."
+   },
+   "id": "a-mensagem-em-uma-frase.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Separe: **mensagem** ou **rótulo**?",
+    "en": "Sort: **message** or **label**?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "msg",
+      "texto": {
+       "pt": "Mensagem",
+       "en": "Message"
+      }
+     },
+     {
+      "id": "rot",
+      "texto": {
+       "pt": "Rótulo",
+       "en": "Label"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Ticket médio sobe 5% com o combo de vitaminas",
+       "en": "Average ticket rises 5% with the vitamin bundle"
+      },
+      "certa": "msg"
+     },
+     {
+      "texto": {
+       "pt": "Vendas por região",
+       "en": "Sales by region"
+      },
+      "certa": "rot",
+      "fb": {
+       "pt": "Diz o assunto, não a conclusão.",
+       "en": "Says the subject, not the conclusion."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Estoque de protetor solar acaba antes do verão",
+       "en": "Sunscreen stock runs out before summer"
+      },
+      "certa": "msg"
+     },
+     {
+      "texto": {
+       "pt": "Painel de clientes, junho",
+       "en": "Customer dashboard, June"
+      },
+      "certa": "rot"
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Tem um fato com direção (sobe, cai, acaba)?",
+     "en": "Is there a fact with a direction (rises, falls, runs out)?"
+    },
+    {
+     "pt": "Rótulo só diz o assunto.",
+     "en": "A label only says the subject."
+    },
+    {
+     "pt": "Demonstração: **mensagens** = ticket sobe, estoque acaba. **Rótulos** = vendas por região, painel de clientes.",
+     "en": "Walkthrough: **messages** = ticket rises, stock runs out. **Labels** = sales by region, customer dashboard."
+    }
+   ],
+   "explicacao": {
+    "pt": "Se o título pode ser lido em voz alta como notícia, é mensagem.",
+    "en": "If the title can be read aloud as news, it's a message."
+   },
+   "id": "a-mensagem-em-uma-frase.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Mensagem** = fato com número + causa (+ implicação). Ordem: contexto → problema → causa → recomendação.",
+  "en": "**Message** = fact with a number + cause (+ implication). Order: context → problem → cause → recommendation."
+ }
+}

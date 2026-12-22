@@ -1,0 +1,458 @@
+{
+ "id": "iteradores-sumx",
+ "mundo": "07",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Iteradores: SUMX e AVERAGEX",
+  "en": "Iterators: SUMX and AVERAGEX"
+ },
+ "seo": {
+  "slug": "dax-sumx-averagex-iteradores",
+  "titulo": {
+   "pt": "SUMX e AVERAGEX: quando SOMA não basta (aula grátis)",
+   "en": "SUMX and AVERAGEX: when SUM isn't enough (free lesson)"
+  },
+  "descricao": {
+   "pt": "SOMA(Unidades) × SOMA(Preço) dá um número absurdo. Aprenda os iteradores do DAX, que fazem a conta linha a linha e depois somam, grátis e do zero.",
+   "en": "SUM(Units) × SUM(Price) gives an absurd number. Learn DAX iterators, which do the maths row by row and then add up, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Dá para ter a receita **sem** criar a coluna calculada? Dá, com um **iterador**. **SOMAX** (SUMX) passa linha por linha da tabela, faz a conta de cada uma (unidades × preço) e **depois** soma tudo. É o contexto de linha dentro de uma medida.",
+    "en": "Can we get revenue **without** creating the calculated column? Yes, with an **iterator**. **SUMX** goes through the table row by row, does each row's maths (units × price) and **then** adds it all up. It's row context inside a measure."
+   },
+   "titulo": {
+    "pt": "Linha a linha, depois soma",
+    "en": "Row by row, then add"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Iterador (SUMX)",
+     "en": "Iterator (SUMX)"
+    },
+    "def": {
+     "pt": "Função que calcula uma expressão em cada linha e depois soma (SUMX) ou tira a média (AVERAGEX).",
+     "en": "A function that evaluates an expression on each row and then adds (SUMX) or averages (AVERAGEX)."
+    }
+   },
+   "formula": {
+    "pt": "SOMAX(Vendas; Vendas[Unidades] * Vendas[Preço])",
+    "en": "SUMX(Sales, Sales[Units] * Sales[Price])"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Por que não **SOMA(Unidades) × SOMA(Preço)**? Porque isso multiplica os totais: 40 unidades × R$ 39 de preços somados = 1.560. Preços não se somam, e a conta perde quem vendeu o quê.",
+    "en": "Why not **SUM(Units) × SUM(Price)**? Because it multiplies the totals: 40 units × $39 of summed prices = 1,560. Prices don't add up, and the maths loses who sold what."
+   },
+   "titulo": {
+    "pt": "O atalho errado",
+    "en": "The wrong shortcut"
+   },
+   "quem": "otavio"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Crie a medida **Receita** sem coluna calculada. Compare as fórmulas na matriz por loja.",
+    "en": "Create the **Revenue** measure without a calculated column. Compare the formulas in the matrix by store."
+   },
+   "bancada": {
+    "tipo": "dax",
+    "tabela": {
+     "pt": "Vendas",
+     "en": "Sales"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "prod",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "Norte",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      10,
+      5
+     ],
+     [
+      "Norte",
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      4,
+      12
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      6,
+      5
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      8,
+      12
+     ],
+     [
+      "Centro",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      12,
+      5
+     ]
+    ],
+    "por": "loja",
+    "nome": {
+     "pt": "Receita",
+     "en": "Revenue"
+    },
+    "alvo": {
+     "f": "SOMAX",
+     "x": {
+      "mul": [
+       {
+        "col": "un"
+       },
+       {
+        "col": "preco"
+       }
+      ]
+     }
+    },
+    "fixas": [],
+    "candidatas": [
+     {
+      "texto": {
+       "pt": "SOMA(Vendas[Unidades]) * SOMA(Vendas[Preço])",
+       "en": "SUM(Sales[Units]) * SUM(Sales[Price])"
+      },
+      "m": {
+       "mul": [
+        {
+         "f": "SOMA",
+         "c": "un"
+        },
+        {
+         "f": "SOMA",
+         "c": "preco"
+        }
+       ]
+      },
+      "fb": {
+       "pt": "Multiplica totais: no Norte, 14 × 17 = 238, mas a receita é 98.",
+       "en": "It multiplies totals: in Norte, 14 × 17 = 238, but revenue is 98."
+      }
+     },
+     {
+      "texto": {
+       "pt": "SOMAX(Vendas; Vendas[Unidades] * Vendas[Preço])",
+       "en": "SUMX(Sales, Sales[Units] * Sales[Price])"
+      },
+      "m": {
+       "f": "SOMAX",
+       "x": {
+        "mul": [
+         {
+          "col": "un"
+         },
+         {
+          "col": "preco"
+         }
+        ]
+       }
+      },
+      "fb": {
+       "pt": "Linha a linha, depois soma: Norte 98, Sul 126, Centro 60.",
+       "en": "Row by row, then add: Norte 98, Sul 126, Centro 60."
+      }
+     },
+     {
+      "texto": {
+       "pt": "SOMA(Vendas[Preço])",
+       "en": "SUM(Sales[Price])"
+      },
+      "m": {
+       "f": "SOMA",
+       "c": "preco"
+      },
+      "fb": {
+       "pt": "Somar preços não é receita.",
+       "en": "Adding prices isn't revenue."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "A conta precisa ser feita em cada linha antes de somar.",
+     "en": "The maths must be done on each row before adding."
+    },
+    {
+     "pt": "Qual função passa linha por linha?",
+     "en": "Which function goes row by row?"
+    },
+    {
+     "pt": "Demonstração: **SOMAX(Vendas; Vendas[Unidades] * Vendas[Preço])**: 50 + 48 no Norte = 98.",
+     "en": "Walkthrough: **SUMX(Sales, Sales[Units] * Sales[Price])**: 50 + 48 in Norte = 98."
+    }
+   ],
+   "explicacao": {
+    "pt": "SOMAX: o contexto de linha dentro de uma medida que respeita o filtro.",
+    "en": "SUMX: row context inside a measure that respects the filter."
+   },
+   "previsao": {
+    "pergunta": {
+     "pt": "No Total, SOMA(Unidades) × SOMA(Preço) vai dar…",
+     "en": "In the Total, SUM(Units) × SUM(Price) will give…"
+    },
+    "opcoes": [
+     {
+      "pt": "muito mais que 284",
+      "en": "much more than 284"
+     },
+     {
+      "pt": "exatamente 284",
+      "en": "exactly 284"
+     },
+     {
+      "pt": "menos que 284",
+      "en": "less than 284"
+     }
+    ],
+    "certa": 0,
+    "explica": {
+     "pt": "40 × 39 = 1.560: multiplicar totais infla tudo.",
+     "en": "40 × 39 = 1,560: multiplying totals inflates everything."
+    }
+   },
+   "id": "iteradores-sumx.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "No **Total**, quanto dá a fórmula errada SOMA(Vendas[Unidades]) × SOMA(Vendas[Preço])?",
+    "en": "In the **Total**, what does the wrong formula SUM(Sales[Units]) × SUM(Sales[Price]) give?"
+   },
+   "valor": 1560,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 284,
+     "fb": {
+      "pt": "Esse é o valor certo (SOMAX). A pergunta pede o da fórmula errada.",
+      "en": "That's the correct value (SUMX). The question asks for the wrong formula's."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Some as unidades e some os preços.",
+     "en": "Add up the units and add up the prices."
+    },
+    {
+     "pt": "Unidades: 10 + 4 + 6 + 8 + 12 = 40. Preços: 5 + 12 + 5 + 12 + 5 = 39.",
+     "en": "Units: 10 + 4 + 6 + 8 + 12 = 40. Prices: 5 + 12 + 5 + 12 + 5 = 39."
+    },
+    {
+     "pt": "Demonstração: 40 × 39 = **1.560**, contra os 284 certos.",
+     "en": "Walkthrough: 40 × 39 = **1,560**, against the correct 284."
+    }
+   ],
+   "explicacao": {
+    "pt": "1.560: mais de cinco vezes a receita real.",
+    "en": "1,560: more than five times the real revenue."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Vendas",
+     "en": "Sales"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "prod",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "Norte",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      10,
+      5
+     ],
+     [
+      "Norte",
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      4,
+      12
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      6,
+      5
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      8,
+      12
+     ],
+     [
+      "Centro",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      12,
+      5
+     ]
+    ]
+   },
+   "id": "iteradores-sumx.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "E **MEDIAX**(Vendas; Vendas[Unidades] * Vendas[Preço])? O que ela calcula?",
+    "en": "And **AVERAGEX**(Sales, Sales[Units] * Sales[Price])? What does it calculate?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "A receita média por linha de venda (284 ÷ 5 = 56,80)",
+      "en": "The average revenue per sales row (284 ÷ 5 = 56.80)"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Calcula cada linha e tira a média.",
+      "en": "It evaluates each row and takes the average."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O preço médio por unidade",
+      "en": "The average price per unit"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Preço médio por unidade é SOMAX ÷ SOMA(Unidades) = 7,10.",
+      "en": "Average price per unit is SUMX ÷ SUM(Units) = 7.10."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A média das unidades",
+      "en": "The average of the units"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Ela multiplica unidades por preço antes de tirar a média.",
+      "en": "It multiplies units by price before averaging."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "MEDIAX faz o mesmo que SOMAX, mas no fim...",
+     "en": "AVERAGEX does the same as SUMX, but at the end..."
+    },
+    {
+     "pt": "...tira a média em vez de somar.",
+     "en": "...it averages instead of adding."
+    },
+    {
+     "pt": "Demonstração: (50 + 48 + 30 + 96 + 60) ÷ 5 = **56,80** por linha.",
+     "en": "Walkthrough: (50 + 48 + 30 + 96 + 60) ÷ 5 = **56.80** per row."
+    }
+   ],
+   "explicacao": {
+    "pt": "Iteradores: a conta por linha, depois o resumo.",
+    "en": "Iterators: the maths per row, then the summary."
+   },
+   "id": "iteradores-sumx.3"
+  }
+ ],
+ "diario": {
+  "pt": "**SOMAX/MEDIAX**: calcula em cada linha e depois soma ou tira a média. Nunca multiplique totais.",
+  "en": "**SUMX/AVERAGEX**: evaluate on each row, then add or average. Never multiply totals."
+ }
+}

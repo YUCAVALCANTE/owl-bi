@@ -1,0 +1,248 @@
+{
+ "id": "monitorar-a-qualidade",
+ "mundo": "11",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Monitorar a qualidade",
+  "en": "Monitoring quality"
+ },
+ "seo": {
+  "slug": "qualidade-de-dados-monitoramento",
+  "titulo": {
+   "pt": "Qualidade de dados: completude, unicidade, validade e atualidade (aula grátis)",
+   "en": "Data quality: completeness, uniqueness, validity and timeliness (free lesson)"
+  },
+  "descricao": {
+   "pt": "Regras automáticas que avisam antes do painel mentir. Aprenda as quatro dimensões da qualidade de dados e quando disparar um alerta, grátis.",
+   "en": "Automatic rules that warn before the dashboard lies. Learn the four dimensions of data quality and when to raise an alert, for free."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "No Mundo 02 você aprendeu a **desconfiar** dos dados. Agora, a gente automatiza a desconfiança: **regras de qualidade** que rodam a cada carga e avisam antes de alguém tomar decisão com número errado.",
+    "en": "In World 02 you learned to be **suspicious** of data. Now we automate the suspicion: **quality rules** that run on every load and warn before anyone makes a decision with a wrong number."
+   },
+   "titulo": {
+    "pt": "Desconfiança automática",
+    "en": "Automatic suspicion"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Quatro perguntas cobrem quase tudo. **Completude**: falta dado? **Unicidade**: tem repetido? **Validade**: o valor faz sentido? **Atualidade**: chegou na hora?",
+    "en": "Four questions cover almost everything. **Completeness**: is data missing? **Uniqueness**: is anything repeated? **Validity**: does the value make sense? **Timeliness**: did it arrive on time?"
+   },
+   "titulo": {
+    "pt": "Quatro perguntas",
+    "en": "Four questions"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Regra de qualidade",
+     "en": "Quality rule"
+    },
+    "def": {
+     "pt": "Teste automático na carga dos dados (ex.: “nenhuma VendaId repetida”) que dispara alerta quando falha.",
+     "en": "An automatic test on data load (e.g. “no repeated SaleId”) that raises an alert when it fails."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Cada regra testa qual dimensão da qualidade?",
+    "en": "Which quality dimension does each rule test?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "completo",
+      "texto": {
+       "pt": "Completude",
+       "en": "Completeness"
+      }
+     },
+     {
+      "id": "unico",
+      "texto": {
+       "pt": "Unicidade",
+       "en": "Uniqueness"
+      }
+     },
+     {
+      "id": "valido",
+      "texto": {
+       "pt": "Validade",
+       "en": "Validity"
+      }
+     },
+     {
+      "id": "atual",
+      "texto": {
+       "pt": "Atualidade",
+       "en": "Timeliness"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Nenhuma VendaId repetida",
+       "en": "No repeated SaleId"
+      },
+      "certa": "unico"
+     },
+     {
+      "texto": {
+       "pt": "A carga de ontem chegou até 6h",
+       "en": "Yesterday's load arrived by 6 am"
+      },
+      "certa": "atual"
+     },
+     {
+      "texto": {
+       "pt": "Nenhum preço negativo",
+       "en": "No negative price"
+      },
+      "certa": "valido"
+     },
+     {
+      "texto": {
+       "pt": "Toda venda tem loja preenchida",
+       "en": "Every sale has a store filled in"
+      },
+      "certa": "completo"
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Repetido, atrasado, sem sentido ou faltando?",
+     "en": "Repeated, late, nonsensical or missing?"
+    },
+    {
+     "pt": "Preço negativo não faz sentido: validade.",
+     "en": "A negative price makes no sense: validity."
+    },
+    {
+     "pt": "Demonstração: **VendaId → unicidade; 6h → atualidade; preço → validade; loja → completude**.",
+     "en": "Walkthrough: **SaleId → uniqueness; 6 am → timeliness; price → validity; store → completeness**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Quatro dimensões, uma regra para cada.",
+    "en": "Four dimensions, one rule for each."
+   },
+   "id": "monitorar-a-qualidade.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Ontem chegaram 2.000 vendas, e 50 vieram **sem loja**. Qual o percentual de completude da coluna loja? Uma casa decimal.",
+    "en": "Yesterday 2,000 sales arrived, and 50 came **without a store**. What's the store column's completeness percentage? One decimal place."
+   },
+   "valor": 97.5,
+   "tol": 0.05,
+   "erros": [
+    {
+     "valor": 2.5,
+     "fb": {
+      "pt": "2,5% é o que falta. A completude é o que está preenchido.",
+      "en": "2.5% is what's missing. Completeness is what's filled in."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Completude = preenchidas ÷ total.",
+     "en": "Completeness = filled ÷ total."
+    },
+    {
+     "pt": "2.000 − 50 = 1.950 preenchidas.",
+     "en": "2,000 − 50 = 1,950 filled."
+    },
+    {
+     "pt": "Demonstração: 1.950 ÷ 2.000 = **97,5%**.",
+     "en": "Walkthrough: 1,950 ÷ 2,000 = **97.5%**."
+    }
+   ],
+   "explicacao": {
+    "pt": "97,5%: se a regra exige 99%, o alerta dispara.",
+    "en": "97.5%: if the rule requires 99%, the alert fires."
+   },
+   "unidade": "%",
+   "id": "monitorar-a-qualidade.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A regra de atualidade falhou: a carga de hoje não chegou. O que o painel deve fazer?",
+    "en": "The timeliness rule failed: today's load didn't arrive. What should the dashboard do?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Mostrar um aviso “dados até ontem” e o dono do pipeline recebe o alerta",
+      "en": "Show a “data up to yesterday” warning, and the pipeline owner gets the alert"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Quem lê sabe o limite; quem conserta fica sabendo.",
+      "en": "The reader knows the limit; the fixer finds out."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Mostrar os números de ontem como se fossem de hoje",
+      "en": "Show yesterday's numbers as if they were today's"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Alguém vai decidir com dado velho sem saber.",
+      "en": "Someone will decide with old data without knowing."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Apagar o painel até a carga chegar",
+      "en": "Delete the dashboard until the load arrives"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Exagero: o dado de ontem ainda é útil, com aviso.",
+      "en": "Overkill: yesterday's data is still useful, with a warning."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quem precisa saber do problema?",
+     "en": "Who needs to know about the problem?"
+    },
+    {
+     "pt": "Quem lê e quem conserta.",
+     "en": "Who reads and who fixes."
+    },
+    {
+     "pt": "Demonstração: **aviso no painel + alerta para o dono**.",
+     "en": "Walkthrough: **warning on the dashboard + alert to the owner**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Qualidade monitorada: o problema aparece antes da decisão.",
+    "en": "Monitored quality: the problem shows up before the decision."
+   },
+   "id": "monitorar-a-qualidade.3"
+  }
+ ],
+ "diario": {
+  "pt": "Qualidade: **completude, unicidade, validade, atualidade**, com regra automática, aviso no painel e alerta para o dono.",
+  "en": "Quality: **completeness, uniqueness, validity, timeliness**, with an automatic rule, a dashboard warning and an alert to the owner."
+ }
+}

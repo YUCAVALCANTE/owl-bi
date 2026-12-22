@@ -22,10 +22,10 @@ const ok = (c, m) => { if (c) oks++; else { falhas++; console.log('  FALHOU:', m
   await p.click('[data-set-lang="en"]');
   ok(/Play now/.test(await p.textContent('.hero-acoes')), 'o botão de idioma não traduziu a ementa');
   ok(await p.evaluate(() => document.documentElement.lang) === 'en', 'lang do documento não mudou');
-  // o jogo na raiz: texto para busca antes do JavaScript e as 16 aulas
+  // o jogo na raiz: texto para busca antes do JavaScript e as 48 aulas
   const html = await (await p.request.get(BASE)).text();
   ok(/<h1>Owl\.bi: curso de Business Intelligence/.test(html), 'o HTML do jogo não tem o texto para busca');
-  ok((html.match(/href="aulas\//g) || []).length === 16, 'o HTML do jogo não lista as 16 aulas');
+  ok((html.match(/href="aulas\//g) || []).length === 48, 'o HTML do jogo não lista as 48 aulas');
 
   // celular
   const m = await (await b.newContext({ ...devices['iPhone 13'] })).newPage();

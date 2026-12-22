@@ -586,14 +586,22 @@
   ],
   "mvp": {
     "texto": {
-      "pt": "O primeiro recorte traz os quatro mundos de base, com diagnóstico inicial, um desafio de transferência, revisão espaçada e feedback em português e inglês. Power BI é uma aplicação opcional, nunca um requisito de licença.",
-      "en": "The first slice brings the four foundation worlds, with an initial diagnostic, a transfer challenge, spaced review and feedback in Portuguese and English. Power BI is an optional application, never a licence requirement."
+      "pt": "Os 12 mundos estão no ar: dos quatro de base (pergunta, dados, modelo e medidas) a tempo, painel, DAX, fatores, previsão, história, governança e o caso integrador, com diagnóstico inicial, desafios de transferência, revisão espaçada, projeto final com rubrica e feedback em português e inglês. Power BI é uma aplicação opcional, nunca um requisito de licença.",
+      "en": "All 12 worlds are live: from the four foundations (question, data, model and measures) to time, dashboard, DAX, drivers, forecast, story, governance and the integrating case, with an initial diagnostic, transfer challenges, spaced review, a rubric-scored final project and feedback in Portuguese and English. Power BI is an optional application, never a licence requirement."
     },
     "mundos": [
       "Brief",
       "Data",
       "Model",
-      "Measures"
+      "Measures",
+      "Time",
+      "Dashboard",
+      "DAX",
+      "Drivers",
+      "Forecast",
+      "Story",
+      "Govern",
+      "Intelligence"
     ]
   },
   "principios_titulo": {

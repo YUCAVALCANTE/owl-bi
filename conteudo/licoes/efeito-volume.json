@@ -1,0 +1,336 @@
+{
+ "id": "efeito-volume",
+ "mundo": "08",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Efeito volume",
+  "en": "Volume effect"
+ },
+ "seo": {
+  "slug": "efeito-volume-analise-de-receita",
+  "titulo": {
+   "pt": "Efeito volume: quanto da receita veio de vender mais (aula grátis)",
+   "en": "Volume effect: how much revenue came from selling more (free lesson)"
+  },
+  "descricao": {
+   "pt": "A receita subiu: foi porque vendemos mais ou porque cobramos mais? Comece pelo efeito volume, a parte da variação que vem da quantidade, grátis e do zero.",
+   "en": "Revenue went up: was it because we sold more or charged more? Start with the volume effect, the part of the change that comes from quantity, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Toda reunião de resultado faz a mesma pergunta: **por que** a receita mudou? A resposta vem em pedaços, os **fatores**. O primeiro é o **volume**: vendemos mais (ou menos) unidades.",
+    "en": "Every results meeting asks the same question: **why** did revenue change? The answer comes in pieces, the **drivers**. The first is **volume**: we sold more (or fewer) units."
+   },
+   "titulo": {
+    "pt": "Por que mudou?",
+    "en": "Why did it change?"
+   },
+   "bancada": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Café: 2025 contra 2026",
+     "en": "Coffee: 2025 vs 2026"
+    },
+    "colunas": [
+     {
+      "id": "ano",
+      "pt": "Ano",
+      "en": "Year",
+      "tipo": "ano"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     },
+     {
+      "id": "rec",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      2025,
+      1000,
+      5,
+      5000
+     ],
+     [
+      2026,
+      1200,
+      5,
+      6000
+     ]
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "Efeito volume = **variação de unidades × preço antigo**. Aqui o preço não mudou (R$ 5), então toda a variação é volume: 200 unidades a mais × R$ 5 = R$ 1.000.",
+    "en": "Volume effect = **change in units × old price**. Here the price didn't change ($5), so all the change is volume: 200 more units × $5 = $1,000."
+   },
+   "titulo": {
+    "pt": "Unidades a mais, preço de antes",
+    "en": "Extra units, old price"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Efeito volume",
+     "en": "Volume effect"
+    },
+    "def": {
+     "pt": "Parte da variação da receita que vem da quantidade: (unidades novas − antigas) × preço antigo.",
+     "en": "The part of the revenue change that comes from quantity: (new − old units) × old price."
+    }
+   },
+   "formula": {
+    "pt": "Efeito volume = (Unid. 2026 − Unid. 2025) × Preço 2025",
+    "en": "Volume effect = (Units 2026 − Units 2025) × Price 2025"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual o **efeito volume** do café (1.000 → 1.200 unidades, preço R$ 5 nos dois anos)?",
+    "en": "What's coffee's **volume effect** (1,000 → 1,200 units, price $5 both years)?"
+   },
+   "valor": 1000,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 200,
+     "fb": {
+      "pt": "200 são as unidades a mais. Multiplique pelo preço.",
+      "en": "200 is the extra units. Multiply by the price."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Variação de unidades × preço antigo.",
+     "en": "Change in units × old price."
+    },
+    {
+     "pt": "1.200 − 1.000 = 200.",
+     "en": "1,200 − 1,000 = 200."
+    },
+    {
+     "pt": "Demonstração: 200 × 5 = **1.000**.",
+     "en": "Walkthrough: 200 × 5 = **1,000**."
+    }
+   ],
+   "explicacao": {
+    "pt": "R$ 1.000 vieram de vender mais.",
+    "en": "$1,000 came from selling more."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Café: 2025 contra 2026",
+     "en": "Coffee: 2025 vs 2026"
+    },
+    "colunas": [
+     {
+      "id": "ano",
+      "pt": "Ano",
+      "en": "Year",
+      "tipo": "ano"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     },
+     {
+      "id": "rec",
+      "pt": "Receita",
+      "en": "Revenue",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      2025,
+      1000,
+      5,
+      5000
+     ],
+     [
+      2026,
+      1200,
+      5,
+      6000
+     ]
+    ]
+   },
+   "id": "efeito-volume.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a ponte da receita do café: de 2025 a 2026.",
+    "en": "Build the coffee revenue bridge: from 2025 to 2026."
+   },
+   "bancada": {
+    "tipo": "ponte",
+    "inicio": {
+     "rot": {
+      "pt": "Receita 2025",
+      "en": "Revenue 2025"
+     },
+     "v": 5000
+    },
+    "fim": {
+     "rot": {
+      "pt": "Receita 2026",
+      "en": "Revenue 2026"
+     },
+     "v": 6000
+    },
+    "formato": "moeda",
+    "tol": 0.5,
+    "efeitos": [
+     {
+      "id": "vol",
+      "rot": {
+       "pt": "Efeito volume",
+       "en": "Volume effect"
+      },
+      "v": 1000,
+      "fb": {
+       "pt": "Volume = 200 unidades × R$ 5.",
+       "en": "Volume = 200 units × $5."
+      }
+     },
+     {
+      "id": "preco",
+      "rot": {
+       "pt": "Efeito preço",
+       "en": "Price effect"
+      },
+      "v": 0,
+      "dado": true
+     }
+    ],
+    "ok": {
+     "pt": "5.000 + 1.000 de volume + 0 de preço = 6.000. A ponte fecha.",
+     "en": "5,000 + 1,000 of volume + 0 of price = 6,000. The bridge closes."
+    },
+    "titulo": {
+     "pt": "Ponte da receita do café",
+     "en": "Coffee revenue bridge"
+    }
+   },
+   "pistas": [
+    {
+     "pt": "O preço não mudou: o efeito preço é zero (já preenchido).",
+     "en": "The price didn't change: the price effect is zero (already filled in)."
+    },
+    {
+     "pt": "Quanto falta para ir de 5.000 a 6.000?",
+     "en": "How much is needed to go from 5,000 to 6,000?"
+    },
+    {
+     "pt": "Demonstração: efeito volume = **1.000**.",
+     "en": "Walkthrough: volume effect = **1,000**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Toda a variação veio do volume.",
+    "en": "All the change came from volume."
+   },
+   "id": "efeito-volume.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Por que o efeito volume usa o preço **antigo**?",
+    "en": "Why does the volume effect use the **old** price?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Para separar: o volume mede só a mudança de quantidade; a mudança de preço fica para o efeito preço",
+      "en": "To separate: volume measures only the change in quantity; the price change goes to the price effect"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Cada efeito mexe em uma coisa de cada vez.",
+      "en": "Each effect changes one thing at a time."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque o preço antigo é sempre maior",
+      "en": "Because the old price is always higher"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Nem sempre; o motivo é separar os efeitos.",
+      "en": "Not always; the reason is to separate the effects."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Por costume, tanto faz",
+      "en": "Out of habit, it doesn't matter"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Se usar o preço novo nos dois efeitos, uma parte é contada duas vezes.",
+      "en": "If you use the new price in both effects, part of it gets counted twice."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que muda num efeito, e o que fica parado?",
+     "en": "What changes in an effect, and what stays still?"
+    },
+    {
+     "pt": "Volume: mexe a quantidade, segura o preço.",
+     "en": "Volume: move the quantity, hold the price."
+    },
+    {
+     "pt": "Demonstração: volume = Δunidades × **preço antigo**; o preço novo entra só no efeito preço.",
+     "en": "Walkthrough: volume = Δunits × **old price**; the new price only enters the price effect."
+    }
+   ],
+   "explicacao": {
+    "pt": "Um fator por vez: é isso que deixa a ponte fechar sem contar nada em dobro.",
+    "en": "One driver at a time: that's what lets the bridge close without double counting."
+   },
+   "id": "efeito-volume.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Efeito volume** = (unidades novas − antigas) × **preço antigo**.",
+  "en": "**Volume effect** = (new − old units) × **old price**."
+ }
+}

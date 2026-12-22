@@ -35,8 +35,8 @@ export const hoje = () => Math.floor((Date.now() - new Date().getTimezoneOffset(
 
 // Só o que vai para a nuvem (ajustes ficam no aparelho)
 export function progresso() {
-  const { licoes, xp, dias, meta, revisao, revisoes, previsoes, diagnostico, antesVisto } = E;
-  return { v: VERSAO, licoes, xp, dias, meta, revisao, revisoes, previsoes, diagnostico, antesVisto };
+  const { licoes, xp, dias, meta, revisao, revisoes, previsoes, diagnostico, antesVisto, projetos } = E;
+  return { v: VERSAO, licoes, xp, dias, meta, revisao, revisoes, previsoes, diagnostico, antesVisto, projetos };
 }
 
 // Junta o progresso da conta com o deste aparelho sem perder nada dos dois lados.
@@ -52,6 +52,7 @@ export function juntarProgresso(nuvem) {
     l.passo = Math.max(l.passo || 0, m.passo || 0);
   }
   E.xp = Math.max(E.xp || 0, nuvem.xp || 0);
+  for (const [id, n] of Object.entries(nuvem.projetos || {})) { E.projetos = E.projetos || {}; E.projetos[id] = Math.max(E.projetos[id] || 0, n); }
   E.dias = [...new Set([...(nuvem.dias || []), ...E.dias])].sort((a, b) => a - b).slice(-400);
   if (!E.meta?.porSemana && nuvem.meta?.porSemana) E.meta = nuvem.meta;
   for (const [id, r] of Object.entries(nuvem.revisao || {})) {
@@ -132,4 +133,11 @@ export function sequencia(d = hoje()) {
   const set = new Set(E.dias); let n = 0; let x = set.has(d) ? d : d - 1;
   while (set.has(x)) { n++; x--; }
   return n;
+}
+
+// Nota do projeto final (a maior já tirada), para mostrar no certificado
+export function registrarProjeto(id, nota) {
+  E.projetos = E.projetos || {};
+  E.projetos[id] = Math.max(E.projetos[id] || 0, nota);
+  salvar();
 }

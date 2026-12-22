@@ -1,0 +1,292 @@
+{
+ "id": "desafio-previsao-do-cafe",
+ "mundo": "09",
+ "tipo": "desafio",
+ "minutos": 8,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Desafio: a previsão do Café Órion",
+  "en": "Challenge: Café Órion's forecast"
+ },
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "O Café Órion quer prever abril a junho de 2026. Teste as linhas de base: nenhuma ganha sempre.",
+    "en": "Café Órion wants to forecast April to June 2026. Try the baselines: none wins every time."
+   },
+   "bancada": {
+    "tipo": "previsao",
+    "hist": [
+     {
+      "rot": {
+       "pt": "jan/25",
+       "en": "Jan 25"
+      },
+      "v": 80
+     },
+     {
+      "rot": {
+       "pt": "fev/25",
+       "en": "Feb 25"
+      },
+      "v": 76
+     },
+     {
+      "rot": {
+       "pt": "mar/25",
+       "en": "Mar 25"
+      },
+      "v": 84
+     },
+     {
+      "rot": {
+       "pt": "abr/25",
+       "en": "Apr 25"
+      },
+      "v": 88
+     },
+     {
+      "rot": {
+       "pt": "mai/25",
+       "en": "May 25"
+      },
+      "v": 92
+     },
+     {
+      "rot": {
+       "pt": "jun/25",
+       "en": "Jun 25"
+      },
+      "v": 90
+     },
+     {
+      "rot": {
+       "pt": "jul/25",
+       "en": "Jul 25"
+      },
+      "v": 96
+     },
+     {
+      "rot": {
+       "pt": "ago/25",
+       "en": "Aug 25"
+      },
+      "v": 94
+     },
+     {
+      "rot": {
+       "pt": "set/25",
+       "en": "Sep 25"
+      },
+      "v": 88
+     },
+     {
+      "rot": {
+       "pt": "out/25",
+       "en": "Oct 25"
+      },
+      "v": 86
+     },
+     {
+      "rot": {
+       "pt": "nov/25",
+       "en": "Nov 25"
+      },
+      "v": 98
+     },
+     {
+      "rot": {
+       "pt": "dez/25",
+       "en": "Dec 25"
+      },
+      "v": 120
+     },
+     {
+      "rot": {
+       "pt": "jan/26",
+       "en": "Jan 26"
+      },
+      "v": 88
+     },
+     {
+      "rot": {
+       "pt": "fev/26",
+       "en": "Feb 26"
+      },
+      "v": 84
+     },
+     {
+      "rot": {
+       "pt": "mar/26",
+       "en": "Mar 26"
+      },
+      "v": 92
+     }
+    ],
+    "real": [
+     {
+      "rot": {
+       "pt": "abr/26",
+       "en": "Apr 26"
+      },
+      "v": 96
+     },
+     {
+      "rot": {
+       "pt": "mai/26",
+       "en": "May 26"
+      },
+      "v": 100
+     },
+     {
+      "rot": {
+       "pt": "jun/26",
+       "en": "Jun 26"
+      },
+      "v": 104
+     }
+    ],
+    "metodos": [
+     "ultimo",
+     "media3",
+     "sazonal"
+    ],
+    "certo": "ultimo",
+    "titulo": {
+     "pt": "Café Órion: previsão contra o real (R$ mil)",
+     "en": "Café Órion: forecast vs actual ($ thousand)"
+    },
+    "fb": {
+     "ultimo": {
+      "pt": "Repetir março (92) erra uns 8%: o café cresce rápido, e o mês mais recente carrega esse crescimento.",
+      "en": "Repeating March (92) errs about 8%: the café grows fast, and the most recent month carries that growth."
+     },
+     "media3": {
+      "pt": "A média de jan a mar (88) inclui fevereiro, o mês mais fraco: erra uns 12%.",
+      "en": "The Jan to Mar average (88) includes February, the weakest month: errs about 12%."
+     },
+     "sazonal": {
+      "pt": "O mesmo mês de 2025 ignora um ano de crescimento: erra uns 10%. Aqui a estação pesa pouco.",
+      "en": "The same month in 2025 ignores a year of growth: errs about 10%. Here the season weighs little."
+     }
+    }
+   },
+   "pistas": [
+    {
+     "pt": "O café tem sazonalidade forte em abril a junho?",
+     "en": "Does the café have strong seasonality in April to June?"
+    },
+    {
+     "pt": "Compare os três erros médios.",
+     "en": "Compare the three average errors."
+    },
+    {
+     "pt": "Demonstração: **repetir o último mês** erra uns 8%, menos que a sazonal (10%) e a média (12%).",
+     "en": "Walkthrough: **repeat the last month** errs about 8%, less than seasonal (10%) and average (12%)."
+    }
+   ],
+   "explicacao": {
+    "pt": "Cada série pede o seu teste: aqui o crescimento pesa mais que a estação.",
+    "en": "Each series needs its own test: here growth weighs more than season."
+   },
+   "id": "desafio-previsao-do-cafe.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual o MAPE da linha “repetir o último mês” (92 contra 96, 100 e 104)? Uma casa decimal.",
+    "en": "What's the MAPE of “repeat the last month” (92 against 96, 100 and 104)? One decimal place."
+   },
+   "valor": 7.9,
+   "tol": 0.15,
+   "erros": [],
+   "pistas": [
+    {
+     "pt": "Erros: 4 ÷ 96, 8 ÷ 100 e 12 ÷ 104.",
+     "en": "Errors: 4 ÷ 96, 8 ÷ 100 and 12 ÷ 104."
+    },
+    {
+     "pt": "≈ 4,2%, 8,0% e 11,5%.",
+     "en": "≈ 4.2%, 8.0% and 11.5%."
+    },
+    {
+     "pt": "Demonstração: (4,2 + 8,0 + 11,5) ÷ 3 ≈ **7,9%**.",
+     "en": "Walkthrough: (4.2 + 8.0 + 11.5) ÷ 3 ≈ **7.9%**."
+    }
+   ],
+   "explicacao": {
+    "pt": "7,9%: o erro típico que vai junto da previsão.",
+    "en": "7.9%: the typical error that goes with the forecast."
+   },
+   "unidade": "%",
+   "id": "desafio-previsao-do-cafe.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Como apresentar a previsão do 3º trimestre para a diretoria?",
+    "en": "How do you present the Q3 forecast to the board?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Cerca de R$ 300 mil (base), com faixa de 276 a 324 mil, porque o método erra uns 8%; premissa: o crescimento continua",
+      "en": "About $300 thousand (base), with a range of 276 to 324 thousand, because the method errs about 8%; assumption: growth continues"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Número, faixa, erro e premissa: a previsão com os seus limites.",
+      "en": "Number, range, error and assumption: the forecast with its limits."
+     }
+    },
+    {
+     "texto": {
+      "pt": "R$ 300.412,37 no trimestre",
+      "en": "$300,412.37 for the quarter"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Centavos dão uma precisão que a previsão não tem.",
+      "en": "Cents imply a precision the forecast doesn't have."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não dá para prever, melhor não apresentar nada",
+      "en": "It can't be forecast, better to present nothing"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Dá, com limites. Sem previsão, a decisão fica no chute.",
+      "en": "It can, with limits. Without a forecast, the decision is a guess."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "O que a diretoria precisa saber além do número?",
+     "en": "What does the board need to know besides the number?"
+    },
+    {
+     "pt": "Quanto ele pode errar, e por quê.",
+     "en": "How much it can be off, and why."
+    },
+    {
+     "pt": "Demonstração: **base + faixa + erro típico + premissa**.",
+     "en": "Walkthrough: **base + range + typical error + assumption**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Mundo 09 completo: previsão com os seus limites.",
+    "en": "World 09 complete: a forecast with its limits."
+   },
+   "quem": "otavio",
+   "id": "desafio-previsao-do-cafe.3"
+  }
+ ],
+ "diario": {
+  "pt": "Previsão profissional: testar as linhas de base, ficar com a que erra menos e apresentar **faixa, erro e premissa**.",
+  "en": "Professional forecasting: test the baselines, keep the one that errs least and present **range, error and assumption**."
+ }
+}

@@ -138,25 +138,18 @@
     "pt": "Comparar períodos equivalentes sem distorcer o resultado.",
     "en": "Compare equivalent periods without distorting the result."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "A tabela calendário",
-     "en": "The calendar table"
-    },
-    {
-     "pt": "Acumulado no ano (YTD)",
-     "en": "Year to date (YTD)"
-    },
-    {
-     "pt": "Mês contra mês e ano contra ano",
-     "en": "Month over month and year over year"
-    },
-    {
-     "pt": "Períodos equivalentes e meses incompletos",
-     "en": "Equivalent periods and incomplete months"
-    }
-   ]
+   "jogavel": true,
+   "abertura": {
+    "pt": "O Café Órion quer comparar meses e anos. Aqui moram o calendário, o acumulado no ano, o mês contra mês e o ano contra ano, e a armadilha do mês pela metade.",
+    "en": "Café Órion wants to compare months and years. Here live the calendar, year to date, month over month and year over year, and the half-finished-month trap."
+   },
+   "licoes": [
+    "a-tabela-calendario",
+    "acumulado-no-ano",
+    "mes-contra-mes-ano-contra-ano",
+    "periodos-equivalentes"
+   ],
+   "desafio": "desafio-relatorio-trimestral"
   },
   {
    "numero": "06",
@@ -175,25 +168,18 @@
     "pt": "Construir um painel feito para tomar decisões.",
     "en": "Build a dashboard made for making decisions."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "O gráfico certo para a pergunta",
-     "en": "The right chart for the question"
-    },
-    {
-     "pt": "Hierarquia: do resumo ao detalhe",
-     "en": "Hierarchy: from summary to detail"
-    },
-    {
-     "pt": "Eixos honestos e cores com sentido",
-     "en": "Honest axes and meaningful colours"
-    },
-    {
-     "pt": "Painel acessível: contraste e texto alternativo",
-     "en": "Accessible dashboards: contrast and alt text"
-    }
-   ]
+   "jogavel": true,
+   "abertura": {
+    "pt": "Hora de desenhar o painel: o gráfico certo para cada pergunta, a pirâmide invertida, eixos honestos e um painel que todo mundo consegue ler.",
+    "en": "Time to draw the dashboard: the right chart for each question, the inverted pyramid, honest axes and a dashboard everyone can read."
+   },
+   "licoes": [
+    "o-grafico-certo",
+    "hierarquia-do-painel",
+    "eixos-honestos",
+    "painel-acessivel"
+   ],
+   "desafio": "desafio-painel-da-diretoria"
   },
   {
    "numero": "07",
@@ -212,25 +198,18 @@
     "pt": "Interpretar medidas em laboratório.",
     "en": "Interpret measures in the lab."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "Contexto de linha e colunas calculadas",
-     "en": "Row context and calculated columns"
-    },
-    {
-     "pt": "CALCULATE: mudando o filtro",
-     "en": "CALCULATE: changing the filter"
-    },
-    {
-     "pt": "ALL e a porcentagem do total",
-     "en": "ALL and percentage of total"
-    },
-    {
-     "pt": "Iteradores: SUMX e AVERAGEX",
-     "en": "Iterators: SUMX and AVERAGEX"
-    }
-   ]
+   "jogavel": true,
+   "abertura": {
+    "pt": "O laboratório DAX do observatório: contexto de linha, CALCULATE, ALL e os iteradores. Você testa fórmulas e vê a matriz mudar na hora.",
+    "en": "The observatory's DAX lab: row context, CALCULATE, ALL and iterators. You test formulas and watch the matrix change on the spot."
+   },
+   "licoes": [
+    "contexto-de-linha",
+    "calculate-mudando-o-filtro",
+    "all-e-porcentagem-do-total",
+    "iteradores-sumx"
+   ],
+   "desafio": "desafio-laboratorio-dax"
   },
   {
    "numero": "08",
@@ -249,25 +228,18 @@
     "pt": "Explicar a variação da receita.",
     "en": "Explain a change in revenue."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "Efeito volume",
-     "en": "Volume effect"
-    },
-    {
-     "pt": "Efeito preço",
-     "en": "Price effect"
-    },
-    {
-     "pt": "Efeito mix",
-     "en": "Mix effect"
-    },
-    {
-     "pt": "A ponte de variação (waterfall)",
-     "en": "The variance bridge (waterfall)"
-    }
-   ]
+   "jogavel": true,
+   "abertura": {
+    "pt": "A receita mudou. Por quê? Volume, preço e mix, degrau por degrau, até a ponte de variação fechar.",
+    "en": "Revenue changed. Why? Volume, price and mix, step by step, until the variance bridge closes."
+   },
+   "licoes": [
+    "efeito-volume",
+    "efeito-preco",
+    "efeito-mix",
+    "a-ponte-de-variacao"
+   ],
+   "desafio": "desafio-variacao-livraria"
   },
   {
    "numero": "09",
@@ -286,25 +258,18 @@
     "pt": "Apresentar uma projeção com os seus limites.",
     "en": "Present a projection with its limits."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "Linha de base ingênua",
-     "en": "Naive baseline"
-    },
-    {
-     "pt": "Sazonalidade",
-     "en": "Seasonality"
-    },
-    {
-     "pt": "Cenários otimista e pessimista",
-     "en": "Optimistic and pessimistic scenarios"
-    },
-    {
-     "pt": "Medir o erro da previsão",
-     "en": "Measuring forecast error"
-    }
-   ]
+   "jogavel": true,
+   "abertura": {
+    "pt": "Prever é comparar com o simples primeiro. Linha de base, estação, cenários e o tamanho do erro: a previsão chega à diretoria com os seus limites.",
+    "en": "Forecasting means comparing with the simple first. Baseline, season, scenarios and the size of the error: the forecast reaches the board with its limits."
+   },
+   "licoes": [
+    "linha-de-base-ingenua",
+    "sazonalidade",
+    "cenarios",
+    "medir-o-erro"
+   ],
+   "desafio": "desafio-previsao-do-cafe"
   },
   {
    "numero": "10",
@@ -323,25 +288,18 @@
     "pt": "Escrever uma síntese executiva.",
     "en": "Write an executive summary."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "A mensagem em uma frase",
-     "en": "The message in one sentence"
-    },
-    {
-     "pt": "Segmentar para achar a causa",
-     "en": "Segmenting to find the cause"
-    },
-    {
-     "pt": "Da análise à recomendação",
-     "en": "From analysis to recommendation"
-    },
-    {
-     "pt": "A síntese executiva",
-     "en": "The executive summary"
-    }
-   ]
+   "jogavel": true,
+   "abertura": {
+    "pt": "Os números já falam; agora você conta a história. Mensagem em uma frase, a causa achada por segmentação, a recomendação e a síntese executiva.",
+    "en": "The numbers already speak; now you tell the story. A one-sentence message, the cause found by segmentation, the recommendation and the executive summary."
+   },
+   "licoes": [
+    "a-mensagem-em-uma-frase",
+    "segmentar-para-achar-a-causa",
+    "da-analise-a-recomendacao",
+    "a-sintese-executiva"
+   ],
+   "desafio": "desafio-a-historia-do-cafe"
   },
   {
    "numero": "11",
@@ -360,25 +318,18 @@
     "pt": "Publicar uma definição rastreável.",
     "en": "Publish a traceable definition."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "O dicionário de indicadores",
-     "en": "The indicator dictionary"
-    },
-    {
-     "pt": "Linhagem: de onde vem o número",
-     "en": "Lineage: where the number comes from"
-    },
-    {
-     "pt": "Segurança por linha",
-     "en": "Row-level security"
-    },
-    {
-     "pt": "Monitorar a qualidade",
-     "en": "Monitoring quality"
-    }
-   ]
+   "jogavel": true,
+   "abertura": {
+    "pt": "Um número só vale se todo mundo confia nele. Dicionário, linhagem, segurança por linha e qualidade: o observatório põe ordem na casa.",
+    "en": "A number is only worth something if everyone trusts it. Dictionary, lineage, row-level security and quality: the observatory puts the house in order."
+   },
+   "licoes": [
+    "o-dicionario-de-indicadores",
+    "linhagem-de-onde-vem-o-numero",
+    "seguranca-por-linha",
+    "monitorar-a-qualidade"
+   ],
+   "desafio": "desafio-definicao-rastreavel"
   },
   {
    "numero": "12",
@@ -397,25 +348,18 @@
     "pt": "Construir um painel e defender uma decisão.",
     "en": "Build a dashboard and defend a decision."
    },
-   "jogavel": false,
-   "aulas": [
-    {
-     "pt": "O caso da rede Mercúrio",
-     "en": "The Mercury network case"
-    },
-    {
-     "pt": "Modelo e medidas do caso",
-     "en": "The case's model and measures"
-    },
-    {
-     "pt": "Painel e análise de variação",
-     "en": "Dashboard and variance analysis"
-    },
-    {
-     "pt": "Defender a decisão para a diretoria",
-     "en": "Defending the decision to the board"
-    }
-   ]
+   "jogavel": true,
+   "abertura": {
+    "pt": "A última constelação. A Rede Mercúrio precisa decidir onde investir, e depois vem o projeto final: o painel da Distribuidora Andrômeda, avaliado pela rubrica do observatório.",
+    "en": "The last constellation. Rede Mercúrio needs to decide where to invest, and then comes the final project: Distribuidora Andrômeda's dashboard, scored by the observatory's rubric."
+   },
+   "licoes": [
+    "o-caso-da-rede-mercurio",
+    "modelo-e-medidas-do-caso",
+    "painel-e-variacao-do-caso",
+    "defender-a-decisao"
+   ],
+   "desafio": "projeto-final-painel-comercial"
   }
  ]
 }

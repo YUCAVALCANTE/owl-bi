@@ -1,0 +1,467 @@
+{
+ "id": "all-e-porcentagem-do-total",
+ "mundo": "07",
+ "tipo": "licao",
+ "minutos": 5,
+ "quem": "owl",
+ "titulo": {
+  "pt": "ALL e a porcentagem do total",
+  "en": "ALL and percentage of total"
+ },
+ "seo": {
+  "slug": "dax-all-porcentagem-do-total",
+  "titulo": {
+   "pt": "Porcentagem do total no DAX com ALL e CALCULATE (aula grátis)",
+   "en": "Percentage of total in DAX with ALL and CALCULATE (free lesson)"
+  },
+  "descricao": {
+   "pt": "Para mostrar quanto cada loja representa do total, o denominador precisa ignorar o filtro da linha. Aprenda ALL num laboratório DAX, grátis e do zero.",
+   "en": "To show how much each store represents of the total, the denominator must ignore the row's filter. Learn ALL in a DAX lab, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A diretora quer saber **quanto cada loja representa** da receita da rede. Em cada linha, a conta é: receita da loja ÷ receita da **rede inteira**. O problema: na linha Norte, a medida Receita só enxerga o Norte. Como pegar o total?",
+    "en": "The director wants to know **how much each store represents** of the network's revenue. On each row, the maths is: store revenue ÷ **whole network** revenue. The problem: on the Norte row, the Revenue measure only sees Norte. How do we get the total?"
+   },
+   "titulo": {
+    "pt": "O denominador teimoso",
+    "en": "The stubborn denominator"
+   }
+  },
+  {
+   "texto": {
+    "pt": "**ALL** tira os filtros de uma coluna (ou tabela). Dentro do CALCULATE, ele faz a medida ignorar o filtro de loja: CALCULATE([Receita]; ALL(Vendas[Loja])) dá **284 em toda linha**. Aí é só dividir.",
+    "en": "**ALL** removes the filters from a column (or table). Inside CALCULATE, it makes the measure ignore the store filter: CALCULATE([Revenue], ALL(Sales[Store])) gives **284 on every row**. Then you just divide."
+   },
+   "titulo": {
+    "pt": "ALL tira o filtro",
+    "en": "ALL removes the filter"
+   },
+   "termo": {
+    "termo": {
+     "pt": "ALL",
+     "en": "ALL"
+    },
+    "def": {
+     "pt": "Remove os filtros de uma coluna ou tabela dentro do CALCULATE. Base da porcentagem do total.",
+     "en": "Removes the filters from a column or table inside CALCULATE. The basis of percentage of total."
+    }
+   },
+   "formula": {
+    "pt": "% do total = DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Loja])))",
+    "en": "% of total = DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Store])))"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Crie **% da rede**: quanto cada loja representa da receita total.",
+    "en": "Create **% of network**: how much each store represents of total revenue."
+   },
+   "bancada": {
+    "tipo": "dax",
+    "tabela": {
+     "pt": "Vendas",
+     "en": "Sales"
+    },
+    "colunas": [
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "prod",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "Norte",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      10,
+      5
+     ],
+     [
+      "Norte",
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      4,
+      12
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      6,
+      5
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      8,
+      12
+     ],
+     [
+      "Centro",
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      12,
+      5
+     ]
+    ],
+    "por": "loja",
+    "nome": {
+     "pt": "% da rede",
+     "en": "% of network"
+    },
+    "alvo": {
+     "div": [
+      {
+       "f": "SOMAX",
+       "x": {
+        "mul": [
+         {
+          "col": "un"
+         },
+         {
+          "col": "preco"
+         }
+        ]
+       }
+      },
+      {
+       "calc": {
+        "f": "SOMAX",
+        "x": {
+         "mul": [
+          {
+           "col": "un"
+          },
+          {
+           "col": "preco"
+          }
+         ]
+        }
+       },
+       "todas": [
+        "loja"
+       ]
+      }
+     ]
+    },
+    "fixas": [
+     {
+      "nome": {
+       "pt": "Receita",
+       "en": "Revenue"
+      },
+      "m": {
+       "f": "SOMAX",
+       "x": {
+        "mul": [
+         {
+          "col": "un"
+         },
+         {
+          "col": "preco"
+         }
+        ]
+       }
+      },
+      "formato": "moeda"
+     },
+     {
+      "nome": {
+       "pt": "Receita da rede",
+       "en": "Network revenue"
+      },
+      "m": {
+       "calc": {
+        "f": "SOMAX",
+        "x": {
+         "mul": [
+          {
+           "col": "un"
+          },
+          {
+           "col": "preco"
+          }
+         ]
+        }
+       },
+       "todas": [
+        "loja"
+       ]
+      },
+      "formato": "moeda"
+     }
+    ],
+    "candidatas": [
+     {
+      "texto": {
+       "pt": "DIVIDIR([Receita]; [Receita])",
+       "en": "DIVIDE([Revenue], [Revenue])"
+      },
+      "m": {
+       "div": [
+        {
+         "f": "SOMAX",
+         "x": {
+          "mul": [
+           {
+            "col": "un"
+           },
+           {
+            "col": "preco"
+           }
+          ]
+         }
+        },
+        {
+         "f": "SOMAX",
+         "x": {
+          "mul": [
+           {
+            "col": "un"
+           },
+           {
+            "col": "preco"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "fb": {
+       "pt": "Receita da loja ÷ ela mesma = 100% em toda linha.",
+       "en": "Store revenue ÷ itself = 100% on every row."
+      }
+     },
+     {
+      "texto": {
+       "pt": "DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Loja])))",
+       "en": "DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Store])))"
+      },
+      "m": {
+       "div": [
+        {
+         "f": "SOMAX",
+         "x": {
+          "mul": [
+           {
+            "col": "un"
+           },
+           {
+            "col": "preco"
+           }
+          ]
+         }
+        },
+        {
+         "calc": {
+          "f": "SOMAX",
+          "x": {
+           "mul": [
+            {
+             "col": "un"
+            },
+            {
+             "col": "preco"
+            }
+           ]
+          }
+         },
+         "todas": [
+          "loja"
+         ]
+        }
+       ]
+      },
+      "fb": {
+       "pt": "Norte 34,5%, Sul 44,4%, Centro 21,1%: somam 100%.",
+       "en": "Norte 34.5%, Sul 44.4%, Centro 21.1%: they add up to 100%."
+      }
+     },
+     {
+      "texto": {
+       "pt": "DIVIDIR([Receita]; SOMA(Vendas[Unidades]))",
+       "en": "DIVIDE([Revenue], SUM(Sales[Units]))"
+      },
+      "m": {
+       "div": [
+        {
+         "f": "SOMAX",
+         "x": {
+          "mul": [
+           {
+            "col": "un"
+           },
+           {
+            "col": "preco"
+           }
+          ]
+         }
+        },
+        {
+         "f": "SOMA",
+         "c": "un"
+        }
+       ]
+      },
+      "fb": {
+       "pt": "Isso é receita por unidade (preço médio), não participação.",
+       "en": "That's revenue per unit (average price), not share."
+      }
+     }
+    ],
+    "formato": "pct"
+   },
+   "pistas": [
+    {
+     "pt": "O denominador precisa ser o mesmo em toda linha.",
+     "en": "The denominator must be the same on every row."
+    },
+    {
+     "pt": "Use o CALCULATE com ALL(Vendas[Loja]).",
+     "en": "Use CALCULATE with ALL(Sales[Store])."
+    },
+    {
+     "pt": "Demonstração: **DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Loja])))**: Norte 98 ÷ 284 = 34,5%.",
+     "en": "Walkthrough: **DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Store])))**: Norte 98 ÷ 284 = 34.5%."
+    }
+   ],
+   "explicacao": {
+    "pt": "O numerador respeita a linha; o denominador ignora a loja.",
+    "en": "The numerator respects the row; the denominator ignores the store."
+   },
+   "id": "all-e-porcentagem-do-total.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual a participação do **Sul** (126 de 284), em %? Uma casa decimal.",
+    "en": "What's **Sul**'s share (126 of 284), in %? One decimal place."
+   },
+   "valor": 44.4,
+   "tol": 0.1,
+   "erros": [],
+   "pistas": [
+    {
+     "pt": "126 ÷ 284.",
+     "en": "126 ÷ 284."
+    },
+    {
+     "pt": "≈ 0,4437.",
+     "en": "≈ 0.4437."
+    },
+    {
+     "pt": "Demonstração: **44,4%**.",
+     "en": "Walkthrough: **44.4%**."
+    }
+   ],
+   "explicacao": {
+    "pt": "O Sul é a maior loja da rede: 44,4%.",
+    "en": "Sul is the network's biggest store: 44.4%."
+   },
+   "unidade": "%",
+   "id": "all-e-porcentagem-do-total.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Na linha **Total**, quanto dá a medida % da rede?",
+    "en": "On the **Total** row, what does the % of network measure give?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "100%",
+      "en": "100%"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "No total, o numerador e o denominador são os mesmos 284.",
+      "en": "In the total, numerator and denominator are the same 284."
+     }
+    },
+    {
+     "texto": {
+      "pt": "33,3%, a média das lojas",
+      "en": "33.3%, the stores' average"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A medida não tira média: divide 284 por 284.",
+      "en": "The measure doesn't average: it divides 284 by 284."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Em branco",
+      "en": "Blank"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O denominador não é zero, então DIVIDIR devolve o número.",
+      "en": "The denominator isn't zero, so DIVIDE returns the number."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Sem filtro de loja, quanto vale [Receita]?",
+     "en": "With no store filter, what's [Revenue]?"
+    },
+    {
+     "pt": "E o denominador com ALL?",
+     "en": "And the denominator with ALL?"
+    },
+    {
+     "pt": "Demonstração: 284 ÷ 284 = **100%**. Bom sinal: as partes somam o todo.",
+     "en": "Walkthrough: 284 ÷ 284 = **100%**. A good sign: the parts add up to the whole."
+    }
+   ],
+   "explicacao": {
+    "pt": "Conferência rápida: o total de uma participação é sempre 100%.",
+    "en": "Quick check: a share's total is always 100%."
+   },
+   "id": "all-e-porcentagem-do-total.3"
+  }
+ ],
+ "diario": {
+  "pt": "**% do total** = DIVIDIR([Medida]; CALCULATE([Medida]; **ALL**(coluna))). O total dá 100%.",
+  "en": "**% of total** = DIVIDE([Measure], CALCULATE([Measure], **ALL**(column))). The total is 100%."
+ }
+}

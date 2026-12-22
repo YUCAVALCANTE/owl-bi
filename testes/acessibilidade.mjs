@@ -18,7 +18,7 @@ const ler = c => JSON.parse(readFileSync(new URL('conteudo/' + c, RAIZ), 'utf8')
 const MUNDOS = ler('mundos.json').mundos.filter(m => m.jogavel);
 const IDS = MUNDOS.flatMap(m => [...m.licoes, m.desafio]);
 const DEF = Object.fromEntries(IDS.map(id => [id, ler(`licoes/${id}.json`)]));
-const TIPOS_BANCADA = ['classificar', 'arvore', 'ordenar', 'linhas', 'estrela', 'medida'];
+const TIPOS_BANCADA = ['classificar', 'arvore', 'ordenar', 'linhas', 'estrela', 'medida', 'grafico', 'periodo', 'painel', 'dax', 'ponte', 'previsao', 'segmentar'];
 const AULA = ler(`licoes/${IDS[0]}.json`).seo.slug;
 
 // Estado com as lições antes de "ate" concluídas, e a lição "id" aberta no passo "passo"
@@ -109,6 +109,13 @@ for (const [modo, opts] of [['computador', { viewport: { width: 1280, height: 90
     }
     if (tipo === 'arvore') { await area.locator('.arv-vaga').first().click(); await area.locator('.arv-chip').first().click(); await auditar(p, 'árvore: uma vaga preenchida'); }
     if (tipo === 'linhas') { const m = area.locator('.lin-marca, .lin-col').first(); await m.click(); await auditar(p, 'linhas: depois do primeiro toque'); }
+    if (tipo === 'grafico') { await area.locator('.gr-tipo').first().click(); await auditar(p, 'gráfico: um tipo escolhido'); await area.getByRole('button', { name: /Usar este gráfico/ }).click(); await auditar(p, 'gráfico: conferido'); }
+    if (tipo === 'periodo') { await area.locator('.pe-mes').nth(13).click(); await area.locator('.pe-mes').nth(18).click(); await area.getByRole('button', { name: /Conferir os períodos/ }).click(); await auditar(p, 'período: meses marcados e conferidos'); }
+    if (tipo === 'painel') { await area.locator('.pn-vaga').first().click(); await area.locator('.pn-chip').first().click(); await area.getByRole('button', { name: /Conferir o painel/ }).click(); await auditar(p, 'painel: um visual encaixado'); }
+    if (tipo === 'dax') { await area.locator('.dx-formula').first().click(); await area.getByRole('button', { name: /Conferir a fórmula/ }).click(); await auditar(p, 'DAX: fórmula escolhida e conferida'); }
+    if (tipo === 'ponte') { await area.locator('.pt-campo:not([readonly])').first().fill('123'); await area.getByRole('button', { name: /Conferir a ponte/ }).click(); await auditar(p, 'ponte: valor digitado e conferido'); }
+    if (tipo === 'previsao') { await area.locator('.pv-metodo').first().click(); await auditar(p, 'previsão: linha de base escolhida'); }
+    if (tipo === 'segmentar') { await area.locator('[data-dim]').first().click(); await area.getByRole('button', { name: /A causa está aqui/ }).click(); await auditar(p, 'segmentar: dimensão aberta e conferida'); }
   }
 
   // fim de lição: abre no último exercício (escolha ou número) e responde certo

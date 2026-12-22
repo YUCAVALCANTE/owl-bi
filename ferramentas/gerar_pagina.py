@@ -126,6 +126,7 @@ def jogo():
     {arte.defs_owl()}
     {arte.simbolos()}
     {arte.glifos_simbolos()}
+    {arte.visuais_simbolos()}
     {arte.icone_simbolo()}
 </defs></svg>
 <template id="tpl-owl"><svg viewBox="0 0 240 240">{arte.owl("owl", "v")}</svg></template>

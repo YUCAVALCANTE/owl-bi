@@ -1,0 +1,280 @@
+{
+ "id": "o-dicionario-de-indicadores",
+ "mundo": "11",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "O dicionário de indicadores",
+  "en": "The indicator dictionary"
+ },
+ "seo": {
+  "slug": "dicionario-de-dados-indicadores-kpi",
+  "titulo": {
+   "pt": "Dicionário de indicadores: como documentar um KPI (aula grátis)",
+   "en": "Indicator dictionary: how to document a KPI (free lesson)"
+  },
+  "descricao": {
+   "pt": "Nome, fórmula, grão, filtros, dono e atualização: o que todo indicador precisa ter escrito para duas áreas não discutirem números diferentes. Grátis.",
+   "en": "Name, formula, grain, filters, owner and refresh: what every indicator needs written down so two departments don't argue over different numbers. Free."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Reunião na Nebulosa: o comercial diz que há **12 mil clientes ativos**; o marketing diz **9 mil**. Os dois estão certos: cada um conta de um jeito. Sem uma definição escrita, o número vira opinião.",
+    "en": "Meeting at Nebulosa: sales says there are **12 thousand active customers**; marketing says **9 thousand**. Both are right: each counts differently. Without a written definition, the number becomes an opinion."
+   },
+   "titulo": {
+    "pt": "Dois números para a mesma coisa",
+    "en": "Two numbers for the same thing"
+   }
+  },
+  {
+   "texto": {
+    "pt": "O **dicionário de indicadores** fixa cada definição: **nome**, **pergunta** que responde, **fórmula**, **grão** (por cliente, por dia...), **filtros** (o que entra e o que sai), **dono** e **frequência** de atualização.",
+    "en": "The **indicator dictionary** pins down each definition: **name**, the **question** it answers, **formula**, **grain** (per customer, per day...), **filters** (what's in and what's out), **owner** and refresh **frequency**."
+   },
+   "titulo": {
+    "pt": "Uma definição só",
+    "en": "One single definition"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Dicionário de indicadores",
+     "en": "Indicator dictionary"
+    },
+    "def": {
+     "pt": "Documento com a definição oficial de cada indicador: fórmula, grão, filtros, dono e atualização.",
+     "en": "A document with each indicator's official definition: formula, grain, filters, owner and refresh."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual definição de **cliente ativo** está pronta para o dicionário?",
+    "en": "Which definition of **active customer** is ready for the dictionary?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Clientes com pelo menos 1 compra paga nos últimos 90 dias, contados por CPF, sem funcionários; dono: CRM; atualiza todo dia",
+      "en": "Customers with at least 1 paid purchase in the last 90 days, counted by tax ID, excluding staff; owner: CRM; refreshed daily"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Fórmula, janela, grão, filtro, dono e atualização.",
+      "en": "Formula, window, grain, filter, owner and refresh."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Clientes que compram com frequência",
+      "en": "Customers who buy often"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "“Frequência” é quanto? Cada área vai contar diferente.",
+      "en": "“Often” is how much? Each department will count differently."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Clientes ativos no sistema",
+      "en": "Customers active in the system"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Circular: ativo é quem é ativo.",
+      "en": "Circular: active is whoever is active."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Duas pessoas, lendo a definição, chegariam no mesmo número?",
+     "en": "Would two people reading the definition arrive at the same number?"
+    },
+    {
+     "pt": "Procure janela de tempo, grão e filtros.",
+     "en": "Look for a time window, grain and filters."
+    },
+    {
+     "pt": "Demonstração: **90 dias, por CPF, sem funcionários, dono CRM, diário**.",
+     "en": "Walkthrough: **90 days, by tax ID, excluding staff, CRM owner, daily**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Definição boa não deixa espaço para dois números.",
+    "en": "A good definition leaves no room for two numbers."
+   },
+   "id": "o-dicionario-de-indicadores.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Quais itens fazem parte da ficha de um indicador no dicionário?",
+    "en": "Which items belong on an indicator's dictionary entry?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "sim",
+      "texto": {
+       "pt": "Vai na ficha",
+       "en": "Goes on the entry"
+      }
+     },
+     {
+      "id": "nao",
+      "texto": {
+       "pt": "Não vai",
+       "en": "Doesn't"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Fórmula",
+       "en": "Formula"
+      },
+      "certa": "sim"
+     },
+     {
+      "texto": {
+       "pt": "Grão (por cliente, por dia...)",
+       "en": "Grain (per customer, per day...)"
+      },
+      "certa": "sim"
+     },
+     {
+      "texto": {
+       "pt": "Dono do indicador",
+       "en": "Indicator owner"
+      },
+      "certa": "sim"
+     },
+     {
+      "texto": {
+       "pt": "A cor do cartão no painel",
+       "en": "The card's colour on the dashboard"
+      },
+      "certa": "nao",
+      "fb": {
+       "pt": "É visual, não definição.",
+       "en": "That's visual, not definition."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Filtros: o que entra e o que sai",
+       "en": "Filters: what's in and what's out"
+      },
+      "certa": "sim"
+     },
+     {
+      "texto": {
+       "pt": "O nome de quem pediu o painel",
+       "en": "The name of who asked for the dashboard"
+      },
+      "certa": "nao",
+      "fb": {
+       "pt": "Quem pediu não define o número; o dono sim.",
+       "en": "Who asked doesn't define the number; the owner does."
+      }
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "O que muda o número?",
+     "en": "What changes the number?"
+    },
+    {
+     "pt": "Fórmula, grão e filtros mudam; a cor não.",
+     "en": "Formula, grain and filters change it; colour doesn't."
+    },
+    {
+     "pt": "Demonstração: **fórmula, grão, dono, filtros** vão; **cor e quem pediu** não.",
+     "en": "Walkthrough: **formula, grain, owner, filters** go in; **colour and who asked** don't."
+    }
+   ],
+   "explicacao": {
+    "pt": "A ficha guarda tudo que muda o número, e quem responde por ele.",
+    "en": "The entry holds everything that changes the number, and who answers for it."
+   },
+   "id": "o-dicionario-de-indicadores.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Comercial (12 mil) e marketing (9 mil) contam cliente ativo diferente. Qual é o próximo passo?",
+    "en": "Sales (12 thousand) and marketing (9 thousand) count active customers differently. What's the next step?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Combinar uma definição com o dono do indicador, publicar no dicionário e usar nos dois painéis",
+      "en": "Agree one definition with the indicator's owner, publish it in the dictionary and use it on both dashboards"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Uma definição, um número, todos os painéis.",
+      "en": "One definition, one number, every dashboard."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Fazer a média: 10,5 mil",
+      "en": "Take the average: 10.5 thousand"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A média de duas definições não é definição nenhuma.",
+      "en": "The average of two definitions isn't any definition."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Deixar cada área com o seu número",
+      "en": "Let each department keep its own number"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A discussão volta em toda reunião.",
+      "en": "The argument comes back in every meeting."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quem decide a definição?",
+     "en": "Who decides the definition?"
+    },
+    {
+     "pt": "E onde ela fica escrita?",
+     "en": "And where is it written?"
+    },
+    {
+     "pt": "Demonstração: **dono decide, dicionário publica, painéis usam**.",
+     "en": "Walkthrough: **owner decides, dictionary publishes, dashboards use**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Governança começa por uma definição só.",
+    "en": "Governance starts with one single definition."
+   },
+   "quem": "otavio",
+   "id": "o-dicionario-de-indicadores.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Dicionário**: nome, pergunta, fórmula, grão, filtros, dono e atualização. Uma definição, um número.",
+  "en": "**Dictionary**: name, question, formula, grain, filters, owner and refresh. One definition, one number."
+ }
+}

@@ -1,0 +1,257 @@
+{
+ "id": "linhagem-de-onde-vem-o-numero",
+ "mundo": "11",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Linhagem: de onde vem o número",
+  "en": "Lineage: where the number comes from"
+ },
+ "seo": {
+  "slug": "linhagem-de-dados-data-lineage",
+  "titulo": {
+   "pt": "Linhagem de dados (data lineage): de onde vem o número do painel (aula grátis)",
+   "en": "Data lineage: where the dashboard number comes from (free lesson)"
+  },
+  "descricao": {
+   "pt": "Do caixa da loja ao cartão do painel: monte a cadeia de linhagem e aprenda a investigar um número estranho voltando passo a passo, grátis e do zero.",
+   "en": "From the store till to the dashboard card: build the lineage chain and learn to investigate a strange number by stepping back, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "O painel diz que a loja Sul 1 vendeu **zero** ontem. Caiu o movimento? Ou o dado se perdeu no caminho? Para saber, eu sigo a **linhagem**: o caminho do número, da fonte até o painel.",
+    "en": "The dashboard says store Sul 1 sold **zero** yesterday. Did business drop? Or did the data get lost on the way? To know, I follow the **lineage**: the number's path, from source to dashboard."
+   },
+   "titulo": {
+    "pt": "O zero suspeito",
+    "en": "The suspicious zero"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Linhagem",
+     "en": "Lineage"
+    },
+    "def": {
+     "pt": "O caminho de um dado: sistema de origem, extração, tratamento, modelo, medida, painel.",
+     "en": "A piece of data's path: source system, extraction, cleaning, model, measure, dashboard."
+    }
+   }
+  },
+  {
+   "texto": {
+    "pt": "Investigar é andar **de trás para frente**: o painel mostra a medida; a medida lê o modelo; o modelo vem da tabela tratada; a tabela tratada vem da extração; a extração vem do caixa. Em algum degrau o número mudou.",
+    "en": "Investigating means walking **backwards**: the dashboard shows the measure; the measure reads the model; the model comes from the cleaned table; the cleaned table comes from the extraction; the extraction comes from the till. On some step the number changed."
+   },
+   "titulo": {
+    "pt": "De trás para frente",
+    "en": "Backwards"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte a linhagem do número “Receita” da fonte até o painel.",
+    "en": "Build the lineage of the “Revenue” number from source to dashboard."
+   },
+   "bancada": {
+    "tipo": "ordenar",
+    "cartoes": [
+     {
+      "texto": {
+       "pt": "Caixa da loja (sistema de origem)",
+       "en": "Store till (source system)"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Extração diária para o banco",
+       "en": "Daily extraction to the database"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Tabela tratada (sem duplicatas, datas certas)",
+       "en": "Cleaned table (no duplicates, correct dates)"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Modelo estrela",
+       "en": "Star model"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Medida Receita",
+       "en": "Revenue measure"
+      }
+     },
+     {
+      "texto": {
+       "pt": "Cartão no painel",
+       "en": "Card on the dashboard"
+      }
+     }
+    ],
+    "embaralho": [
+     4,
+     1,
+     5,
+     0,
+     3,
+     2
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Onde o número nasce?",
+     "en": "Where is the number born?"
+    },
+    {
+     "pt": "Ele passa por extração, tratamento e modelo antes da medida.",
+     "en": "It goes through extraction, cleaning and model before the measure."
+    },
+    {
+     "pt": "Demonstração: **caixa → extração → tabela tratada → modelo → medida → painel**.",
+     "en": "Walkthrough: **till → extraction → cleaned table → model → measure → dashboard**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Seis degraus: o número tem endereço em cada um.",
+    "en": "Six steps: the number has an address on each one."
+   },
+   "id": "linhagem-de-onde-vem-o-numero.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "O painel mostra zero para a Sul 1. O caixa da loja mostra R$ 4 mil de vendas ontem. Onde investigar **primeiro**?",
+    "en": "The dashboard shows zero for Sul 1. The store till shows $4 thousand in sales yesterday. Where do you investigate **first**?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Na extração: o caixa tem venda, então o dado se perdeu entre a fonte e o banco",
+      "en": "In the extraction: the till has sales, so the data got lost between source and database"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A fonte está certa; o primeiro degrau depois dela é a extração.",
+      "en": "The source is right; the first step after it is extraction."
+     }
+    },
+    {
+     "texto": {
+      "pt": "No gráfico do painel",
+      "en": "In the dashboard chart"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O painel só mostra o que recebe.",
+      "en": "The dashboard only shows what it receives."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Ligar para a loja e perguntar se abriu",
+      "en": "Call the store and ask whether it opened"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O caixa já mostra que abriu e vendeu.",
+      "en": "The till already shows it opened and sold."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "A fonte tem o número certo.",
+     "en": "The source has the right number."
+    },
+    {
+     "pt": "Qual é o próximo degrau depois da fonte?",
+     "en": "What's the next step after the source?"
+    },
+    {
+     "pt": "Demonstração: fonte ok → olhar a **extração** de ontem.",
+     "en": "Walkthrough: source ok → look at yesterday's **extraction**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Linhagem transforma “o número está errado” em “o número se perdeu aqui”.",
+    "en": "Lineage turns “the number is wrong” into “the number got lost here”."
+   },
+   "id": "linhagem-de-onde-vem-o-numero.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Vão mudar a regra de tratamento das devoluções. Por que a linhagem ajuda **antes** da mudança?",
+    "en": "The cleaning rule for returns is going to change. Why does lineage help **before** the change?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Mostra quais medidas e painéis dependem daquela tabela, para avisar quem vai ver o número mudar",
+      "en": "It shows which measures and dashboards depend on that table, to warn whoever will see the number change"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "É a análise de impacto.",
+      "en": "That's impact analysis."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não ajuda: linhagem só serve para erros",
+      "en": "It doesn't: lineage is only for errors"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Serve também para prever o impacto de mudanças.",
+      "en": "It also serves to predict the impact of changes."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Apaga os dados antigos",
+      "en": "It deletes the old data"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Linhagem é um mapa, não uma ferramenta de apagar.",
+      "en": "Lineage is a map, not a deletion tool."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quem usa a tabela tratada?",
+     "en": "Who uses the cleaned table?"
+    },
+    {
+     "pt": "Siga a linhagem para a frente.",
+     "en": "Follow the lineage forwards."
+    },
+    {
+     "pt": "Demonstração: para a frente, a linhagem lista **todos os painéis afetados**.",
+     "en": "Walkthrough: forwards, lineage lists **every affected dashboard**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Para trás: investigar. Para a frente: avisar.",
+    "en": "Backwards: investigate. Forwards: warn."
+   },
+   "id": "linhagem-de-onde-vem-o-numero.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Linhagem**: fonte → extração → tratamento → modelo → medida → painel. Para trás investiga, para a frente mede o impacto.",
+  "en": "**Lineage**: source → extraction → cleaning → model → measure → dashboard. Backwards investigates, forwards measures impact."
+ }
+}

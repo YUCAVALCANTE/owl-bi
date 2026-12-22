@@ -1,0 +1,1194 @@
+{
+ "id": "projeto-final-painel-comercial",
+ "mundo": "12",
+ "tipo": "projeto",
+ "minutos": 15,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Projeto final: o painel da Distribuidora Andrômeda",
+  "en": "Final project: Distribuidora Andrômeda's dashboard"
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A Distribuidora Andrômeda pediu um **painel de performance comercial** com dicionário, esquema estrela, análise de variação e nota executiva. Você faz tudo sozinha agora: a rubrica do observatório avalia **Compreensão (20%)**, **Aplicação (30%)**, **Transferência (30%)** e **Justificativa (20%)**. Para passar: **80%** e todos os critérios essenciais. Acertar de primeira vale 1; com duas pistas, 0,75; errar ou ver a demonstração, 0. Se não passar, você refaz.",
+    "en": "Distribuidora Andrômeda asked for a **sales performance dashboard** with a dictionary, star schema, variance analysis and executive note. You do it all on your own now: the observatory's rubric scores **Understanding (20%)**, **Application (30%)**, **Transfer (30%)** and **Justification (20%)**. To pass: **80%** and every essential criterion. Right first time scores 1; with two hints, 0.75; a mistake or the walkthrough, 0. If you don't pass, you redo it."
+   },
+   "titulo": {
+    "pt": "O pedido da Andrômeda",
+    "en": "Andrômeda's request"
+   },
+   "bancada": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Vendas da Distribuidora Andrômeda",
+     "en": "Distribuidora Andrômeda sales"
+    },
+    "colunas": [
+     {
+      "id": "reg",
+      "pt": "Região",
+      "en": "Region",
+      "tipo": "texto"
+     },
+     {
+      "id": "cat",
+      "pt": "Categoria",
+      "en": "Category",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "Norte",
+      {
+       "pt": "Cadernos",
+       "en": "Notebooks"
+      },
+      100,
+      10
+     ],
+     [
+      "Norte",
+      {
+       "pt": "Canetas",
+       "en": "Pens"
+      },
+      400,
+      2
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Cadernos",
+       "en": "Notebooks"
+      },
+      300,
+      10
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Canetas",
+       "en": "Pens"
+      },
+      200,
+      2
+     ],
+     [
+      "Leste",
+      {
+       "pt": "Cadernos",
+       "en": "Notebooks"
+      },
+      50,
+      10
+     ],
+     [
+      "Leste",
+      {
+       "pt": "Canetas",
+       "en": "Pens"
+      },
+      500,
+      2
+     ]
+    ]
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A diretora da Andrômeda diz: “quero um painel com tudo das vendas”. Qual pergunta você leva para ela?",
+    "en": "Andrômeda's director says: “I want a dashboard with everything about sales”. Which question do you bring her?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Que decisão comercial o painel vai apoiar este trimestre: onde pôr esforço de venda (região, canal ou categoria)?",
+      "en": "Which sales decision will the dashboard support this quarter: where to put sales effort (region, channel or category)?"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "A pergunta nasce da decisão.",
+      "en": "The question is born from the decision."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Quantos gráficos cabem na tela?",
+      "en": "How many charts fit on the screen?"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Formato antes da pergunta.",
+      "en": "Format before the question."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Nenhuma: fazer o painel com tudo e ver o que ela usa",
+      "en": "None: build the everything-dashboard and see what she uses"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O painel com tudo é o pedido vago do Mundo 01.",
+      "en": "The everything-dashboard is World 01's vague request."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Mundo 01: que decisão esse número muda?",
+     "en": "World 01: which decision does this number change?"
+    },
+    {
+     "pt": "Procure a pergunta ligada a uma ação.",
+     "en": "Look for the question tied to an action."
+    },
+    {
+     "pt": "Demonstração: **“que decisão comercial o painel apoia?”**.",
+     "en": "Walkthrough: **“which sales decision does the dashboard support?”**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Pergunta de negócio definida.",
+    "en": "Business question defined."
+   },
+   "rubrica": "compreensao",
+   "essencial": {
+    "pt": "Pergunta de negócio ligada a uma decisão",
+    "en": "Business question tied to a decision"
+   },
+   "id": "projeto-final-painel-comercial.1"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual ficha vai para o **dicionário** como “Receita”?",
+    "en": "Which entry goes in the **dictionary** as “Revenue”?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Soma de unidades × preço por linha de venda, sem devoluções, por região e mês; dono: Comercial; atualiza todo dia às 6h",
+      "en": "Sum of units × price per sales row, excluding returns, by region and month; owner: Sales; refreshed daily at 6 am"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Fórmula, filtro, grão, dono e atualização.",
+      "en": "Formula, filter, grain, owner and refresh."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O dinheiro que entra",
+      "en": "The money coming in"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Vago demais: cada área conta de um jeito.",
+      "en": "Too vague: each department counts differently."
+     }
+    },
+    {
+     "texto": {
+      "pt": "SOMA(Unidades) × SOMA(Preço)",
+      "en": "SUM(Units) × SUM(Price)"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Multiplica totais: o erro do Mundo 07.",
+      "en": "It multiplies totals: World 07's mistake."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Mundo 11: o que a ficha precisa ter?",
+     "en": "World 11: what must the entry have?"
+    },
+    {
+     "pt": "Fórmula certa (linha a linha), grão, filtro, dono, atualização.",
+     "en": "The right formula (row by row), grain, filter, owner, refresh."
+    },
+    {
+     "pt": "Demonstração: **unidades × preço por linha, sem devoluções, região e mês, Comercial, 6h**.",
+     "en": "Walkthrough: **units × price per row, no returns, region and month, Sales, 6 am**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Definição publicada.",
+    "en": "Definition published."
+   },
+   "rubrica": "compreensao",
+   "id": "projeto-final-painel-comercial.2"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte o esquema estrela: cada coluna é **fato** ou **dimensão**?",
+    "en": "Build the star schema: is each column a **fact** or a **dimension**?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "fato",
+      "texto": {
+       "pt": "Fato",
+       "en": "Fact"
+      }
+     },
+     {
+      "id": "dim",
+      "texto": {
+       "pt": "Dimensão",
+       "en": "Dimension"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "Unidades vendidas",
+       "en": "Units sold"
+      },
+      "certa": "fato"
+     },
+     {
+      "texto": {
+       "pt": "Região do cliente",
+       "en": "Customer region"
+      },
+      "certa": "dim"
+     },
+     {
+      "texto": {
+       "pt": "Preço praticado",
+       "en": "Price charged"
+      },
+      "certa": "fato"
+     },
+     {
+      "texto": {
+       "pt": "Categoria do produto",
+       "en": "Product category"
+      },
+      "certa": "dim"
+     },
+     {
+      "texto": {
+       "pt": "Data da venda (ligada ao calendário)",
+       "en": "Sale date (linked to the calendar)"
+      },
+      "certa": "dim",
+      "fb": {
+       "pt": "A data liga o fato à dimensão Calendário.",
+       "en": "The date links the fact to the Calendar dimension."
+      }
+     },
+     {
+      "texto": {
+       "pt": "Canal (vendedor ou portal)",
+       "en": "Channel (sales rep or portal)"
+      },
+      "certa": "dim"
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Números do acontecimento → fato.",
+     "en": "Event numbers → fact."
+    },
+    {
+     "pt": "Quem, o quê, onde, quando → dimensões.",
+     "en": "Who, what, where, when → dimensions."
+    },
+    {
+     "pt": "Demonstração: **fato** = unidades, preço. **Dimensões** = região, categoria, data, canal.",
+     "en": "Walkthrough: **fact** = units, price. **Dimensions** = region, category, date, channel."
+    }
+   ],
+   "explicacao": {
+    "pt": "Estrela montada.",
+    "en": "Star built."
+   },
+   "rubrica": "aplicacao",
+   "essencial": {
+    "pt": "Esquema estrela com fato e dimensões",
+    "en": "Star schema with fact and dimensions"
+   },
+   "id": "projeto-final-painel-comercial.3"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Crie a medida **% da receita** de cada região (precisa dar certo em todas as linhas e no total).",
+    "en": "Create the **% of revenue** measure for each region (it must be right on every row and in the total)."
+   },
+   "bancada": {
+    "tipo": "dax",
+    "tabela": {
+     "pt": "Vendas da Distribuidora Andrômeda",
+     "en": "Distribuidora Andrômeda sales"
+    },
+    "colunas": [
+     {
+      "id": "reg",
+      "pt": "Região",
+      "en": "Region",
+      "tipo": "texto"
+     },
+     {
+      "id": "cat",
+      "pt": "Categoria",
+      "en": "Category",
+      "tipo": "texto"
+     },
+     {
+      "id": "un",
+      "pt": "Unidades",
+      "en": "Units",
+      "tipo": "num"
+     },
+     {
+      "id": "preco",
+      "pt": "Preço",
+      "en": "Price",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "Norte",
+      {
+       "pt": "Cadernos",
+       "en": "Notebooks"
+      },
+      100,
+      10
+     ],
+     [
+      "Norte",
+      {
+       "pt": "Canetas",
+       "en": "Pens"
+      },
+      400,
+      2
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Cadernos",
+       "en": "Notebooks"
+      },
+      300,
+      10
+     ],
+     [
+      "Sul",
+      {
+       "pt": "Canetas",
+       "en": "Pens"
+      },
+      200,
+      2
+     ],
+     [
+      "Leste",
+      {
+       "pt": "Cadernos",
+       "en": "Notebooks"
+      },
+      50,
+      10
+     ],
+     [
+      "Leste",
+      {
+       "pt": "Canetas",
+       "en": "Pens"
+      },
+      500,
+      2
+     ]
+    ],
+    "por": "reg",
+    "nome": {
+     "pt": "% da receita",
+     "en": "% of revenue"
+    },
+    "alvo": {
+     "div": [
+      {
+       "f": "SOMAX",
+       "x": {
+        "mul": [
+         {
+          "col": "un"
+         },
+         {
+          "col": "preco"
+         }
+        ]
+       }
+      },
+      {
+       "calc": {
+        "f": "SOMAX",
+        "x": {
+         "mul": [
+          {
+           "col": "un"
+          },
+          {
+           "col": "preco"
+          }
+         ]
+        }
+       },
+       "todas": [
+        "reg"
+       ]
+      }
+     ]
+    },
+    "fixas": [
+     {
+      "nome": {
+       "pt": "Receita",
+       "en": "Revenue"
+      },
+      "m": {
+       "f": "SOMAX",
+       "x": {
+        "mul": [
+         {
+          "col": "un"
+         },
+         {
+          "col": "preco"
+         }
+        ]
+       }
+      },
+      "formato": "moeda"
+     }
+    ],
+    "candidatas": [
+     {
+      "texto": {
+       "pt": "DIVIDIR([Receita]; [Receita])",
+       "en": "DIVIDE([Revenue], [Revenue])"
+      },
+      "m": {
+       "div": [
+        {
+         "f": "SOMAX",
+         "x": {
+          "mul": [
+           {
+            "col": "un"
+           },
+           {
+            "col": "preco"
+           }
+          ]
+         }
+        },
+        {
+         "f": "SOMAX",
+         "x": {
+          "mul": [
+           {
+            "col": "un"
+           },
+           {
+            "col": "preco"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "fb": {
+       "pt": "Dá 100% em toda linha.",
+       "en": "It gives 100% on every row."
+      }
+     },
+     {
+      "texto": {
+       "pt": "DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Região])))",
+       "en": "DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Region])))"
+      },
+      "m": {
+       "div": [
+        {
+         "f": "SOMAX",
+         "x": {
+          "mul": [
+           {
+            "col": "un"
+           },
+           {
+            "col": "preco"
+           }
+          ]
+         }
+        },
+        {
+         "calc": {
+          "f": "SOMAX",
+          "x": {
+           "mul": [
+            {
+             "col": "un"
+            },
+            {
+             "col": "preco"
+            }
+           ]
+          }
+         },
+         "todas": [
+          "reg"
+         ]
+        }
+       ]
+      },
+      "fb": {
+       "pt": "Norte 27%, Sul 51%, Leste 22%.",
+       "en": "Norte 27%, Sul 51%, Leste 22%."
+      }
+     },
+     {
+      "texto": {
+       "pt": "DIVIDIR(SOMA(Vendas[Unidades]); CALCULATE(SOMA(Vendas[Unidades]); ALL(Vendas[Região])))",
+       "en": "DIVIDE(SUM(Sales[Units]), CALCULATE(SUM(Sales[Units]), ALL(Sales[Region])))"
+      },
+      "m": {
+       "div": [
+        {
+         "f": "SOMA",
+         "c": "un"
+        },
+        {
+         "calc": {
+          "f": "SOMA",
+          "c": "un"
+         },
+         "todas": [
+          "reg"
+         ]
+        }
+       ]
+      },
+      "fb": {
+       "pt": "Participação em unidades: caneta de R$ 2 pesa igual a caderno de R$ 10.",
+       "en": "Share in units: a $2 pen weighs the same as a $10 notebook."
+      }
+     }
+    ],
+    "formato": "pct"
+   },
+   "pistas": [
+    {
+     "pt": "Numerador: receita da linha. Denominador: receita sem filtro de região.",
+     "en": "Numerator: the row's revenue. Denominator: revenue without the region filter."
+    },
+    {
+     "pt": "CALCULATE com ALL(Região).",
+     "en": "CALCULATE with ALL(Region)."
+    },
+    {
+     "pt": "Demonstração: **DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Região])))**.",
+     "en": "Walkthrough: **DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Region])))**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Medida certa em todos os contextos.",
+    "en": "Measure right in every context."
+   },
+   "rubrica": "aplicacao",
+   "essencial": {
+    "pt": "Medida certa em todos os filtros",
+    "en": "Measure right in every filter"
+   },
+   "id": "projeto-final-painel-comercial.4"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Monte o painel de performance comercial.",
+    "en": "Build the sales performance dashboard."
+   },
+   "bancada": {
+    "tipo": "painel",
+    "titulo": {
+     "pt": "Distribuidora Andrômeda · Performance comercial",
+     "en": "Distribuidora Andrômeda · Sales performance"
+    },
+    "vagas": [
+     {
+      "id": "k1",
+      "rot": {
+       "pt": "Topo · número 1",
+       "en": "Top · number 1"
+      },
+      "area": "kpi"
+     },
+     {
+      "id": "k2",
+      "rot": {
+       "pt": "Topo · número 2",
+       "en": "Top · number 2"
+      },
+      "area": "kpi"
+     },
+     {
+      "id": "k3",
+      "rot": {
+       "pt": "Topo · número 3",
+       "en": "Top · number 3"
+      },
+      "area": "kpi"
+     },
+     {
+      "id": "principal",
+      "rot": {
+       "pt": "Centro · tendência",
+       "en": "Middle · trend"
+      },
+      "area": "principal"
+     },
+     {
+      "id": "lado",
+      "rot": {
+       "pt": "Centro · comparação",
+       "en": "Middle · comparison"
+      },
+      "area": "lado"
+     },
+     {
+      "id": "detalhe",
+      "rot": {
+       "pt": "Embaixo · detalhe",
+       "en": "Bottom · detail"
+      },
+      "area": "detalhe"
+     }
+    ],
+    "opcoes": [
+     {
+      "id": "kpi_ticket",
+      "texto": {
+       "pt": "Cartão: Ticket médio",
+       "en": "Card: Average ticket"
+      },
+      "icone": "cartao"
+     },
+     {
+      "id": "rosca3d",
+      "texto": {
+       "pt": "Rosca 3D: Receita por loja",
+       "en": "3D donut: Revenue by store"
+      },
+      "icone": "rosca3d",
+      "fb": {
+       "pt": "Rosca 3D distorce as fatias (a da frente parece maior). Para comparar lojas, barras.",
+       "en": "A 3D donut distorts the slices (the front one looks bigger). To compare stores, bars."
+      }
+     },
+     {
+      "id": "tabela_prod",
+      "texto": {
+       "pt": "Tabela: Detalhe por produto",
+       "en": "Table: Detail by product"
+      },
+      "icone": "tabela"
+     },
+     {
+      "id": "kpi_receita",
+      "texto": {
+       "pt": "Cartão: Receita do mês",
+       "en": "Card: Month revenue"
+      },
+      "icone": "cartao"
+     },
+     {
+      "id": "barras_loja",
+      "texto": {
+       "pt": "Barras: Receita por loja",
+       "en": "Bars: Revenue by store"
+      },
+      "icone": "barras"
+     },
+     {
+      "id": "linha_mes",
+      "texto": {
+       "pt": "Linha: Receita por mês",
+       "en": "Line: Revenue by month"
+      },
+      "icone": "linha"
+     },
+     {
+      "id": "kpi_yoy",
+      "texto": {
+       "pt": "Cartão: Crescimento YoY",
+       "en": "Card: YoY growth"
+      },
+      "icone": "cartao"
+     }
+    ],
+    "solucao": {
+     "k1": [
+      "kpi_receita",
+      "kpi_yoy",
+      "kpi_ticket"
+     ],
+     "k2": [
+      "kpi_receita",
+      "kpi_yoy",
+      "kpi_ticket"
+     ],
+     "k3": [
+      "kpi_receita",
+      "kpi_yoy",
+      "kpi_ticket"
+     ],
+     "principal": "linha_mes",
+     "lado": "barras_loja",
+     "detalhe": "tabela_prod"
+    },
+    "ok": {
+     "pt": "Painel de performance pronto: resumo, tendência, comparação e detalhe.",
+     "en": "Performance dashboard ready: summary, trend, comparison and detail."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Pirâmide invertida.",
+     "en": "Inverted pyramid."
+    },
+    {
+     "pt": "Rosca 3D distorce.",
+     "en": "The 3D donut distorts."
+    },
+    {
+     "pt": "Demonstração: topo = **três cartões**; centro = **linha** e **barras**; embaixo = **tabela**.",
+     "en": "Walkthrough: top = **three cards**; middle = **line** and **bars**; bottom = **table**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Painel no ar.",
+    "en": "Dashboard live."
+   },
+   "rubrica": "aplicacao",
+   "id": "projeto-final-painel-comercial.5"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Explique a variação da receita: 16.000 (2025) → 19.000 (2026). Preço médio de 2025 = R$ 4; mix de 2025 = 25% cadernos, 75% canetas. Cadernos: 1.000 → 1.000 un., R$ 10 → 11. Canetas: 3.000 → 4.000 un., R$ 2.",
+    "en": "Explain the revenue change: 16,000 (2025) → 19,000 (2026). 2025 average price = $4; 2025 mix = 25% notebooks, 75% pens. Notebooks: 1,000 → 1,000 units, $10 → 11. Pens: 3,000 → 4,000 units, $2."
+   },
+   "bancada": {
+    "tipo": "ponte",
+    "inicio": {
+     "rot": {
+      "pt": "Receita 2025",
+      "en": "Revenue 2025"
+     },
+     "v": 16000
+    },
+    "fim": {
+     "rot": {
+      "pt": "Receita 2026",
+      "en": "Revenue 2026"
+     },
+     "v": 19000
+    },
+    "formato": "moeda",
+    "tol": 0.5,
+    "efeitos": [
+     {
+      "id": "vol",
+      "rot": {
+       "pt": "Efeito volume",
+       "en": "Volume effect"
+      },
+      "v": 4000,
+      "fb": {
+       "pt": "(5.000 − 4.000) × R$ 4.",
+       "en": "(5,000 − 4,000) × $4."
+      }
+     },
+     {
+      "id": "preco",
+      "rot": {
+       "pt": "Efeito preço",
+       "en": "Price effect"
+      },
+      "v": 1000,
+      "fb": {
+       "pt": "Só cadernos mudaram: R$ 1 × 1.000.",
+       "en": "Only notebooks changed: $1 × 1,000."
+      }
+     },
+     {
+      "id": "mix",
+      "rot": {
+       "pt": "Efeito mix",
+       "en": "Mix effect"
+      },
+      "v": -2000,
+      "fb": {
+       "pt": "Com o mix antigo, 5.000 seriam 1.250 cadernos e 3.750 canetas: −250 × 10 + 250 × 2.",
+       "en": "At the old mix, 5,000 would be 1,250 notebooks and 3,750 pens: −250 × 10 + 250 × 2."
+      }
+     }
+    ],
+    "ok": {
+     "pt": "16.000 + 4.000 + 1.000 − 2.000 = 19.000. Fecha.",
+     "en": "16,000 + 4,000 + 1,000 − 2,000 = 19,000. It closes."
+    },
+    "titulo": {
+     "pt": "Ponte da receita da Andrômeda",
+     "en": "Andrômeda revenue bridge"
+    }
+   },
+   "pistas": [
+    {
+     "pt": "Volume com o preço médio antigo; preço com o volume novo.",
+     "en": "Volume at the old average price; price at the new volume."
+    },
+    {
+     "pt": "Mix: compare 1.250/3.750 com 1.000/4.000.",
+     "en": "Mix: compare 1,250/3,750 with 1,000/4,000."
+    },
+    {
+     "pt": "Demonstração: volume **4.000**, preço **1.000**, mix **−2.000**.",
+     "en": "Walkthrough: volume **4,000**, price **1,000**, mix **−2,000**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Ponte fechada.",
+    "en": "Bridge closed."
+   },
+   "rubrica": "transferencia",
+   "essencial": {
+    "pt": "Ponte de variação que fecha",
+    "en": "A variance bridge that closes"
+   },
+   "id": "projeto-final-painel-comercial.6"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Os clientes ativos caíram de 240 para 210. Ache onde a queda se concentra.",
+    "en": "Active customers fell from 240 to 210. Find where the drop concentrates."
+   },
+   "bancada": {
+    "tipo": "segmentar",
+    "formato": "num",
+    "total": {
+     "rot": {
+      "pt": "Clientes ativos da Andrômeda, T1 → T2 2026",
+      "en": "Andrômeda active customers, Q1 → Q2 2026"
+     },
+     "antes": 240,
+     "depois": 210
+    },
+    "dims": [
+     {
+      "id": "regiao",
+      "nome": {
+       "pt": "região",
+       "en": "region"
+      },
+      "partes": [
+       {
+        "nome": "Norte",
+        "antes": 80,
+        "depois": 70
+       },
+       {
+        "nome": "Sul",
+        "antes": 100,
+        "depois": 88
+       },
+       {
+        "nome": "Leste",
+        "antes": 60,
+        "depois": 52
+       }
+      ],
+      "fb": {
+       "pt": "As três regiões caem uns 12%: espalhado.",
+       "en": "All three regions fall about 12%: spread out."
+      }
+     },
+     {
+      "id": "canal",
+      "nome": {
+       "pt": "canal",
+       "en": "channel"
+      },
+      "partes": [
+       {
+        "nome": {
+         "pt": "Vendedor",
+         "en": "Sales rep"
+        },
+        "antes": 160,
+        "depois": 158
+       },
+       {
+        "nome": {
+         "pt": "Portal on-line",
+         "en": "Online portal"
+        },
+        "antes": 80,
+        "depois": 52
+       }
+      ],
+      "fb": {
+       "pt": "O portal perdeu 28 dos 30 clientes: −35%. Os vendedores mantiveram a carteira.",
+       "en": "The portal lost 28 of the 30 customers: −35%. Sales reps kept their accounts."
+      }
+     },
+     {
+      "id": "porte",
+      "nome": {
+       "pt": "porte do cliente",
+       "en": "customer size"
+      },
+      "partes": [
+       {
+        "nome": {
+         "pt": "Pequeno",
+         "en": "Small"
+        },
+        "antes": 140,
+        "depois": 122
+       },
+       {
+        "nome": {
+         "pt": "Grande",
+         "en": "Large"
+        },
+        "antes": 100,
+        "depois": 88
+       }
+      ],
+      "fb": {
+       "pt": "Pequenos e grandes caem uns 12%: espalhado.",
+       "en": "Small and large both fall about 12%: spread out."
+      }
+     }
+    ],
+    "certa": "canal"
+   },
+   "pistas": [
+    {
+     "pt": "Abra por região, canal e porte.",
+     "en": "Break down by region, channel and size."
+    },
+    {
+     "pt": "Procure o pedaço que explica quase todo o −30.",
+     "en": "Look for the piece that explains almost all of the −30."
+    },
+    {
+     "pt": "Demonstração: **por canal**, o portal perde 28.",
+     "en": "Walkthrough: **by channel**, the portal loses 28."
+    }
+   ],
+   "explicacao": {
+    "pt": "A queda é do portal.",
+    "en": "The drop is the portal's."
+   },
+   "rubrica": "transferencia",
+   "id": "projeto-final-painel-comercial.7"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual o crescimento da receita, ano contra ano (16.000 → 19.000), em %? Uma casa decimal.",
+    "en": "What's the year-over-year revenue growth (16,000 → 19,000), in %? One decimal place."
+   },
+   "valor": 18.8,
+   "tol": 0.1,
+   "erros": [],
+   "pistas": [
+    {
+     "pt": "19.000 ÷ 16.000 − 1.",
+     "en": "19,000 ÷ 16,000 − 1."
+    },
+    {
+     "pt": "= 0,1875.",
+     "en": "= 0.1875."
+    },
+    {
+     "pt": "Demonstração: **18,8%**.",
+     "en": "Walkthrough: **18.8%**."
+    }
+   ],
+   "explicacao": {
+    "pt": "+18,8% contra o mesmo período.",
+    "en": "+18.8% against the same period."
+   },
+   "unidade": "%",
+   "rubrica": "transferencia",
+   "id": "projeto-final-painel-comercial.8"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual **nota executiva** vai para a diretora?",
+    "en": "Which **executive note** goes to the director?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Receita +18,8%, puxada por volume (+4.000), mas o mix pende para canetas (−2.000) e o portal perdeu 35% dos clientes. Recomendação: time digital corrige o portal em 30 dias, medindo clientes ativos do portal. Limite: só dois trimestres de dados.",
+      "en": "Revenue +18.8%, driven by volume (+4,000), but the mix leans toward pens (−2,000) and the portal lost 35% of its customers. Recommendation: the digital team fixes the portal in 30 days, measuring portal active customers. Limit: only two quarters of data."
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Mensagem, evidência, recomendação com dono, prazo e métrica, e o limite.",
+      "en": "Message, evidence, a recommendation with owner, deadline and metric, and the limit."
+     }
+    },
+    {
+     "texto": {
+      "pt": "A receita subiu 18,8%. Parabéns a todos.",
+      "en": "Revenue rose 18.8%. Congratulations everyone."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Esconde o mix e a queda do portal.",
+      "en": "It hides the mix and the portal drop."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Segue em anexo o painel com todos os números.",
+      "en": "Attached is the dashboard with all the numbers."
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Sem mensagem nem recomendação.",
+      "en": "No message and no recommendation."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Mundo 10: mensagem, evidência, recomendação, riscos.",
+     "en": "World 10: message, evidence, recommendation, risks."
+    },
+    {
+     "pt": "A recomendação tem dono, prazo e métrica? Diz o limite?",
+     "en": "Does the recommendation have an owner, deadline and metric? Does it state the limit?"
+    },
+    {
+     "pt": "Demonstração: a nota com **+18,8%, ponte, portal, ação em 30 dias e limite**.",
+     "en": "Walkthrough: the note with **+18.8%, bridge, portal, 30-day action and limit**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Nota executiva entregue.",
+    "en": "Executive note delivered."
+   },
+   "rubrica": "justificativa",
+   "essencial": {
+    "pt": "Nota executiva com recomendação e limites",
+    "en": "Executive note with recommendation and limits"
+   },
+   "id": "projeto-final-painel-comercial.9"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "A diretora pergunta: “posso confiar que o portal é a causa?”. O que você responde?",
+    "en": "The director asks: “can I trust that the portal is the cause?”. What do you answer?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "É a causa mais provável (28 dos 30 clientes perdidos estão lá), mas não está provada; o conserto em 30 dias funciona como teste",
+      "en": "It's the most likely cause (28 of the 30 lost customers are there), but it isn't proven; the 30-day fix works as a test"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Evidência forte, limite dito e um jeito de confirmar.",
+      "en": "Strong evidence, the limit stated and a way to confirm it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Sim, 100% de certeza",
+      "en": "Yes, 100% certain"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Dado observado mostra associação, não prova.",
+      "en": "Observed data shows association, not proof."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não dá para saber nada",
+      "en": "Nothing can be known"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A concentração no portal é uma evidência forte.",
+      "en": "The concentration in the portal is strong evidence."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Concentração prova a causa?",
+     "en": "Does concentration prove the cause?"
+    },
+    {
+     "pt": "Diga a força da evidência e como testar.",
+     "en": "State the strength of the evidence and how to test it."
+    },
+    {
+     "pt": "Demonstração: **provável, não provado; o conserto é o teste**.",
+     "en": "Walkthrough: **likely, not proven; the fix is the test**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Justificativa com limites: o projeto está completo.",
+    "en": "Justification with limits: the project is complete."
+   },
+   "rubrica": "justificativa",
+   "id": "projeto-final-painel-comercial.10"
+  }
+ ],
+ "diario": {
+  "pt": "Projeto final: **pergunta**, **dicionário**, **estrela**, **medidas**, **painel**, **ponte**, **segmentação** e **nota executiva** com limites, avaliados pela rubrica.",
+  "en": "Final project: **question**, **dictionary**, **star**, **measures**, **dashboard**, **bridge**, **segmentation** and an **executive note** with limits, scored by the rubric."
+ }
+}

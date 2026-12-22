@@ -1,0 +1,397 @@
+{
+ "id": "efeito-mix",
+ "mundo": "08",
+ "tipo": "licao",
+ "minutos": 6,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Efeito mix",
+  "en": "Mix effect"
+ },
+ "seo": {
+  "slug": "efeito-mix-preco-volume-mix",
+  "titulo": {
+   "pt": "Efeito mix: por que a receita cai mesmo vendendo o mesmo tanto (aula grátis)",
+   "en": "Mix effect: why revenue falls even when selling the same amount (free lesson)"
+  },
+  "descricao": {
+   "pt": "Mesmo número de unidades, preço até maior, e a receita caiu: é o efeito mix. Aprenda a análise preço-volume-mix com um caso de verdade, grátis e do zero.",
+   "en": "Same number of units, even a higher price, and revenue fell: that's the mix effect. Learn price-volume-mix analysis with a real case, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Agora o Café Órion vende **dois** produtos. Em 2026 vendeu as mesmas **1.500 unidades** de 2025, o café até ficou mais caro… e a receita **caiu** de 11.000 para 10.850. Mistério?",
+    "en": "Now Café Órion sells **two** products. In 2026 it sold the same **1,500 units** as 2025, coffee even got pricier… and revenue **fell** from 11,000 to 10,850. A mystery?"
+   },
+   "titulo": {
+    "pt": "O mistério do bolo",
+    "en": "The cake mystery"
+   },
+   "bancada": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Café Órion: dois produtos",
+     "en": "Café Órion: two products"
+    },
+    "colunas": [
+     {
+      "id": "prod",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "u25",
+      "pt": "Unid. 2025",
+      "en": "Units 2025",
+      "tipo": "num"
+     },
+     {
+      "id": "p25",
+      "pt": "Preço 2025",
+      "en": "Price 2025",
+      "tipo": "moeda"
+     },
+     {
+      "id": "u26",
+      "pt": "Unid. 2026",
+      "en": "Units 2026",
+      "tipo": "num"
+     },
+     {
+      "id": "p26",
+      "pt": "Preço 2026",
+      "en": "Price 2026",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      1000,
+      5,
+      1100,
+      5.5
+     ],
+     [
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      500,
+      12,
+      400,
+      12
+     ]
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "O segredo é o **mix**: a proporção mudou. Vendeu **mais café** (barato, R$ 5) e **menos bolo** (caro, R$ 12). Com o mesmo total de unidades, trocar bolo por café derruba a receita. Efeito mix = Σ (unidades reais − unidades com o mix antigo) × preço antigo.",
+    "en": "The secret is the **mix**: the proportions changed. It sold **more coffee** (cheap, $5) and **less cake** (pricey, $12). With the same total units, swapping cake for coffee pulls revenue down. Mix effect = Σ (actual units − units at the old mix) × old price."
+   },
+   "titulo": {
+    "pt": "A proporção mudou",
+    "en": "The proportions changed"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Efeito mix",
+     "en": "Mix effect"
+    },
+    "def": {
+     "pt": "Parte da variação que vem da mudança na proporção entre produtos (mais do barato, menos do caro, ou o contrário).",
+     "en": "The part of the change that comes from a shift in proportions between products (more of the cheap one, less of the pricey one, or the reverse)."
+    }
+   },
+   "formula": {
+    "pt": "Mix = Σ (Unid. reais − Total 2026 × participação 2025) × Preço 2025",
+    "en": "Mix = Σ (actual units − 2026 total × 2025 share) × 2025 price"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Então “vendemos o mesmo tanto” pode esconder uma troca de produto caro por barato?",
+    "en": "So “we sold the same amount” can hide a swap from a pricey product to a cheap one?"
+   },
+   "quem": "lia"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Qual era o **preço médio por unidade** em 2025? (Receita 11.000 ÷ 1.500 unidades.) Duas casas decimais.",
+    "en": "What was the **average price per unit** in 2025? (Revenue 11,000 ÷ 1,500 units.) Two decimal places."
+   },
+   "valor": 7.33,
+   "tol": 0.01,
+   "erros": [
+    {
+     "valor": 8.5,
+     "fb": {
+      "pt": "Isso é a média simples de 5 e 12. Use a ponderada: receita ÷ unidades.",
+      "en": "That's the simple average of 5 and 12. Use the weighted one: revenue ÷ units."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Receita total ÷ unidades totais.",
+     "en": "Total revenue ÷ total units."
+    },
+    {
+     "pt": "Lembra do KPI inflado? Média ponderada.",
+     "en": "Remember the inflated KPI? Weighted average."
+    },
+    {
+     "pt": "Demonstração: 11.000 ÷ 1.500 = **7,33**.",
+     "en": "Walkthrough: 11,000 ÷ 1,500 = **7.33**."
+    }
+   ],
+   "explicacao": {
+    "pt": "R$ 7,33 por unidade em 2025. Em 2026: 10.850 ÷ 1.500 = 7,23. O preço médio caiu mesmo com o café mais caro: mix.",
+    "en": "$7.33 per unit in 2025. In 2026: 10,850 ÷ 1,500 = 7.23. The average price fell even with pricier coffee: mix."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Café Órion: dois produtos",
+     "en": "Café Órion: two products"
+    },
+    "colunas": [
+     {
+      "id": "prod",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "u25",
+      "pt": "Unid. 2025",
+      "en": "Units 2025",
+      "tipo": "num"
+     },
+     {
+      "id": "p25",
+      "pt": "Preço 2025",
+      "en": "Price 2025",
+      "tipo": "moeda"
+     },
+     {
+      "id": "u26",
+      "pt": "Unid. 2026",
+      "en": "Units 2026",
+      "tipo": "num"
+     },
+     {
+      "id": "p26",
+      "pt": "Preço 2026",
+      "en": "Price 2026",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      1000,
+      5,
+      1100,
+      5.5
+     ],
+     [
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      500,
+      12,
+      400,
+      12
+     ]
+    ]
+   },
+   "id": "efeito-mix.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Com o mix de 2025 (2/3 café, 1/3 bolo), as 1.500 unidades de 2026 seriam 1.000 cafés e 500 bolos. Mas foram **1.100 e 400**. Qual o **efeito mix**? (+100 cafés × R$ 5, −100 bolos × R$ 12)",
+    "en": "At the 2025 mix (2/3 coffee, 1/3 cake), 2026's 1,500 units would be 1,000 coffees and 500 cakes. But they were **1,100 and 400**. What's the **mix effect**? (+100 coffees × $5, −100 cakes × $12)"
+   },
+   "valor": -700,
+   "tol": 0,
+   "erros": [
+    {
+     "valor": 700,
+     "fb": {
+      "pt": "O sinal importa: o mix derrubou a receita, então é negativo.",
+      "en": "The sign matters: the mix pulled revenue down, so it's negative."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Some os dois produtos: (+100 × 5) + (−100 × 12).",
+     "en": "Add both products: (+100 × 5) + (−100 × 12)."
+    },
+    {
+     "pt": "500 − 1.200.",
+     "en": "500 − 1,200."
+    },
+    {
+     "pt": "Demonstração: **−700**.",
+     "en": "Walkthrough: **−700**."
+    }
+   ],
+   "explicacao": {
+    "pt": "−R$ 700: a troca de bolo por café custou caro.",
+    "en": "−$700: swapping cake for coffee cost a lot."
+   },
+   "unidade": {
+    "pt": "R$",
+    "en": "$"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Café Órion: dois produtos",
+     "en": "Café Órion: two products"
+    },
+    "colunas": [
+     {
+      "id": "prod",
+      "pt": "Produto",
+      "en": "Product",
+      "tipo": "texto"
+     },
+     {
+      "id": "u25",
+      "pt": "Unid. 2025",
+      "en": "Units 2025",
+      "tipo": "num"
+     },
+     {
+      "id": "p25",
+      "pt": "Preço 2025",
+      "en": "Price 2025",
+      "tipo": "moeda"
+     },
+     {
+      "id": "u26",
+      "pt": "Unid. 2026",
+      "en": "Units 2026",
+      "tipo": "num"
+     },
+     {
+      "id": "p26",
+      "pt": "Preço 2026",
+      "en": "Price 2026",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      {
+       "pt": "Café",
+       "en": "Coffee"
+      },
+      1000,
+      5,
+      1100,
+      5.5
+     ],
+     [
+      {
+       "pt": "Bolo",
+       "en": "Cake"
+      },
+      500,
+      12,
+      400,
+      12
+     ]
+    ]
+   },
+   "id": "efeito-mix.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Volume = 0 (mesmas 1.500 unidades), preço = +550 (café +R$ 0,50 × 1.100) e mix = −700. A ponte fecha?",
+    "en": "Volume = 0 (same 1,500 units), price = +550 (coffee +$0.50 × 1,100) and mix = −700. Does the bridge close?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Sim: 11.000 + 0 + 550 − 700 = 10.850",
+      "en": "Yes: 11,000 + 0 + 550 − 700 = 10,850"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Os três efeitos explicam toda a variação de −150.",
+      "en": "The three effects explain the whole −150 change."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não, falta o efeito do bolo",
+      "en": "No, the cake's effect is missing"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O bolo já está no mix (e o preço dele não mudou).",
+      "en": "Cake is already in the mix (and its price didn't change)."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Não dá para saber sem o lucro",
+      "en": "Can't tell without profit"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "A ponte é de receita; não precisa do lucro.",
+      "en": "The bridge is for revenue; it doesn't need profit."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Some início + efeitos.",
+     "en": "Add start + effects."
+    },
+    {
+     "pt": "11.000 + 550 = 11.550; − 700 = ?",
+     "en": "11,000 + 550 = 11,550; − 700 = ?"
+    },
+    {
+     "pt": "Demonstração: **10.850**, a receita de 2026. Fecha.",
+     "en": "Walkthrough: **10,850**, 2026 revenue. It closes."
+    }
+   ],
+   "explicacao": {
+    "pt": "Volume, preço e mix: a variação inteira, sem sobra.",
+    "en": "Volume, price and mix: the whole change, nothing left over."
+   },
+   "id": "efeito-mix.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Efeito mix** = troca de proporção entre produtos. Mesmo volume pode esconder troca de caro por barato.",
+  "en": "**Mix effect** = a shift in proportions between products. The same volume can hide a swap from pricey to cheap."
+ }
+}

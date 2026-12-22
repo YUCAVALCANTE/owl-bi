@@ -1,0 +1,229 @@
+{
+ "id": "da-analise-a-recomendacao",
+ "mundo": "10",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Da análise à recomendação",
+  "en": "From analysis to recommendation"
+ },
+ "seo": {
+  "slug": "recomendacao-acionavel-analise-de-dados",
+  "titulo": {
+   "pt": "Da análise à recomendação: o que fazer com o dado (aula grátis)",
+   "en": "From analysis to recommendation: what to do with the data (free lesson)"
+  },
+  "descricao": {
+   "pt": "Achado não é recomendação. Aprenda a transformar uma análise numa ação específica, com dono, prazo e a métrica que vai mostrar se deu certo.",
+   "en": "A finding isn't a recommendation. Learn to turn an analysis into a specific action, with an owner, a deadline and the metric that will show whether it worked."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Achamos a causa: o aplicativo caiu 19%, e os dados mostram que a queda começou no dia da nova versão do checkout. Isso é um **achado**. A diretora quer saber: **o que eu faço?** Isso é a **recomendação**.",
+    "en": "We found the cause: the app fell 19%, and the data shows the drop started on the day of the new checkout version. That's a **finding**. The director wants to know: **what do I do?** That's the **recommendation**."
+   },
+   "titulo": {
+    "pt": "Achado e recomendação",
+    "en": "Finding and recommendation"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Recomendação boa é **específica** (o quê), tem **dono** (quem) e **prazo** (quando), e diz **qual métrica** vai mostrar se deu certo.",
+    "en": "A good recommendation is **specific** (what), has an **owner** (who) and a **deadline** (when), and says **which metric** will show whether it worked."
+   },
+   "titulo": {
+    "pt": "O quê, quem, quando, como medir",
+    "en": "What, who, when, how to measure"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Recomendação acionável",
+     "en": "Actionable recommendation"
+    },
+    "def": {
+     "pt": "Ação específica com dono, prazo e métrica de sucesso.",
+     "en": "A specific action with an owner, a deadline and a success metric."
+    }
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Qual é a melhor recomendação para a Nebulosa?",
+    "en": "Which is the best recommendation for Nebulosa?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Time do aplicativo volta o checkout à versão anterior até sexta; medir a conversão do app diariamente",
+      "en": "The app team rolls the checkout back to the previous version by Friday; measure app conversion daily"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "O quê, quem, quando e como medir.",
+      "en": "What, who, when and how to measure."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Melhorar o aplicativo",
+      "en": "Improve the app"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Vago: ninguém sabe o que fazer amanhã.",
+      "en": "Vague: nobody knows what to do tomorrow."
+     }
+    },
+    {
+     "texto": {
+      "pt": "O aplicativo caiu 19% em junho",
+      "en": "The app fell 19% in June"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Isso é o achado, não a recomendação.",
+      "en": "That's the finding, not the recommendation."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quem faz o quê, até quando?",
+     "en": "Who does what, by when?"
+    },
+    {
+     "pt": "E como saber se funcionou?",
+     "en": "And how to know whether it worked?"
+    },
+    {
+     "pt": "Demonstração: **voltar o checkout (o quê), time do app (quem), até sexta (quando), conversão diária (métrica)**.",
+     "en": "Walkthrough: **roll back checkout (what), app team (who), by Friday (when), daily conversion (metric)**."
+    }
+   ],
+   "explicacao": {
+    "pt": "Recomendação que dá para executar amanhã de manhã.",
+    "en": "A recommendation you can carry out tomorrow morning."
+   },
+   "id": "da-analise-a-recomendacao.1"
+  },
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Separe: **achado** ou **recomendação**?",
+    "en": "Sort: **finding** or **recommendation**?"
+   },
+   "bancada": {
+    "tipo": "classificar",
+    "categorias": [
+     {
+      "id": "achado",
+      "texto": {
+       "pt": "Achado",
+       "en": "Finding"
+      }
+     },
+     {
+      "id": "rec",
+      "texto": {
+       "pt": "Recomendação",
+       "en": "Recommendation"
+      }
+     }
+    ],
+    "itens": [
+     {
+      "texto": {
+       "pt": "A queda começou no dia da nova versão do checkout",
+       "en": "The drop began on the day of the new checkout version"
+      },
+      "certa": "achado"
+     },
+     {
+      "texto": {
+       "pt": "Testar o novo checkout com 10% dos clientes antes de liberar para todos",
+       "en": "Test the new checkout with 10% of customers before releasing it to everyone"
+      },
+      "certa": "rec"
+     },
+     {
+      "texto": {
+       "pt": "A loja física ficou estável",
+       "en": "The store stayed stable"
+      },
+      "certa": "achado"
+     },
+     {
+      "texto": {
+       "pt": "Time de marketing manda cupom para quem abandonou o carrinho no app, esta semana",
+       "en": "Marketing sends a coupon to app cart abandoners, this week"
+      },
+      "certa": "rec"
+     }
+    ]
+   },
+   "pistas": [
+    {
+     "pt": "Achado descreve o que aconteceu.",
+     "en": "A finding describes what happened."
+    },
+    {
+     "pt": "Recomendação diz o que fazer.",
+     "en": "A recommendation says what to do."
+    },
+    {
+     "pt": "Demonstração: **achados** = começou com a versão, loja estável. **Recomendações** = testar com 10%, cupom esta semana.",
+     "en": "Walkthrough: **findings** = began with the version, store stable. **Recommendations** = test with 10%, coupon this week."
+    }
+   ],
+   "explicacao": {
+    "pt": "Primeiro o achado, depois o que fazer com ele.",
+    "en": "Finding first, then what to do with it."
+   },
+   "id": "da-analise-a-recomendacao.2"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Se a correção recuperar **metade** da queda do aplicativo (38 mil), quanto a receita volta a crescer por mês?",
+    "en": "If the fix recovers **half** of the app's drop (38 thousand), how much does monthly revenue grow back?"
+   },
+   "valor": 19,
+   "tol": 0,
+   "erros": [],
+   "pistas": [
+    {
+     "pt": "Metade de 38.",
+     "en": "Half of 38."
+    },
+    {
+     "pt": "38 ÷ 2.",
+     "en": "38 ÷ 2."
+    },
+    {
+     "pt": "Demonstração: **19** mil por mês.",
+     "en": "Walkthrough: **19** thousand a month."
+    }
+   ],
+   "explicacao": {
+    "pt": "R$ 19 mil por mês: o tamanho do prêmio que justifica a ação.",
+    "en": "$19 thousand a month: the size of the prize that justifies the action."
+   },
+   "unidade": {
+    "pt": "R$ mil",
+    "en": "$ thousand"
+   },
+   "id": "da-analise-a-recomendacao.3"
+  }
+ ],
+ "diario": {
+  "pt": "**Achado** diz o que aconteceu; **recomendação** diz o que fazer: o quê, quem, quando e qual métrica.",
+  "en": "A **finding** says what happened; a **recommendation** says what to do: what, who, when and which metric."
+ }
+}

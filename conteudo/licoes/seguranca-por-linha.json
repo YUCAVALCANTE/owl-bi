@@ -1,0 +1,480 @@
+{
+ "id": "seguranca-por-linha",
+ "mundo": "11",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Segurança por linha",
+  "en": "Row-level security"
+ },
+ "seo": {
+  "slug": "seguranca-em-nivel-de-linha-rls",
+  "titulo": {
+   "pt": "Segurança em nível de linha (RLS) no Power BI explicada (aula grátis)",
+   "en": "Row-level security (RLS) in Power BI explained (free lesson)"
+  },
+  "descricao": {
+   "pt": "Um painel só, e cada gerente vê apenas a sua região. Entenda a segurança em nível de linha praticando numa tabela de vendas, grátis e do zero.",
+   "en": "One dashboard, and each manager sees only their region. Understand row-level security by practising on a sales table, free and from zero."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "A Nebulosa quer **um painel só** para todos os gerentes. Mas a gerente do Sul não pode ver os números do Norte. A solução é a **segurança em nível de linha** (RLS): uma regra que filtra as linhas conforme quem está olhando.",
+    "en": "Nebulosa wants **one single dashboard** for every manager. But the Sul manager can't see Norte's numbers. The solution is **row-level security** (RLS): a rule that filters rows depending on who's looking."
+   },
+   "titulo": {
+    "pt": "Um painel, várias visões",
+    "en": "One dashboard, many views"
+   },
+   "termo": {
+    "termo": {
+     "pt": "Segurança em nível de linha (RLS)",
+     "en": "Row-level security (RLS)"
+    },
+    "def": {
+     "pt": "Regra que esconde as linhas que a pessoa não pode ver, antes de qualquer cálculo.",
+     "en": "A rule that hides the rows a person can't see, before any calculation."
+    }
+   },
+   "formula": {
+    "pt": "Papel “Gerente Sul”: [Região] = \"Sul\"",
+    "en": "Role “South manager”: [Region] = \"South\""
+   },
+   "bancada": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Vendas da Farmácia Nebulosa",
+     "en": "Farmácia Nebulosa sales"
+    },
+    "colunas": [
+     {
+      "id": "id",
+      "pt": "VendaId",
+      "en": "SaleId",
+      "tipo": "texto"
+     },
+     {
+      "id": "regiao",
+      "pt": "Região",
+      "en": "Region",
+      "tipo": "texto"
+     },
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "valor",
+      "pt": "Valor",
+      "en": "Amount",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "N1",
+      "Sul",
+      {
+       "pt": "Sul 1",
+       "en": "South 1"
+      },
+      300
+     ],
+     [
+      "N2",
+      "Norte",
+      {
+       "pt": "Norte 1",
+       "en": "North 1"
+      },
+      250
+     ],
+     [
+      "N3",
+      "Sul",
+      {
+       "pt": "Sul 2",
+       "en": "South 2"
+      },
+      180
+     ],
+     [
+      "N4",
+      "Leste",
+      {
+       "pt": "Leste 1",
+       "en": "East 1"
+      },
+      220
+     ],
+     [
+      "N5",
+      "Norte",
+      {
+       "pt": "Norte 2",
+       "en": "North 2"
+      },
+      140
+     ],
+     [
+      "N6",
+      "Sul",
+      {
+       "pt": "Sul 1",
+       "en": "South 1"
+      },
+      120
+     ]
+    ]
+   }
+  },
+  {
+   "texto": {
+    "pt": "O filtro de segurança vem **antes** de tudo: as medidas, os totais e até o segmentador só enxergam as linhas permitidas. Por isso o total da gerente do Sul é o total do Sul, não o da rede.",
+    "en": "The security filter comes **before** everything: measures, totals and even the slicer only see the allowed rows. That's why the Sul manager's total is Sul's total, not the network's."
+   },
+   "titulo": {
+    "pt": "Antes de tudo",
+    "en": "Before everything"
+   }
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "bancada",
+   "pergunta": {
+    "pt": "Você é o sistema. A **gerente do Sul** abriu o painel: marque as linhas que ela **não pode ver** e veja o total que sobra para ela.",
+    "en": "You're the system. The **Sul manager** opened the dashboard: mark the rows she **can't see** and watch the total that's left for her."
+   },
+   "bancada": {
+    "tipo": "linhas",
+    "modo": "marcar",
+    "tabela": {
+     "pt": "Vendas da Farmácia Nebulosa",
+     "en": "Farmácia Nebulosa sales"
+    },
+    "colunas": [
+     {
+      "id": "id",
+      "pt": "VendaId",
+      "en": "SaleId",
+      "tipo": "texto"
+     },
+     {
+      "id": "regiao",
+      "pt": "Região",
+      "en": "Region",
+      "tipo": "texto"
+     },
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "valor",
+      "pt": "Valor",
+      "en": "Amount",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "N1",
+      "Sul",
+      {
+       "pt": "Sul 1",
+       "en": "South 1"
+      },
+      300
+     ],
+     [
+      "N2",
+      "Norte",
+      {
+       "pt": "Norte 1",
+       "en": "North 1"
+      },
+      250
+     ],
+     [
+      "N3",
+      "Sul",
+      {
+       "pt": "Sul 2",
+       "en": "South 2"
+      },
+      180
+     ],
+     [
+      "N4",
+      "Leste",
+      {
+       "pt": "Leste 1",
+       "en": "East 1"
+      },
+      220
+     ],
+     [
+      "N5",
+      "Norte",
+      {
+       "pt": "Norte 2",
+       "en": "North 2"
+      },
+      140
+     ],
+     [
+      "N6",
+      "Sul",
+      {
+       "pt": "Sul 1",
+       "en": "South 1"
+      },
+      120
+     ]
+    ],
+    "alvo": [
+     1,
+     3,
+     4
+    ],
+    "total": {
+     "c": "valor",
+     "rotulo": {
+      "pt": "Total que a gerente do Sul vê",
+      "en": "Total the Sul manager sees"
+     }
+    },
+    "rotuloMarca": {
+     "pt": "escondida",
+     "en": "hidden"
+    },
+    "instrucao": {
+     "pt": "Marque as linhas que a regra de segurança esconde dela.",
+     "en": "Mark the rows the security rule hides from her."
+    },
+    "fb": {
+     "pt": "A regra é Região = Sul: tudo que não é Sul fica escondido.",
+     "en": "The rule is Region = Sul: everything that isn't Sul is hidden."
+    },
+    "ok": {
+     "pt": "Ela vê só N1, N3 e N6: R$ 600.",
+     "en": "She sees only N1, N3 and N6: $600."
+    }
+   },
+   "pistas": [
+    {
+     "pt": "A regra é Região = Sul.",
+     "en": "The rule is Region = Sul."
+    },
+    {
+     "pt": "Esconda Norte e Leste.",
+     "en": "Hide Norte and Leste."
+    },
+    {
+     "pt": "Demonstração: marque **N2, N4 e N5**. Sobram 300 + 180 + 120 = 600.",
+     "en": "Walkthrough: mark **N2, N4 and N5**. What's left: 300 + 180 + 120 = 600."
+    }
+   ],
+   "explicacao": {
+    "pt": "O total dela é o do Sul.",
+    "en": "Her total is Sul's."
+   },
+   "id": "seguranca-por-linha.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Quantas linhas a gerente do Sul enxerga?",
+    "en": "How many rows does the Sul manager see?"
+   },
+   "valor": 3,
+   "tol": 0,
+   "erros": [],
+   "pistas": [
+    {
+     "pt": "Conte as linhas com Região = Sul.",
+     "en": "Count the rows with Region = Sul."
+    },
+    {
+     "pt": "N1, N3...",
+     "en": "N1, N3..."
+    },
+    {
+     "pt": "Demonstração: N1, N3 e N6 = **3**.",
+     "en": "Walkthrough: N1, N3 and N6 = **3**."
+    }
+   ],
+   "explicacao": {
+    "pt": "3 linhas, R$ 600.",
+    "en": "3 rows, $600."
+   },
+   "unidade": {
+    "pt": "linhas",
+    "en": "rows"
+   },
+   "ver": {
+    "tipo": "dados",
+    "tabela": {
+     "pt": "Vendas da Farmácia Nebulosa",
+     "en": "Farmácia Nebulosa sales"
+    },
+    "colunas": [
+     {
+      "id": "id",
+      "pt": "VendaId",
+      "en": "SaleId",
+      "tipo": "texto"
+     },
+     {
+      "id": "regiao",
+      "pt": "Região",
+      "en": "Region",
+      "tipo": "texto"
+     },
+     {
+      "id": "loja",
+      "pt": "Loja",
+      "en": "Store",
+      "tipo": "texto"
+     },
+     {
+      "id": "valor",
+      "pt": "Valor",
+      "en": "Amount",
+      "tipo": "moeda"
+     }
+    ],
+    "linhas": [
+     [
+      "N1",
+      "Sul",
+      {
+       "pt": "Sul 1",
+       "en": "South 1"
+      },
+      300
+     ],
+     [
+      "N2",
+      "Norte",
+      {
+       "pt": "Norte 1",
+       "en": "North 1"
+      },
+      250
+     ],
+     [
+      "N3",
+      "Sul",
+      {
+       "pt": "Sul 2",
+       "en": "South 2"
+      },
+      180
+     ],
+     [
+      "N4",
+      "Leste",
+      {
+       "pt": "Leste 1",
+       "en": "East 1"
+      },
+      220
+     ],
+     [
+      "N5",
+      "Norte",
+      {
+       "pt": "Norte 2",
+       "en": "North 2"
+      },
+      140
+     ],
+     [
+      "N6",
+      "Sul",
+      {
+       "pt": "Sul 1",
+       "en": "South 1"
+      },
+      120
+     ]
+    ]
+   },
+   "id": "seguranca-por-linha.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Por que não basta pôr um **segmentador** de região travado em “Sul” no painel da gerente?",
+    "en": "Why isn't it enough to put a region **slicer** locked to “Sul” on the manager's dashboard?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Segmentador é escolha de quem olha, dá para mexer e exportar; a RLS é regra do modelo, vale em qualquer visual",
+      "en": "A slicer is the viewer's choice, it can be changed and exported; RLS is a model rule, valid in every visual"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Segurança tem que valer mesmo se a pessoa tentar contornar.",
+      "en": "Security must hold even if the person tries to get around it."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque segmentador é mais lento",
+      "en": "Because a slicer is slower"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O problema é segurança, não velocidade.",
+      "en": "The problem is security, not speed."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Basta, dá no mesmo",
+      "en": "It's enough, it's the same"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Um filtro de visual não protege o dado.",
+      "en": "A visual filter doesn't protect the data."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Quem controla o segmentador?",
+     "en": "Who controls the slicer?"
+    },
+    {
+     "pt": "E quem controla a regra de RLS?",
+     "en": "And who controls the RLS rule?"
+    },
+    {
+     "pt": "Demonstração: segmentador = **conveniência**; RLS = **segurança** no modelo.",
+     "en": "Walkthrough: slicer = **convenience**; RLS = **security** in the model."
+    }
+   ],
+   "explicacao": {
+    "pt": "Filtro de visual ajuda a ler; RLS protege.",
+    "en": "A visual filter helps reading; RLS protects."
+   },
+   "id": "seguranca-por-linha.3"
+  }
+ ],
+ "diario": {
+  "pt": "**RLS**: regra no modelo que esconde linhas conforme quem olha, antes de qualquer cálculo. Segmentador não é segurança.",
+  "en": "**RLS**: a model rule that hides rows depending on who's looking, before any calculation. A slicer isn't security."
+ }
+}

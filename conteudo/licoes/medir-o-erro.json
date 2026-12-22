@@ -1,0 +1,194 @@
+{
+ "id": "medir-o-erro",
+ "mundo": "09",
+ "tipo": "licao",
+ "minutos": 4,
+ "quem": "owl",
+ "titulo": {
+  "pt": "Medir o erro da previsão",
+  "en": "Measuring forecast error"
+ },
+ "seo": {
+  "slug": "mape-erro-de-previsao",
+  "titulo": {
+   "pt": "MAPE: como medir o erro de uma previsão (aula grátis)",
+   "en": "MAPE: how to measure forecast error (free lesson)"
+  },
+  "descricao": {
+   "pt": "Erro percentual absoluto médio (MAPE) explicado com números de verdade: calcule, compare métodos e apresente a previsão com o seu limite, grátis.",
+   "en": "Mean absolute percentage error (MAPE) explained with real numbers: calculate it, compare methods and present the forecast with its limit, for free."
+  }
+ },
+ "cartoes": [
+  {
+   "texto": {
+    "pt": "Como saber se uma previsão foi boa? Medindo o **erro** depois que o mês acontece. O mais usado em negócio é o **MAPE**: o erro percentual de cada mês, sem sinal, e depois a média.",
+    "en": "How do you know if a forecast was good? By measuring the **error** after the month happens. The most used in business is **MAPE**: each month's percentage error, unsigned, then the average."
+   },
+   "titulo": {
+    "pt": "Quanto erramos?",
+    "en": "How far off were we?"
+   },
+   "termo": {
+    "termo": {
+     "pt": "MAPE",
+     "en": "MAPE"
+    },
+    "def": {
+     "pt": "Erro percentual absoluto médio: média de |previsto − real| ÷ real.",
+     "en": "Mean absolute percentage error: average of |forecast − actual| ÷ actual."
+    }
+   },
+   "formula": {
+    "pt": "MAPE = média( |previsto − real| ÷ real )",
+    "en": "MAPE = average( |forecast − actual| ÷ actual )"
+   }
+  },
+  {
+   "texto": {
+    "pt": "Um MAPE de 8% quer dizer: “em média, erro uns 8% para cima ou para baixo”. É isso que vai junto da previsão na apresentação: o número **e** o tamanho típico do erro.",
+    "en": "An 8% MAPE means: “on average, I'm off by about 8% up or down”. That's what goes with the forecast in the presentation: the number **and** the typical size of the error."
+   },
+   "titulo": {
+    "pt": "O erro vai junto",
+    "en": "The error goes along"
+   },
+   "quem": "otavio"
+  }
+ ],
+ "exercicios": [
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Previmos 100 e o real foi 80. Qual o erro percentual (sem sinal)?",
+    "en": "We forecast 100 and actual was 80. What's the percentage error (unsigned)?"
+   },
+   "valor": 25,
+   "tol": 0.05,
+   "erros": [
+    {
+     "valor": 20,
+     "fb": {
+      "pt": "20% seria dividir pelo previsto (100). O MAPE divide pelo real (80).",
+      "en": "20% would be dividing by the forecast (100). MAPE divides by actual (80)."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "|previsto − real| ÷ real.",
+     "en": "|forecast − actual| ÷ actual."
+    },
+    {
+     "pt": "|100 − 80| = 20.",
+     "en": "|100 − 80| = 20."
+    },
+    {
+     "pt": "Demonstração: 20 ÷ 80 = **25%**.",
+     "en": "Walkthrough: 20 ÷ 80 = **25%**."
+    }
+   ],
+   "explicacao": {
+    "pt": "25%: o erro se mede contra o que aconteceu.",
+    "en": "25%: error is measured against what happened."
+   },
+   "unidade": "%",
+   "id": "medir-o-erro.1"
+  },
+  {
+   "tipo": "numero",
+   "pergunta": {
+    "pt": "Três meses com erros de 4%, 8% e 12%. Qual o MAPE?",
+    "en": "Three months with errors of 4%, 8% and 12%. What's the MAPE?"
+   },
+   "valor": 8,
+   "tol": 0.05,
+   "erros": [],
+   "pistas": [
+    {
+     "pt": "É a média dos erros.",
+     "en": "It's the average of the errors."
+    },
+    {
+     "pt": "4 + 8 + 12 = 24.",
+     "en": "4 + 8 + 12 = 24."
+    },
+    {
+     "pt": "Demonstração: 24 ÷ 3 = **8%**.",
+     "en": "Walkthrough: 24 ÷ 3 = **8%**."
+    }
+   ],
+   "explicacao": {
+    "pt": "MAPE de 8%.",
+    "en": "MAPE of 8%."
+   },
+   "unidade": "%",
+   "id": "medir-o-erro.2"
+  },
+  {
+   "tipo": "escolha",
+   "pergunta": {
+    "pt": "Um erro de +10% num mês e −10% no outro. Por que o MAPE usa o erro **sem sinal**?",
+    "en": "An error of +10% one month and −10% the next. Why does MAPE use the **unsigned** error?"
+   },
+   "opcoes": [
+    {
+     "texto": {
+      "pt": "Para os erros não se anularem: com sinal, a média daria 0% e pareceria perfeito",
+      "en": "So errors don't cancel out: signed, the average would be 0% and look perfect"
+     },
+     "ok": true,
+     "fb": {
+      "pt": "Errar para cima e para baixo continua sendo errar.",
+      "en": "Erring up and down is still erring."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Porque erro negativo não existe",
+      "en": "Because negative error doesn't exist"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "Existe (previsão acima do real); o MAPE só ignora o sinal para medir o tamanho.",
+      "en": "It does (forecast above actual); MAPE just ignores the sign to measure size."
+     }
+    },
+    {
+     "texto": {
+      "pt": "Para o número ficar maior",
+      "en": "To make the number bigger"
+     },
+     "ok": false,
+     "fb": {
+      "pt": "O objetivo é medir o tamanho do erro sem cancelamento.",
+      "en": "The goal is to measure the size of the error without cancellation."
+     }
+    }
+   ],
+   "pistas": [
+    {
+     "pt": "Some +10 e −10.",
+     "en": "Add +10 and −10."
+    },
+    {
+     "pt": "Dá zero. Isso é honesto?",
+     "en": "It's zero. Is that honest?"
+    },
+    {
+     "pt": "Demonstração: com sinal, (+10 − 10) ÷ 2 = 0%. Sem sinal, (10 + 10) ÷ 2 = **10%**.",
+     "en": "Walkthrough: signed, (+10 − 10) ÷ 2 = 0%. Unsigned, (10 + 10) ÷ 2 = **10%**."
+    }
+   ],
+   "explicacao": {
+    "pt": "MAPE mede o tamanho do erro; o sinal (viés) se olha à parte.",
+    "en": "MAPE measures the size of the error; the sign (bias) is looked at separately."
+   },
+   "id": "medir-o-erro.3"
+  }
+ ],
+ "diario": {
+  "pt": "**MAPE** = média de |previsto − real| ÷ real. Apresente a previsão junto com o erro típico.",
+  "en": "**MAPE** = average of |forecast − actual| ÷ actual. Present the forecast with its typical error."
+ }
+}
