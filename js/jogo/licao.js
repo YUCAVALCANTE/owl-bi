@@ -4,7 +4,8 @@
 // Errou de primeira? A explicação aparece e a pergunta volta no fim da lição, uma vez. Antes de cada bancada,
 // a pessoa prevê o resultado e diz quanta certeza tem (prever antes de ver é o que mais ensina, Hundhausen 2002).
 import { t, tx, L, getLang } from './i18n.js';
-import { h, limpar, anunciar, rico, retrato, nomeQuem, owlViva, reagir } from './ui.js';
+import { h, s, limpar, anunciar, rico, retrato, nomeQuem, owlViva, reagir } from './ui.js';
+import { FIGURAS } from './figuras.js';
 import { criarBancada } from './bancadas.js';
 import { som } from './audio.js';
 import * as E from './estado.js';
@@ -25,7 +26,7 @@ function exemplo(def) {
 function rostoVivo(quem) {
   if (quem !== 'owl') return retrato(quem);
   const v = owlViva('no-retrato');
-  v.setAttribute('viewBox', '52 16 136 136');
+  v.setAttribute('viewBox', '52 30 136 136');
   return h('span', { class: 'retrato retrato-vivo', 'aria-hidden': 'true' }, v);
 }
 function fala(quem, ...conteudo) {
@@ -44,6 +45,18 @@ function cartaoIdeia(c, def, k, total) {
     c.bancada ? exemplo(c.bancada) : null,
     c.termo ? h('aside', { class: 'termo-novo' }, h('p', { class: 'termo-rot' }, L('Palavra nova', 'New word')),
       h('p', {}, h('b', {}, tx(c.termo.termo)), ' · ', tx(c.termo.def))) : null);
+}
+
+// O céu da lição: a figura do mundo no alto e a Owl no parapeito, atrás do pergaminho. As estrelas da figura acendem com o progresso.
+function ceuDaLicao(numero) {
+  const owl = owlViva('foco-owl');
+  const f = FIGURAS[numero];
+  const estrelas = f ? f.e.map(([x, y]) => s('circle', { class: 'ff-estrela', cx: x, cy: y, r: 3 })) : [];
+  const el = h('div', { class: 'foco-ceu', 'aria-hidden': 'true' },
+    f ? s('svg', { class: 'foco-figura', viewBox: '-64 -64 128 128' }, s('image', { href: `img/atlas/figura-${numero}.webp`, x: -64, y: -64, width: 128, height: 128 }),
+      ...f.l.map(([a, b]) => s('line', { class: 'ff-linha', x1: f.e[a][0], y1: f.e[a][1], x2: f.e[b][0], y2: f.e[b][1] })), ...estrelas) : null,
+    owl);
+  return { el, owl, acender: parte => estrelas.forEach((c, i) => c.classList.toggle('acesa', i < Math.round(parte * estrelas.length))) };
 }
 
 // "Revisar conceito": abre os cartões da lição numa janela, sem sair do exercício
@@ -91,7 +104,8 @@ export function abrirLicao(def, raiz, opts = {}) {
   const aux = h('div', { class: 'foco-aux' });
   const principal = h('button', { class: 'btn primario foco-btn', type: 'button' });
   const rodape = h('footer', { class: 'foco-rodape' }, h('div', { class: 'envelope foco-rodape-linha' }, retornoEl, h('div', { class: 'foco-acoes' }, aux, principal)));
-  const tela = h('div', { class: `foco ${def.tipo === 'desafio' ? 'foco-desafio' : ''}` }, topo, palco, rodape);
+  const ceu = ceuDaLicao(opts.numero);
+  const tela = h('div', { class: `foco ${def.tipo === 'desafio' ? 'foco-desafio' : ''}` }, ceu.el, topo, palco, rodape);
   limpar(raiz).append(tela);
   document.body.classList.add('em-foco');
 
@@ -107,6 +121,7 @@ export function abrirLicao(def, raiz, opts = {}) {
     const p = Math.round((Math.min(pos, total) / total) * 100);
     barra.firstChild.style.width = `${p}%`;
     barra.setAttribute('aria-valuenow', String(p));
+    ceu.acender(p / 100);
     contador.textContent = fim ? '' : L(`Passo ${Math.min(pos + 1, total)}/${total}`, `Step ${Math.min(pos + 1, total)}/${total}`);
   }
   function botao(texto, fn, { desligado = false } = {}) {
@@ -128,6 +143,7 @@ export function abrirLicao(def, raiz, opts = {}) {
     limparRetorno(); limpar(aux);
     atualizarBarra();
     const passo = fila[pos];
+    tela.classList.toggle('passo-cartao', passo.tipo === 'cartao');
     palco.classList.remove('entra'); void palco.offsetWidth; palco.classList.add('entra');
     if (passo.tipo === 'cartao') {
       limpar(palco).append(cartaoIdeia(passo.c, def, passo.k, def.cartoes.length));
@@ -176,7 +192,7 @@ export function abrirLicao(def, raiz, opts = {}) {
       // crédito na rubrica: de primeira e sem o exemplo resolvido (a solução completa não conta como domínio independente)
       if (!passo.repetida && !(ex.id in credito)) credito[ex.id] = errouAqui || (pistas.length && nPista >= pistas.length) ? 0 : nPista >= 2 ? 0.75 : 1;
       registrar(true);
-      som('ok'); reagir(document.querySelector('.foco .owl-vivo'), 'feliz');
+      som('ok'); [ceu.owl, palco.querySelector('.owl-vivo')].forEach(o => reagir(o, 'feliz'));
       mostrarRetorno(true, [L('Isso!', 'That\'s it!'), L('Mandou bem!', 'Nice!'), L('Exato!', 'Exactly!')][pos % 3], fb, ex.explicacao);
       anunciar(L('Resposta certa.', 'Correct answer.'));
       botao(L('Continuar', 'Continue'), () => avancar());
@@ -227,7 +243,7 @@ export function abrirLicao(def, raiz, opts = {}) {
         botoes.forEach(b => b.setAttribute('aria-disabled', 'true'));
         mostrarRetorno(false, L('Não foi dessa vez', 'Not this time'), fb, h('p', {}, h('b', {}, L('Resposta: ', 'Answer: ')), tx(ex.opcoes[certa].texto).replace(/\*\*/g, '')), ex.explicacao);
         anunciar(L('Resposta errada. A explicação está no rodapé.', 'Wrong answer. The explanation is at the bottom.'));
-        reagir(document.querySelector('.foco .owl-vivo'), 'erro');
+        [ceu.owl, palco.querySelector('.owl-vivo')].forEach(o => reagir(o, 'erro'));
         repetirDepois(passo);
         botao(L('Continuar', 'Continue'), () => avancar());
         principal.focus();
@@ -251,7 +267,7 @@ export function abrirLicao(def, raiz, opts = {}) {
         if (tentativas < 2) { mostrarRetorno(false, L('Quase lá, tente de novo', 'Almost, try again'), fb, pistas.length && !nPista ? L('Se quiser, abra uma pista.', 'Open a hint if you like.') : null); inp.select(); return; }
         feito = true; inp.readOnly = true; btnPista.hidden = true;
         mostrarRetorno(false, L('Vamos ver a resposta', 'Let\'s see the answer'), fb, h('p', {}, h('b', {}, L('Resposta: ', 'Answer: ')), String(ex.valor).replace('.', L(',', '.'))), ex.explicacao);
-        reagir(document.querySelector('.foco .owl-vivo'), 'erro');
+        [ceu.owl, palco.querySelector('.owl-vivo')].forEach(o => reagir(o, 'erro'));
         repetirDepois(passo);
         botao(L('Continuar', 'Continue'), () => avancar());
         principal.focus();
@@ -319,8 +335,9 @@ export function abrirLicao(def, raiz, opts = {}) {
     const nAntes = nivelPorXP(xpAntes).nivel, nDepois = nivelPorXP(E.estado().xp).nivel;
     const novas = novasDesde(opts.C, E.estado(), antesConq);
     const owl = owlViva('fim-owl');
+    tela.classList.add('foco-fim');
     limpar(palco).append(h('section', { class: 'fim-licao' },
-      h('div', { class: 'fim-cena', 'aria-hidden': 'true' }, ...Array.from({ length: 14 }, (_, k) => h('i', { class: `brilho b${k}` })), h('i', { class: 'cadente c1' }), h('i', { class: 'cadente c2' }), owl),
+      h('div', { class: 'fim-cena', 'aria-hidden': 'true' }, ...Array.from({ length: 14 }, (_, k) => h('i', { class: `brilho b${k}` })), h('i', { class: 'cadente c1' }), h('i', { class: 'cadente c2' }), opts.numero ? h('img', { class: 'fim-figura', src: `img/atlas/figura-${opts.numero}.webp`, alt: '', width: 128, height: 128 }) : null, owl),
       h('p', { class: 'kicker' }, projeto ? L('Projeto final aprovado', 'Final project passed') : def.tipo === 'desafio' ? L('Desafio vencido', 'Challenge beaten') : L('Lição concluída', 'Lesson complete')),
       h('h2', { tabindex: '-1' }, tx(def.titulo)),
       h('ul', { class: 'fim-placar' },
@@ -345,6 +362,7 @@ export function abrirLicao(def, raiz, opts = {}) {
   function telaRefazer(nota) {
     ev('licao_fim', { licao: def.id, acertou: false, detalhe: `rubrica${Math.round(nota.total * 100)}` });
     const owl = owlViva('fim-owl');
+    tela.classList.add('foco-fim');
     limpar(palco).append(h('section', { class: 'fim-licao fim-refazer' },
       h('div', { class: 'fim-cena fim-cena-calma', 'aria-hidden': 'true' }, owl),
       h('p', { class: 'kicker' }, L('Projeto final', 'Final project')),

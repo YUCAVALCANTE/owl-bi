@@ -1,14 +1,1 @@
-<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="owl-iris" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFD27A"/><stop offset=".55" stop-color="#F2A33A"/><stop offset="1" stop-color="#D9701C"/></radialGradient></defs><circle cx="60" cy="60" r="57" fill="#26324A" stroke="#D9906B" stroke-width="2.5"/><clipPath id="c-D9906B"><circle cx="60" cy="60" r="55.5"/></clipPath><g clip-path="url(#c-D9906B)"><svg x="4" y="8" width="112" height="112" viewBox="0 0 120 120"><g class="otavio">
-  <path d="M30 112C30 96 42 86 60 86S90 96 90 112Z" fill="#3A4466"/>
-  <path d="M52 88L60 104L68 88Z" fill="#F4EAD6"/><path d="M57 92L60 108L63 92Z" fill="#D9906B"/>
-  <path d="M22 86C22 60 40 46 60 46S98 60 98 86Z" fill="#7C8A4A"/>
-  <path d="M60 50L72 58V72L60 80L48 72V58Z M34 64L46 60L48 72L40 82L28 80Z M86 64L74 60L72 72L80 82L92 80Z" fill="#A3AE63" stroke="#56612E" stroke-width="2"/>
-  <path d="M50 52C50 60 54 66 60 66S70 60 70 52Z" fill="#8F9A5C"/>
-  <path d="M53 58Q60 61 67 58M54 62Q60 64.5 66 62" stroke="#6B7540" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-  <path d="M40 40C40 26 49 20 60 20S80 26 80 40C80 50 72 56 60 56S40 50 40 40Z" fill="#A4AE6E"/>
-  <path d="M52 25l3 2.5M60 23v3.2M68 25l-3 2.5M47 30l3 1.5M73 30l-3 1.5" stroke="#6B7540" stroke-width="1.8" stroke-linecap="round"/>
-  <g fill="none" stroke="#1B1A26" stroke-width="2.2"><circle cx="52" cy="40" r="6"/><circle cx="68" cy="40" r="6"/><path d="M58 40h4"/></g>
-  <circle cx="52" cy="41" r="2.2" fill="#1B1A26"/><circle cx="68" cy="41" r="2.2" fill="#1B1A26"/>
-  <path d="M50 49Q60 53 70 49" stroke="#1B1A26" stroke-width="2" stroke-linecap="round" fill="none"/>
-  <ellipse cx="45" cy="46" rx="3.6" ry="2.2" fill="#E9967A" opacity=".5"/><ellipse cx="75" cy="46" rx="3.6" ry="2.2" fill="#E9967A" opacity=".5"/>
-</g></svg></g></svg>
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><clipPath id="c-r3"><circle cx="60" cy="60" r="55.5"/></clipPath><circle cx="60" cy="60" r="57" fill="#26324A" stroke="#D9906B" stroke-width="2.5"/><g clip-path="url(#c-r3)"><svg x="4" y="2" width="112" height="112" viewBox="0 0 120 120"><image class="otavio" href="../img/atlas/otavio.webp" x="0" y="0" width="120" height="120"/></svg></g></svg>

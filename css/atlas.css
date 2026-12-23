@@ -1,0 +1,74 @@
+/* Owl.bi: o céu como atlas celeste gravado (imagens de ferramentas/atlas.py; estrelas em js/jogo/figuras.js) */
+
+/* ---------- início ---------- */
+main { overflow-x: clip; }
+.tubo { transform: rotate(-32deg); }
+.inicio { padding-top: 0; }
+.ceu { aspect-ratio: 1000 / 480; }
+.ceu::before { content: ''; position: absolute; left: -36%; width: 172%; top: 0; bottom: 0; background: url(../img/atlas/ceu.webp) 0 0 / 100% 100%; }
+@media (min-width: 1900px) { .ceu::before { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); } }
+.ceu-svg { -webkit-mask-image: none; mask-image: none; overflow: visible; }
+.constelacao .c-anel { fill: rgba(18, 24, 41, .34); stroke: rgba(226, 183, 90, .28); stroke-width: 1.2; }
+.constelacao .c-figura { transition: opacity .4s; }
+.constelacao .c-linha { stroke: #FFF3CF; stroke-opacity: .5; stroke-width: 1.1; }
+.constelacao .c-estrela { fill: #FFF8E2; filter: drop-shadow(0 0 3px rgba(255, 236, 180, .9)); }
+.constelacao .c-nome { font-size: 16px; paint-order: stroke; stroke: #17203F; stroke-width: 4px; stroke-linejoin: round; }
+.constelacao .c-num { font-size: 14px; }
+.c-fechado { opacity: 1; }
+.c-fechado .c-figura, .c-breve .c-figura { opacity: .5; }
+.c-fechado .c-estrela, .c-breve .c-estrela { fill: #C9BF9F; filter: none; animation: none; }
+.c-fechado .c-linha, .c-breve .c-linha { stroke-opacity: .28; }
+.c-feito .c-anel { stroke: #E2B75A; stroke-width: 2.2; }
+.c-feito .c-halo { opacity: .6; }
+.c-atual .c-linha { stroke-opacity: .9; }
+.constelacao.sel .c-anel { stroke: #8FE0EF; stroke-width: 3; }
+.c-botao { width: 11%; }
+.owl-pouso { transform: translate(-50%, -100%); }
+.owl-pouso .owl-vivo { filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .45)); }
+.balao-owl { width: 24%; }
+.balao-owl::after { left: 96px; }
+.inicio-baixo { margin-top: 0; }
+@media (max-width: 640px) {
+  .ceu { aspect-ratio: 400 / 720; margin-inline: -1rem; }
+  .ceu::before { left: 0; width: 100%; background-image: url(../img/atlas/ceu-cel.webp); }
+  .c-botao { width: 28%; }
+  .balao-owl { width: 52%; border-radius: 16px 16px 16px 6px; }
+  .balao-owl::after { left: -8px; bottom: 14px; border: 8px solid transparent; border-right-color: #F4EAD6; border-left: 0; }
+  .constelacao .c-nome { font-size: 16.500px; }
+}
+
+/* ---------- lição: o céu fica preso atrás do pergaminho ---------- */
+.foco-ceu { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; --pe: 84px; }
+.foco-ceu::after { content: ''; position: absolute; left: 0; right: 0; bottom: var(--pe); height: 200px; background: url(../img/atlas/terraco.webp) 50% 0 / 1920px 200px repeat-x; }
+.foco-topo, .foco-palco, .foco-rodape { z-index: 1; }
+.foco-topo, .foco-rodape { z-index: 10; }
+.foco-figura { position: absolute; width: 230px; height: 230px; right: max(8px, 25vw - 312px); top: 96px; }
+.ff-linha { stroke: #FFF3CF; stroke-opacity: .45; stroke-width: .9; }
+.ff-estrela { fill: #C9BF9F; transition: fill .6s; }
+.ff-estrela.acesa { fill: #FFFBEC; filter: drop-shadow(0 0 3px #FFE7A6) drop-shadow(0 0 5px #F0C76A); }
+.foco-owl { position: absolute; z-index: 1; width: 210px; left: max(10px, 25vw - 302px); bottom: calc(var(--pe) + 68px); }
+.foco-fim .foco-owl, .foco-fim .foco-figura { display: none; }
+.foco-palco::after { display: none; }
+@media (min-width: 1220px) { .foco .fala-owl .retrato, .foco .fala-owl .fala-balao::before { display: none; } }
+@media (max-width: 1219px) {
+  .foco-ceu { --pe: 72px; }
+  .foco-figura { width: 168px; height: 168px; top: auto; right: calc(50% - 176px); bottom: calc(var(--pe) + 172px); }
+  .foco-owl { width: 164px; left: calc(50% - 178px); }
+  .foco:not(.passo-cartao) .foco-owl { display: none; }
+  .foco:not(.passo-cartao) .foco-figura { right: calc(50% - 84px); }
+  .foco-fim .foco-figura { display: none; }
+  .passo-cartao .foco-palco .fala-owl .retrato, .passo-cartao .foco-palco .fala-owl .fala-balao::before { display: none; }
+}
+@media (max-width: 640px) {
+  .foco-palco .kicker { margin-bottom: .9rem; }
+  .foco:not(.passo-cartao) .foco-ceu { --pe: 130px; }
+  .foco:not(.passo-cartao) .foco-figura { bottom: calc(var(--pe) + 90px); }
+}
+
+/* ---------- fim da lição ---------- */
+.fim-cena { max-width: 560px; border-radius: 10px; background: url(../img/atlas/ceu.webp) 74% 100% / auto 330px; }
+.fim-cena .owl-vivo { position: absolute; left: calc(50% - 176px); bottom: 34px; width: 158px; margin: 0; }
+.fim-figura { position: absolute; left: calc(50% + 14px); top: 16px; width: 142px; height: 142px; }
+@media (max-width: 640px) { .fim-cena { height: 190px; } .fim-cena .owl-vivo { left: calc(50% - 146px); width: 138px; } .fim-figura { width: 122px; height: 122px; } }
+.fim-cena-calma .owl-vivo { left: calc(50% - 79px); }
+@media print { .foco-ceu { display: none; } }
