@@ -1,5 +1,5 @@
 // Owl.bi · conteúdo conferido com o motor de BI (js/jogo/bi.js), sem navegador:
-// - o motor: SOMA, MÉDIA, contagens, DIVIDIR (em branco na divisão por zero), filtros, formatação PT/EN;
+// - o motor: SUM, AVERAGE, contagens, DIVIDE (em branco na divisão por zero), filtros, formatação PT/EN;
 // - cada medida das lições: o alvo passa, a medida inicial (a armadilha) é pega, e o texto sai nos dois idiomas;
 // - cada caça a duplicatas: as linhas-alvo são exatamente as cópias, e o total "antes/depois" bate com o enunciado;
 // - cada busca de chave: a coluna certa é a única sem repetição... ou pelo menos não se repete;
@@ -18,13 +18,19 @@ const T = { colunas: [{ id: 'loja', tipo: 'texto' }, { id: 'pedido', tipo: 'text
 ok(B.avaliar({ f: 'SOMA', c: 'receita' }, T) === 2000, 'SOMA');
 ok(B.avaliar({ f: 'CONTLINHAS' }, T) === 4, 'CONTLINHAS');
 ok(B.avaliar({ f: 'CONTDISTINTA', c: 'pedido' }, T) === 3, 'CONTDISTINTA');
-ok(perto(B.avaliar({ div: [{ f: 'SOMA', c: 'receita' }, { f: 'SOMA', c: 'un' }] }, T), 2000 / 150), 'DIVIDIR de somas (média ponderada)');
+ok(perto(B.avaliar({ div: [{ f: 'SOMA', c: 'receita' }, { f: 'SOMA', c: 'un' }] }, T), 2000 / 150), 'DIVIDE de somas (média ponderada)');
 ok(B.avaliar({ f: 'SOMA', c: 'receita' }, T, { c: 'loja', v: 'B' }) === 1000, 'filtro de loja');
-ok(B.avaliar({ div: [{ f: 'SOMA', c: 'receita' }, { f: 'SOMA', c: 'un' }] }, { ...T, linhas: [['C', 'P9', 0, 0]] }) === B.VAZIO, 'DIVIDIR por zero fica em branco');
+ok(B.avaliar({ div: [{ f: 'SOMA', c: 'receita' }, { f: 'SOMA', c: 'un' }] }, { ...T, linhas: [['C', 'P9', 0, 0]] }) === B.VAZIO, 'DIVIDE por zero fica em branco');
 ok(B.formatar(13.333, 'moeda', 'pt') === 'R$ 13,33' && B.formatar(13.333, 'moeda', 'en') === '$13.33', 'moeda PT/EN');
 ok(B.formatar(0.5, 'pct', 'pt') === '50%' && B.formatar(2023, 'ano', 'pt') === '2023', 'porcentagem e ano');
 ok(B.formatar(null, 'num', 'pt') === '(em branco)', 'em branco');
 ok(B.escrever({ div: [{ f: 'SOMA', c: 'receita' }, { f: 'CONTDISTINTA', c: 'pedido' }] }, { ...T, tabela: { pt: 'Vendas', en: 'Sales' }, colunas: T.colunas.map(c => ({ ...c, pt: c.id, en: c.id })) }, 'en').startsWith('DIVIDE(SUM('), 'texto da medida em inglês');
+// No Power BI o DAX tem nomes em inglês e vírgula entre as partes em qualquer idioma: a fórmula da tela precisa colar e funcionar.
+{
+  const V = { ...T, tabela: { pt: 'Vendas', en: 'Sales' }, colunas: T.colunas.map(c => ({ ...c, pt: c.id, en: c.id })) };
+  ok(B.escrever({ div: [{ f: 'SOMA', c: 'receita' }, { f: 'CONTDISTINTA', c: 'pedido' }] }, V, 'pt') === 'DIVIDE(SUM(Vendas[receita]), DISTINCTCOUNT(Vendas[pedido]))', 'texto da medida em português');
+  ok(Object.values(B.FUNCOES).every(f => f.pt === f.en), 'função com nome traduzido em português');
+}
 ok(JSON.stringify(B.copias(T, ['loja', 'pedido'])) === '[1]', 'cópias pelas colunas escolhidas');
 ok(B.chaveUnica(T, 'receita') === false && B.repetidas(T, 'pedido').length === 2, 'repetidas e chave');
 
@@ -41,6 +47,13 @@ for (const id of ids) {
     if (e.tipo === 'escolha') ok(e.opcoes.filter(o => o.ok).length === 1, `${id}/${e.id}: escolha precisa de exatamente uma certa`);
     if (e.tipo !== 'bancada') ok((e.pistas || []).length === 3, `${id}/${e.id}: precisa de 3 pistas`);
   }
+}
+for (const id of ids) {
+  const texto = JSON.stringify(JSON.parse(fs.readFileSync(new URL(`../conteudo/licoes/${id}.json`, import.meta.url))), (k, v) => (k === 'f' || k === 'funcoes' ? undefined : v));
+  const traduzida = texto.match(/(?<![\wÀ-ú])(SOMAX?|MÉDIAX?|MEDIAX|CONT\.(LINHAS|DISTINTA)|DIVIDIR)(?![\wÀ-ú])/);
+  ok(!traduzida, `${id}: função DAX traduzida (${traduzida?.[0]})`);
+  const pv = texto.match(/\b(DIVIDE|SUMX|AVERAGEX|CALCULATE)\*{0,2}\([^")]*;/);
+  ok(!pv, `${id}: ponto e vírgula dentro de fórmula DAX (${pv?.[0]})`);
 }
 for (const [id, b] of bancadas) {
   if (b.tipo === 'medida') {

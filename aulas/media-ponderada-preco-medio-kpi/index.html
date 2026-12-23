@@ -101,8 +101,8 @@
       <p>Caso clássico do observatório. <strong>Loja A</strong> vendeu 100 unidades a R$ 10. <strong>Loja B</strong> vendeu 50 unidades a R$ 20. O painel diz: preço médio <strong>R$ 15</strong>. Ele calculou a média dos dois preços.</p>
       <div class="grade-rol" tabindex="0" role="region" aria-label="Lojas"><table class="grade"><caption>Lojas</caption><thead><tr><th scope="col">Loja</th><th scope="col" class="num">Unidades</th><th scope="col" class="num">Preço</th><th scope="col" class="num">Receita</th></tr></thead><tbody><tr><td>Loja A</td><td class="num">100</td><td class="num">R$ 10,00</td><td class="num">R$ 1.000,00</td></tr><tr><td>Loja B</td><td class="num">50</td><td class="num">R$ 20,00</td><td class="num">R$ 1.000,00</td></tr></tbody></table></div>
       <h3>Cada preço com o seu peso</h3>
-      <p>Mas a loja A vendeu o dobro de unidades! O preço médio <strong>por unidade</strong> é a receita total dividida pelas unidades: R$ 2.000 ÷ 150 = <strong>R$ 13,33</strong>. É a <strong>média ponderada</strong>: cada preço pesa pelo que vendeu.</p>
-      <p class="formula"><code>Preço médio = DIVIDIR(SOMA(Lojas[Receita]); SOMA(Lojas[Unidades]))</code></p>
+      <p>Mas a loja A vendeu o dobro de unidades! O preço médio <strong>por unidade</strong> é a receita total dividida pelas unidades: R$ 2.000 ÷ 150 = <strong>R$ 13,33</strong>. É a <strong>média ponderada</strong>: cada preço pesa pelo que vendeu. Na fórmula, <strong>DIVIDE</strong> é dividir.</p>
+      <p class="formula"><code>Preço médio = DIVIDE(SUM(Lojas[Receita]), SUM(Lojas[Unidades]))</code></p>
     </section>
 
     <section aria-labelledby="t-termos">
@@ -135,7 +135,7 @@
       <div>
         <p>Store A sells 100 at $10, store B sells 50 at $20: the average price is $13.33, not $15. Learn weighted averages and ratios in BI, with free exercises.</p>
         <p>A classic observatory case. <strong>Store A</strong> sold 100 units at $10. <strong>Store B</strong> sold 50 units at $20. The dashboard says: average price <strong>$15</strong>. It averaged the two prices.</p>
-        <p>But store A sold twice as many units! The average price <strong>per unit</strong> is total revenue divided by units: $2,000 ÷ 150 = <strong>$13.33</strong>. It&#x27;s the <strong>weighted average</strong>: each price weighs by how much it sold.</p>
+        <p>But store A sold twice as many units! The average price <strong>per unit</strong> is total revenue divided by units: $2,000 ÷ 150 = <strong>$13.33</strong>. It&#x27;s the <strong>weighted average</strong>: each price weighs by how much it sold. In the formula, <strong>DIVIDE</strong> does the division.</p>
         <p class="regra">Average price = <strong>sum of revenue ÷ sum of units</strong> ($13.33), not the average of prices ($15). Don&#x27;t average averages.</p>
         <p><a href="../../?lang=en#/licao/o-kpi-inflado">Practise it in the game</a></p>
       </div>

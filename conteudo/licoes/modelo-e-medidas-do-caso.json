@@ -121,7 +121,7 @@
   },
   {
    "texto": {
-    "pt": "Depois, as medidas: **Receita** com SOMAX (unidades × preço, linha a linha) e **% da rede** com ALL, para ver o peso de cada loja.",
+    "pt": "Depois, as medidas: **Receita** com SUMX (unidades × preço, linha a linha) e **% da rede** com ALL, para ver o peso de cada loja.",
     "en": "Then, the measures: **Revenue** with SUMX (units × price, row by row) and **% of network** with ALL, to see each store's weight."
    },
    "titulo": {
@@ -129,7 +129,7 @@
     "en": "Then the measures"
    },
    "formula": {
-    "pt": "% da rede = DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Loja])))",
+    "pt": "% da rede = DIVIDE([Receita], CALCULATE([Receita], ALL(Vendas[Loja])))",
     "en": "% of network = DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Store])))"
    }
   }
@@ -498,7 +498,7 @@
     "candidatas": [
      {
       "texto": {
-       "pt": "DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Loja])))",
+       "pt": "DIVIDE([Receita], CALCULATE([Receita], ALL(Vendas[Loja])))",
        "en": "DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Store])))"
       },
       "m": {
@@ -543,7 +543,7 @@
      },
      {
       "texto": {
-       "pt": "DIVIDIR([Receita]; SOMA(Vendas[Unidades]))",
+       "pt": "DIVIDE([Receita], SUM(Vendas[Unidades]))",
        "en": "DIVIDE([Revenue], SUM(Sales[Units]))"
       },
       "m": {
@@ -574,7 +574,7 @@
      },
      {
       "texto": {
-       "pt": "DIVIDIR(SOMA(Vendas[Unidades]); CALCULATE(SOMA(Vendas[Unidades]); ALL(Vendas[Loja])))",
+       "pt": "DIVIDE(SUM(Vendas[Unidades]), CALCULATE(SUM(Vendas[Unidades]), ALL(Vendas[Loja])))",
        "en": "DIVIDE(SUM(Sales[Units]), CALCULATE(SUM(Sales[Units]), ALL(Sales[Store])))"
       },
       "m": {
@@ -612,7 +612,7 @@
      "en": "Denominator with ALL on store."
     },
     {
-     "pt": "Demonstração: **DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Loja])))**.",
+     "pt": "Demonstração: **DIVIDE([Receita], CALCULATE([Receita], ALL(Vendas[Loja])))**.",
      "en": "Walkthrough: **DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Store])))**."
     }
    ],
@@ -624,7 +624,7 @@
   }
  ],
  "diario": {
-  "pt": "Caso: **fato** (unidades, preço) + **dimensões** (loja, produto), **Receita** com SOMAX e **% da rede** com ALL.",
+  "pt": "Caso: **fato** (unidades, preço) + **dimensões** (loja, produto), **Receita** com SUMX e **% da rede** com ALL.",
   "en": "Case: **fact** (units, price) + **dimensions** (store, product), **Revenue** with SUMX and **% of network** with ALL."
  }
 }

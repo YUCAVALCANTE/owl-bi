@@ -193,8 +193,8 @@
   {
    "tipo": "bancada",
    "pergunta": {
-    "pt": "Para o visual do centro, a pergunta é **“qual loja cresce mais rápido?”** (receita de junho por loja). Que gráfico?",
-    "en": "For the middle visual, the question is **“which store grows fastest?”** (June revenue by store). Which chart?"
+    "pt": "Para o visual do centro, a pergunta é **“qual loja vende mais?”** (receita de junho por loja). Que gráfico?",
+    "en": "For the middle visual, the question is **“which store sells the most?”** (June revenue by store). Which chart?"
    },
    "bancada": {
     "tipo": "grafico",
@@ -279,8 +279,8 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Receita de junho por loja: Norte lidera (R$ 32 mil), seguida de Sul (24) e Centro (21); Praia e Serra ficam abaixo de 15",
-      "en": "June revenue by store: Norte leads ($32 thousand), followed by Sul (24) and Centro (21); Praia and Serra are below 15"
+      "pt": "Receita de junho por loja: Norte lidera (R$ 32 mil), seguida de Sul (24) e Centro (21); Praia e Serra ficam em 15 ou menos",
+      "en": "June revenue by store: Norte leads ($32 thousand), followed by Sul (24) and Centro (21); Praia and Serra are at 15 or below"
      },
      "ok": true,
      "fb": {

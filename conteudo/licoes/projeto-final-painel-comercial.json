@@ -207,7 +207,7 @@
     },
     {
      "texto": {
-      "pt": "SOMA(Unidades) × SOMA(Preço)",
+      "pt": "SUM(Unidades) × SUM(Preço)",
       "en": "SUM(Units) × SUM(Price)"
      },
      "ok": false,
@@ -495,7 +495,7 @@
     "candidatas": [
      {
       "texto": {
-       "pt": "DIVIDIR([Receita]; [Receita])",
+       "pt": "DIVIDE([Receita], [Receita])",
        "en": "DIVIDE([Revenue], [Revenue])"
       },
       "m": {
@@ -535,7 +535,7 @@
      },
      {
       "texto": {
-       "pt": "DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Região])))",
+       "pt": "DIVIDE([Receita], CALCULATE([Receita], ALL(Vendas[Região])))",
        "en": "DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Region])))"
       },
       "m": {
@@ -580,7 +580,7 @@
      },
      {
       "texto": {
-       "pt": "DIVIDIR(SOMA(Vendas[Unidades]); CALCULATE(SOMA(Vendas[Unidades]); ALL(Vendas[Região])))",
+       "pt": "DIVIDE(SUM(Vendas[Unidades]), CALCULATE(SUM(Vendas[Unidades]), ALL(Vendas[Região])))",
        "en": "DIVIDE(SUM(Sales[Units]), CALCULATE(SUM(Sales[Units]), ALL(Sales[Region])))"
       },
       "m": {
@@ -618,7 +618,7 @@
      "en": "CALCULATE with ALL(Region)."
     },
     {
-     "pt": "Demonstração: **DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Região])))**.",
+     "pt": "Demonstração: **DIVIDE([Receita], CALCULATE([Receita], ALL(Vendas[Região])))**.",
      "en": "Walkthrough: **DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Region])))**."
     }
    ],

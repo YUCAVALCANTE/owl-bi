@@ -15,7 +15,7 @@ import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 import { ordemNaTela } from './ordem.js';
 
 // ---------- peças ----------
-// Medida de exemplo, no estilo de uma ferramenta de BI (Receita = SOMA(Vendas[Valor])), no idioma da pessoa
+// Medida de exemplo, no estilo de uma ferramenta de BI (Receita = SUM(Vendas[Valor])), no idioma da pessoa
 function formulaEx(f) {
   return h('p', { class: 'formula-ex' }, h('span', { class: 'visualmente-oculto' }, L('Medida: ', 'Measure: ')), h('code', {}, tx(f)));
 }

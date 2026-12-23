@@ -100,8 +100,8 @@
       <h3>O denominador teimoso</h3>
       <p>A diretora quer saber <strong>quanto cada loja representa</strong> da receita da rede. Em cada linha, a conta é: receita da loja ÷ receita da <strong>rede inteira</strong>. O problema: na linha Norte, a medida Receita só enxerga o Norte. Como pegar o total?</p>
       <h3>ALL tira o filtro</h3>
-      <p><strong>ALL</strong> tira os filtros de uma coluna (ou tabela). Dentro do CALCULATE, ele faz a medida ignorar o filtro de loja: CALCULATE([Receita]; ALL(Vendas[Loja])) dá <strong>284 em toda linha</strong>. Aí é só dividir.</p>
-      <p class="formula"><code>% do total = DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Loja])))</code></p>
+      <p><strong>ALL</strong> tira os filtros de uma coluna (ou tabela). Dentro do CALCULATE, ele faz a medida ignorar o filtro de loja: CALCULATE([Receita], ALL(Vendas[Loja])) dá <strong>284 em toda linha</strong>. Aí é só dividir.</p>
+      <p class="formula"><code>% do total = DIVIDE([Receita], CALCULATE([Receita], ALL(Vendas[Loja])))</code></p>
     </section>
 
     <section aria-labelledby="t-termos">
@@ -114,13 +114,13 @@
     <section aria-labelledby="t-ex">
       <h2 id="t-ex">Exemplo resolvido</h2>
       <p>Crie <strong>% da rede</strong>: quanto cada loja representa da receita total.</p>
-      <p>Demonstração: <strong>DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Loja])))</strong>: Norte 98 ÷ 284 = 34,5%.</p>
+      <p>Demonstração: <strong>DIVIDE([Receita], CALCULATE([Receita], ALL(Vendas[Loja])))</strong>: Norte 98 ÷ 284 = 34,5%.</p>
       <p class="conclusao">O numerador respeita a linha; o denominador ignora a loja.</p>
     </section>
 
     <section class="diario" aria-labelledby="t-diario">
       <h2 id="t-diario">Para levar no caderno</h2>
-      <p class="regra"><strong>% do total</strong> = DIVIDIR([Medida]; CALCULATE([Medida]; <strong>ALL</strong>(coluna))). O total dá 100%.</p>
+      <p class="regra"><strong>% do total</strong> = DIVIDE([Medida], CALCULATE([Medida], <strong>ALL</strong>(coluna))). O total dá 100%.</p>
     </section>
 
     <section class="pratique" aria-labelledby="t-prat">

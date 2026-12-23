@@ -201,7 +201,7 @@
     "candidatas": [
      {
       "texto": {
-       "pt": "DIVIDIR(CALCULATE([Receita]; Vendas[Produto] = \"Bolo\"); [Receita])",
+       "pt": "DIVIDE(CALCULATE([Receita], Vendas[Produto] = \"Bolo\"), [Receita])",
        "en": "DIVIDE(CALCULATE([Revenue], Sales[Product] = \"Cake\"), [Revenue])"
       },
       "m": {
@@ -249,7 +249,7 @@
      },
      {
       "texto": {
-       "pt": "DIVIDIR(CALCULATE([Receita]; Vendas[Produto] = \"Bolo\"); CALCULATE([Receita]; Vendas[Produto] = \"Bolo\"; ALL(Vendas[Loja])))",
+       "pt": "DIVIDE(CALCULATE([Receita], Vendas[Produto] = \"Bolo\"), CALCULATE([Receita], Vendas[Produto] = \"Bolo\", ALL(Vendas[Loja])))",
        "en": "DIVIDE(CALCULATE([Revenue], Sales[Product] = \"Cake\"), CALCULATE([Revenue], Sales[Product] = \"Cake\", ALL(Sales[Store])))"
       },
       "m": {
@@ -308,7 +308,7 @@
      },
      {
       "texto": {
-       "pt": "DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Loja])))",
+       "pt": "DIVIDE([Receita], CALCULATE([Receita], ALL(Vendas[Loja])))",
        "en": "DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Store])))"
       },
       "m": {
@@ -364,7 +364,7 @@
      "en": "The denominator needs the cake filter **and** ALL on store."
     },
     {
-     "pt": "Demonstração: **bolo da loja ÷ CALCULATE(bolo; ALL(Loja))**: Sul 96 ÷ 144 = 66,7%.",
+     "pt": "Demonstração: **bolo da loja ÷ CALCULATE(bolo, ALL(Loja))**: Sul 96 ÷ 144 = 66,7%.",
      "en": "Walkthrough: **store cake ÷ CALCULATE(cake, ALL(Store))**: Sul 96 ÷ 144 = 66.7%."
     }
    ],
@@ -490,7 +490,7 @@
   {
    "tipo": "escolha",
    "pergunta": {
-    "pt": "A Lia propõe a medida **SOMA(Vendas[Unidades]) * SOMA(Vendas[Preço])** para a receita de bolo. Qual é o problema?",
+    "pt": "A Lia propõe a medida **SUM(Vendas[Unidades]) * SUM(Vendas[Preço])** para a receita de bolo. Qual é o problema?",
     "en": "Lia proposes the measure **SUM(Sales[Units]) * SUM(Sales[Price])** for cake revenue. What's the problem?"
    },
    "opcoes": [
@@ -507,7 +507,7 @@
     },
     {
      "texto": {
-      "pt": "Nenhum: multiplicar as duas somas dá o mesmo que SOMAX em qualquer filtro do painel",
+      "pt": "Nenhum: multiplicar as duas somas dá o mesmo que SUMX em qualquer filtro do painel",
       "en": "None: multiplying the two sums gives the same as SUMX under any dashboard filter"
      },
      "ok": false,
@@ -538,7 +538,7 @@
      "en": "Test with the network's cake: 4 + 8 units, 12 + 12 of price."
     },
     {
-     "pt": "Demonstração: 12 × 24 = **288**, contra 144 com SOMAX.",
+     "pt": "Demonstração: 12 × 24 = **288**, contra 144 com SUMX.",
      "en": "Walkthrough: 12 × 24 = **288**, against 144 with SUMX."
     }
    ],

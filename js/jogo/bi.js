@@ -1,19 +1,20 @@
 // Owl.bi: o motor de BI das bancadas, sem tela (testado no Node em testes/bi.test.mjs).
-// Tabelas pequenas em memória, medidas no estilo de uma ferramenta de BI (SOMA, MÉDIA, CONT.LINHAS, CONT.DISTINTA e DIVIDIR)
+// Tabelas pequenas em memória, medidas no estilo de uma ferramenta de BI (SUM, AVERAGE, COUNTROWS, DISTINCTCOUNT e DIVIDE)
 // avaliadas em cada contexto de filtro, e as conferências de grão: chave única e linhas duplicadas.
 //
 // Tabela: { tabela: {pt, en}, colunas: [{ id, pt, en, tipo: 'texto' | 'num' | 'moeda' | 'data' }], linhas: [[...]] }
+// As chaves internas (SOMA, CONTLINHAS...) ficam em português; o que aparece na tela é o nome real da função no Power BI, em inglês nos dois idiomas.
 // Medida: { f: 'SOMA' | 'MEDIA' | 'CONTLINHAS' | 'CONTDISTINTA' | 'MAX' | 'MIN', c: idDaColuna }  ou  { div: [medida, medida] }
 
 export const FUNCOES = {
-  SOMA: { pt: 'SOMA', en: 'SUM', coluna: true },
-  MEDIA: { pt: 'MÉDIA', en: 'AVERAGE', coluna: true },
-  CONTLINHAS: { pt: 'CONT.LINHAS', en: 'COUNTROWS', coluna: false },
-  CONTDISTINTA: { pt: 'CONT.DISTINTA', en: 'DISTINCTCOUNT', coluna: true },
-  MAX: { pt: 'MÁXIMO', en: 'MAX', coluna: true },
-  MIN: { pt: 'MÍNIMO', en: 'MIN', coluna: true },
+  SOMA: { pt: 'SUM', en: 'SUM', coluna: true },
+  MEDIA: { pt: 'AVERAGE', en: 'AVERAGE', coluna: true },
+  CONTLINHAS: { pt: 'COUNTROWS', en: 'COUNTROWS', coluna: false },
+  CONTDISTINTA: { pt: 'DISTINCTCOUNT', en: 'DISTINCTCOUNT', coluna: true },
+  MAX: { pt: 'MAX', en: 'MAX', coluna: true },
+  MIN: { pt: 'MIN', en: 'MIN', coluna: true },
 };
-export const VAZIO = null; // o "em branco" das ferramentas de BI (DIVIDIR por zero, média sem linhas)
+export const VAZIO = null; // o "em branco" das ferramentas de BI (DIVIDE por zero, média sem linhas)
 
 const txt = (v, lang) => v == null ? v : typeof v === 'object' ? (v[lang] ?? v.pt) : v;
 export const idx = (t, c) => { const i = t.colunas.findIndex(x => x.id === c); if (i < 0) throw new Error(`coluna desconhecida: ${c}`); return i; };
@@ -77,7 +78,7 @@ export function avaliar(m, t, filtro = null) {
   }
   if (m.div) {
     const a = avaliar(m.div[0], t, filtro), b = avaliar(m.div[1], t, filtro);
-    if (a == null || b == null || b === 0) return VAZIO; // DIVIDIR devolve em branco no lugar do erro
+    if (a == null || b == null || b === 0) return VAZIO; // DIVIDE devolve em branco no lugar do erro
     return a / b;
   }
   const ls = filtrar(t, filtro);
@@ -104,10 +105,10 @@ export function conferirMedida(m, alvo, t, colFiltro) {
   }
   return { ok: true };
 }
-// Texto da medida como numa ferramenta de BI: DIVIDIR(SOMA(Vendas[Receita]); SOMA(Vendas[Unidades]))
+// Texto da medida como numa ferramenta de BI: DIVIDE(SUM(Vendas[Receita]), SUM(Vendas[Unidades]))
 export function escrever(m, t, lang = 'pt') {
   const nomeT = txt(t.tabela, lang) || 'T';
-  if (m.div) return `${lang === 'en' ? 'DIVIDE' : 'DIVIDIR'}(${escrever(m.div[0], t, lang)}${lang === 'en' ? ', ' : '; '}${escrever(m.div[1], t, lang)})`;
+  if (m.div) return `DIVIDE(${escrever(m.div[0], t, lang)}, ${escrever(m.div[1], t, lang)})`;
   const f = FUNCOES[m.f];
   if (!f.coluna) return `${f[lang]}(${nomeT})`;
   const col = t.colunas[idx(t, m.c)];

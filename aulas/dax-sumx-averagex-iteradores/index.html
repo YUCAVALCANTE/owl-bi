@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
-<title>SUMX e AVERAGEX: quando SOMA não basta (aula grátis) · Owl.bi</title>
-<meta name="description" content="SOMA(Unidades) × SOMA(Preço) dá um número absurdo. Aprenda os iteradores do DAX, que fazem a conta linha a linha e depois somam, grátis e do zero.">
+<title>SUMX e AVERAGEX: quando SUM não basta (aula grátis) · Owl.bi</title>
+<meta name="description" content="SUM(Unidades) × SUM(Preço) dá um número absurdo. Aprenda os iteradores do DAX, que fazem a conta linha a linha e depois somam, grátis e do zero.">
 <link rel="canonical" href="https://yucavalcante.com/owl-bi/aulas/dax-sumx-averagex-iteradores/">
 <meta name="theme-color" content="#2F5D46">
 <link rel="icon" href="../../img/favicon-48.png" type="image/png">
 <link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <meta property="og:type" content="article">
-<meta property="og:title" content="SUMX e AVERAGEX: quando SOMA não basta (aula grátis)">
-<meta property="og:description" content="SOMA(Unidades) × SOMA(Preço) dá um número absurdo. Aprenda os iteradores do DAX, que fazem a conta linha a linha e depois somam, grátis e do zero.">
+<meta property="og:title" content="SUMX e AVERAGEX: quando SUM não basta (aula grátis)">
+<meta property="og:description" content="SUM(Unidades) × SUM(Preço) dá um número absurdo. Aprenda os iteradores do DAX, que fazem a conta linha a linha e depois somam, grátis e do zero.">
 <meta property="og:url" content="https://yucavalcante.com/owl-bi/aulas/dax-sumx-averagex-iteradores/">
 <meta property="og:image" content="https://yucavalcante.com/owl-bi/img/og.png">
 <meta property="og:locale" content="pt_BR">
@@ -24,8 +24,8 @@
  {
   "@context": "https://schema.org",
   "@type": "LearningResource",
-  "name": "SUMX e AVERAGEX: quando SOMA não basta (aula grátis)",
-  "description": "SOMA(Unidades) × SOMA(Preço) dá um número absurdo. Aprenda os iteradores do DAX, que fazem a conta linha a linha e depois somam, grátis e do zero.",
+  "name": "SUMX e AVERAGEX: quando SUM não basta (aula grátis)",
+  "description": "SUM(Unidades) × SUM(Preço) dá um número absurdo. Aprenda os iteradores do DAX, que fazem a conta linha a linha e depois somam, grátis e do zero.",
   "url": "https://yucavalcante.com/owl-bi/aulas/dax-sumx-averagex-iteradores/",
   "inLanguage": "pt-BR",
   "isAccessibleForFree": true,
@@ -69,7 +69,7 @@
    {
     "@type": "ListItem",
     "position": 3,
-    "name": "SUMX e AVERAGEX: quando SOMA não basta",
+    "name": "SUMX e AVERAGEX: quando SUM não basta",
     "item": "https://yucavalcante.com/owl-bi/aulas/dax-sumx-averagex-iteradores/"
    }
   ]
@@ -91,17 +91,17 @@
   <article class="folha">
     <nav class="trilha" aria-label="Você está em"><a href="../../">Owl.bi</a> › <a href="../../ementa/#ementa">Mundo 07 · <span lang="en">DAX</span></a></nav>
     <p class="rotulo">Aula grátis · Mundo 07 · DAX</p>
-    <h1>SUMX e AVERAGEX: quando SOMA não basta (aula grátis)</h1>
-    <p class="lead">SOMA(Unidades) × SOMA(Preço) dá um número absurdo. Aprenda os iteradores do DAX, que fazem a conta linha a linha e depois somam, grátis e do zero.</p>
+    <h1>SUMX e AVERAGEX: quando SUM não basta (aula grátis)</h1>
+    <p class="lead">SUM(Unidades) × SUM(Preço) dá um número absurdo. Aprenda os iteradores do DAX, que fazem a conta linha a linha e depois somam, grátis e do zero.</p>
     <p><a class="cta" href="../../#/licao/iteradores-sumx">Praticar esta aula jogando: “Iteradores: SUMX e AVERAGEX”</a></p>
 
     <section aria-labelledby="t-ideia">
       <h2 id="t-ideia">A ideia</h2>
       <h3>Linha a linha, depois soma</h3>
-      <p>Dá para ter a receita <strong>sem</strong> criar a coluna calculada? Dá, com um <strong>iterador</strong>. <strong>SOMAX</strong> (SUMX) passa linha por linha da tabela, faz a conta de cada uma (unidades × preço) e <strong>depois</strong> soma tudo. É o contexto de linha dentro de uma medida.</p>
-      <p class="formula"><code>SOMAX(Vendas; Vendas[Unidades] * Vendas[Preço])</code></p>
+      <p>Dá para ter a receita <strong>sem</strong> criar a coluna calculada? Dá, com um <strong>iterador</strong>. <strong>SUMX</strong> passa linha por linha da tabela, faz a conta de cada uma (unidades × preço) e <strong>depois</strong> soma tudo. É o contexto de linha dentro de uma medida.</p>
+      <p class="formula"><code>SUMX(Vendas, Vendas[Unidades] * Vendas[Preço])</code></p>
       <h3>O atalho errado</h3>
-      <p>Por que não <strong>SOMA(Unidades) × SOMA(Preço)</strong>? Porque isso multiplica os totais: 40 unidades × R$ 39 de preços somados = 1.560. Preços não se somam, e a conta perde quem vendeu o quê.</p>
+      <p>Por que não <strong>SUM(Unidades) × SUM(Preço)</strong>? Porque isso multiplica os totais: 40 unidades × R$ 39 de preços somados = 1.560. Preços não se somam, e a conta perde quem vendeu o quê.</p>
     </section>
 
     <section aria-labelledby="t-termos">
@@ -114,13 +114,13 @@
     <section aria-labelledby="t-ex">
       <h2 id="t-ex">Exemplo resolvido</h2>
       <p>Crie a medida <strong>Receita</strong> sem coluna calculada. Compare as fórmulas na matriz por loja.</p>
-      <p>Demonstração: <strong>SOMAX(Vendas; Vendas[Unidades] * Vendas[Preço])</strong>: 50 + 48 no Norte = 98.</p>
-      <p class="conclusao">SOMAX: o contexto de linha dentro de uma medida que respeita o filtro.</p>
+      <p>Demonstração: <strong>SUMX(Vendas, Vendas[Unidades] * Vendas[Preço])</strong>: 50 + 48 no Norte = 98.</p>
+      <p class="conclusao">SUMX: o contexto de linha dentro de uma medida que respeita o filtro.</p>
     </section>
 
     <section class="diario" aria-labelledby="t-diario">
       <h2 id="t-diario">Para levar no caderno</h2>
-      <p class="regra"><strong>SOMAX/MEDIAX</strong>: calcula em cada linha e depois soma ou tira a média. Nunca multiplique totais.</p>
+      <p class="regra"><strong>SUMX/AVERAGEX</strong>: calcula em cada linha e depois soma ou tira a média. Nunca multiplique totais.</p>
     </section>
 
     <section class="pratique" aria-labelledby="t-prat">

@@ -85,8 +85,8 @@
   },
   {
    "texto": {
-    "pt": "Mas a loja A vendeu o dobro de unidades! O preço médio **por unidade** é a receita total dividida pelas unidades: R$ 2.000 ÷ 150 = **R$ 13,33**. É a **média ponderada**: cada preço pesa pelo que vendeu.",
-    "en": "But store A sold twice as many units! The average price **per unit** is total revenue divided by units: $2,000 ÷ 150 = **$13.33**. It's the **weighted average**: each price weighs by how much it sold."
+    "pt": "Mas a loja A vendeu o dobro de unidades! O preço médio **por unidade** é a receita total dividida pelas unidades: R$ 2.000 ÷ 150 = **R$ 13,33**. É a **média ponderada**: cada preço pesa pelo que vendeu. Na fórmula, **DIVIDE** é dividir.",
+    "en": "But store A sold twice as many units! The average price **per unit** is total revenue divided by units: $2,000 ÷ 150 = **$13.33**. It's the **weighted average**: each price weighs by how much it sold. In the formula, **DIVIDE** does the division."
    },
    "titulo": {
     "pt": "Cada preço com o seu peso",
@@ -103,7 +103,7 @@
     }
    },
    "formula": {
-    "pt": "Preço médio = DIVIDIR(SOMA(Lojas[Receita]); SOMA(Lojas[Unidades]))",
+    "pt": "Preço médio = DIVIDE(SUM(Lojas[Receita]), SUM(Lojas[Unidades]))",
     "en": "Average price = DIVIDE(SUM(Stores[Revenue]), SUM(Stores[Units]))"
    }
   }
@@ -292,7 +292,7 @@
   {
    "tipo": "bancada",
    "pergunta": {
-    "pt": "Conserte a medida do painel. Ela usa **MÉDIA(Preço)**: veja que ela até acerta com cada loja filtrada, e erra no total. Faça a razão certa.",
+    "pt": "Conserte a medida do painel. Ela usa **AVERAGE(Preço)**: veja que ela até acerta com cada loja filtrada, e erra no total. Faça a razão certa.",
     "en": "Fix the dashboard measure. It uses **AVERAGE(Price)**: notice it's even right with each store filtered, and wrong in the total. Build the right ratio."
    },
    "bancada": {
@@ -374,11 +374,11 @@
     "filtro": "loja",
     "razao": true,
     "ok": {
-     "pt": "DIVIDIR(SOMA(Receita); SOMA(Unidades)): R$ 13,33 no total e o preço certo em cada loja.",
+     "pt": "DIVIDE(SUM(Receita), SUM(Unidades)): R$ 13,33 no total e o preço certo em cada loja.",
      "en": "DIVIDE(SUM(Revenue), SUM(Units)): $13.33 in total and the right price in each store."
     },
     "fb": {
-     "pt": "Use “Dividir por outra medida”: SOMA da Receita no numerador e SOMA das Unidades no denominador.",
+     "pt": "Use “Dividir por outra medida”: SUM da Receita no numerador e SUM das Unidades no denominador.",
      "en": "Use “Divide by another measure”: SUM of Revenue on top and SUM of Units at the bottom."
     }
    },
@@ -392,7 +392,7 @@
      "en": "Tap “Divide by another measure”."
     },
     {
-     "pt": "Demonstração: numerador **SOMA(Receita)**, denominador **SOMA(Unidades)** = 2.000 ÷ 150 = 13,33.",
+     "pt": "Demonstração: numerador **SUM(Receita)**, denominador **SUM(Unidades)** = 2.000 ÷ 150 = 13,33.",
      "en": "Walkthrough: numerator **SUM(Revenue)**, denominator **SUM(Units)** = 2,000 ÷ 150 = 13.33."
     }
    ],
@@ -402,7 +402,7 @@
    },
    "previsao": {
     "pergunta": {
-     "pt": "Com o filtro só na **Loja A**, a medida MÉDIA(Preço) mostra…",
+     "pt": "Com o filtro só na **Loja A**, a medida AVERAGE(Preço) mostra…",
      "en": "With the filter on **Store A** only, the AVERAGE(Price) measure shows…"
     },
     "opcoes": [

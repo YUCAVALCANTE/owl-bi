@@ -32,7 +32,7 @@
   },
   {
    "texto": {
-    "pt": "**ALL** tira os filtros de uma coluna (ou tabela). Dentro do CALCULATE, ele faz a medida ignorar o filtro de loja: CALCULATE([Receita]; ALL(Vendas[Loja])) dá **284 em toda linha**. Aí é só dividir.",
+    "pt": "**ALL** tira os filtros de uma coluna (ou tabela). Dentro do CALCULATE, ele faz a medida ignorar o filtro de loja: CALCULATE([Receita], ALL(Vendas[Loja])) dá **284 em toda linha**. Aí é só dividir.",
     "en": "**ALL** removes the filters from a column (or table). Inside CALCULATE, it makes the measure ignore the store filter: CALCULATE([Revenue], ALL(Sales[Store])) gives **284 on every row**. Then you just divide."
    },
    "titulo": {
@@ -50,7 +50,7 @@
     }
    },
    "formula": {
-    "pt": "% do total = DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Loja])))",
+    "pt": "% do total = DIVIDE([Receita], CALCULATE([Receita], ALL(Vendas[Loja])))",
     "en": "% of total = DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Store])))"
    }
   }
@@ -231,7 +231,7 @@
     "candidatas": [
      {
       "texto": {
-       "pt": "DIVIDIR([Receita]; [Receita])",
+       "pt": "DIVIDE([Receita], [Receita])",
        "en": "DIVIDE([Revenue], [Revenue])"
       },
       "m": {
@@ -271,7 +271,7 @@
      },
      {
       "texto": {
-       "pt": "DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Loja])))",
+       "pt": "DIVIDE([Receita], CALCULATE([Receita], ALL(Vendas[Loja])))",
        "en": "DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Store])))"
       },
       "m": {
@@ -316,7 +316,7 @@
      },
      {
       "texto": {
-       "pt": "DIVIDIR([Receita]; SOMA(Vendas[Unidades]))",
+       "pt": "DIVIDE([Receita], SUM(Vendas[Unidades]))",
        "en": "DIVIDE([Revenue], SUM(Sales[Units]))"
       },
       "m": {
@@ -358,7 +358,7 @@
      "en": "Use CALCULATE with ALL(Sales[Store])."
     },
     {
-     "pt": "Demonstração: **DIVIDIR([Receita]; CALCULATE([Receita]; ALL(Vendas[Loja])))**: Norte 98 ÷ 284 = 34,5%.",
+     "pt": "Demonstração: **DIVIDE([Receita], CALCULATE([Receita], ALL(Vendas[Loja])))**: Norte 98 ÷ 284 = 34,5%.",
      "en": "Walkthrough: **DIVIDE([Revenue], CALCULATE([Revenue], ALL(Sales[Store])))**: Norte 98 ÷ 284 = 34.5%."
     }
    ],
@@ -434,7 +434,7 @@
      },
      "ok": false,
      "fb": {
-      "pt": "O denominador não é zero, então DIVIDIR devolve o número.",
+      "pt": "O denominador não é zero, então DIVIDE devolve o número.",
       "en": "The denominator isn't zero, so DIVIDE returns the number."
      }
     }
@@ -461,7 +461,7 @@
   }
  ],
  "diario": {
-  "pt": "**% do total** = DIVIDIR([Medida]; CALCULATE([Medida]; **ALL**(coluna))). O total dá 100%.",
+  "pt": "**% do total** = DIVIDE([Medida], CALCULATE([Medida], **ALL**(coluna))). O total dá 100%.",
   "en": "**% of total** = DIVIDE([Measure], CALCULATE([Measure], **ALL**(column))). The total is 100%."
  }
 }

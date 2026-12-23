@@ -269,8 +269,8 @@
     }
    ],
    "explicacao": {
-    "pt": "O painel mostrava 1.080; a receita real era 730, quase 50% a menos.",
-    "en": "The dashboard showed 1,080; the real revenue was 730, almost 50% less."
+    "pt": "O painel mostrava 1.080; a receita real era 730. O painel estava 48% acima do real.",
+    "en": "The dashboard showed 1,080; the real revenue was 730. The dashboard was 48% above reality."
    },
    "unidade": {
     "pt": "R$",

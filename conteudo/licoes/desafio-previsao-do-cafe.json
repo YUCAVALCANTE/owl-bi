@@ -231,19 +231,19 @@
    "opcoes": [
     {
      "texto": {
-      "pt": "Cerca de R$ 300 mil (base), com faixa de 276 a 324 mil, porque o método erra uns 8%; premissa: o crescimento continua",
-      "en": "About $300 thousand (base), with a range of 276 to 324 thousand, because the method errs about 8%; assumption: growth continues"
+      "pt": "Cerca de R$ 312 mil (base), com faixa de 287 a 337 mil, porque o método erra uns 8%; premissa: as vendas seguem no nível de junho",
+      "en": "About $312 thousand (base), with a range of 287 to 337 thousand, because the method errs about 8%; assumption: sales stay at June's level"
      },
      "ok": true,
      "fb": {
-      "pt": "Número, faixa, erro e premissa: a previsão com os seus limites.",
-      "en": "Number, range, error and assumption: the forecast with its limits."
+      "pt": "Repetir junho dá 3 × 104 = 312. Número, faixa, erro e premissa: a previsão com os seus limites.",
+      "en": "Repeating June gives 3 × 104 = 312. Number, range, error and assumption: the forecast with its limits."
      }
     },
     {
      "texto": {
-      "pt": "R$ 300.412,37 no trimestre",
-      "en": "$300,412.37 for the quarter"
+      "pt": "R$ 312.412,37 no trimestre",
+      "en": "$312,412.37 for the quarter"
      },
      "ok": false,
      "fb": {

@@ -104,7 +104,7 @@
     "filtro": "loja",
     "razao": true,
     "ok": {
-     "pt": "Total: R$ 13,33. Loja C: em branco, porque DIVIDIR não divide por zero unidades.",
+     "pt": "Total: R$ 13,33. Loja C: em branco, porque DIVIDE não divide por zero unidades.",
      "en": "Total: $13.33. Store C: blank, because DIVIDE doesn't divide by zero units."
     },
     "fb": {
@@ -118,11 +118,11 @@
      "en": "It's the same problem as the inflated KPI, with one more store."
     },
     {
-     "pt": "Use a divisão: SOMA da Receita ÷ SOMA das Unidades.",
+     "pt": "Use a divisão: SUM da Receita ÷ SUM das Unidades.",
      "en": "Use the division: SUM of Revenue ÷ SUM of Units."
     },
     {
-     "pt": "Demonstração: **DIVIDIR(SOMA(Receita); SOMA(Unidades))** = 2.000 ÷ 150 no total; na Loja C, 0 ÷ 0 vira **em branco**.",
+     "pt": "Demonstração: **DIVIDE(SUM(Receita), SUM(Unidades))** = 2.000 ÷ 150 no total; na Loja C, 0 ÷ 0 vira **em branco**.",
      "en": "Walkthrough: **DIVIDE(SUM(Revenue), SUM(Units))** = 2,000 ÷ 150 in total; in Store C, 0 ÷ 0 becomes **blank**."
     }
    ],
@@ -135,7 +135,7 @@
   {
    "tipo": "escolha",
    "pergunta": {
-    "pt": "Com o filtro na Loja C, DIVIDIR mostra **(em branco)**. Por que isso é melhor do que mostrar **0**?",
+    "pt": "Com o filtro na Loja C, DIVIDE mostra **(em branco)**. Por que isso é melhor do que mostrar **0**?",
     "en": "With the filter on Store C, DIVIDE shows **(blank)**. Why is that better than showing **0**?"
    },
    "opcoes": [
@@ -197,7 +197,7 @@
   {
    "tipo": "numero",
    "pergunta": {
-    "pt": "E se alguém usar **MÉDIA(Preço)** só nas lojas que têm preço? Qual seria o “preço médio” no total? (Esse é o número errado que ia para a reunião.)",
+    "pt": "E se alguém usar **AVERAGE(Preço)** só nas lojas que têm preço? Qual seria o “preço médio” no total? (Esse é o número errado que ia para a reunião.)",
     "en": "And if someone uses **AVERAGE(Price)** only on stores that have a price? What would the total “average price” be? (That's the wrong number heading for the meeting.)"
    },
    "valor": 15,
@@ -206,21 +206,21 @@
     {
      "valor": 13.33,
      "fb": {
-      "pt": "Esse é o valor certo. A pergunta é: quanto daria a medida errada, MÉDIA(Preço)?",
+      "pt": "Esse é o valor certo. A pergunta é: quanto daria a medida errada, AVERAGE(Preço)?",
       "en": "That's the right value. The question is: what would the wrong measure, AVERAGE(Price), give?"
      }
     },
     {
      "valor": 10,
      "fb": {
-      "pt": "Você tratou a Loja C como preço zero: (10 + 20 + 0) ÷ 3. MÉDIA ignora o vazio.",
+      "pt": "Você tratou a Loja C como preço zero: (10 + 20 + 0) ÷ 3. AVERAGE ignora o vazio.",
       "en": "You treated Store C as price zero: (10 + 20 + 0) ÷ 3. AVERAGE ignores blanks."
      }
     }
    ],
    "pistas": [
     {
-     "pt": "MÉDIA ignora o vazio da Loja C.",
+     "pt": "AVERAGE ignora o vazio da Loja C.",
      "en": "AVERAGE ignores Store C's blank."
     },
     {
@@ -367,7 +367,7 @@
   }
  ],
  "diario": {
-  "pt": "Medida robusta: razão com **DIVIDIR** (em branco sem denominador), certa em **todo** contexto e escrita no dicionário.",
+  "pt": "Medida robusta: razão com **DIVIDE** (em branco sem denominador), certa em **todo** contexto e escrita no dicionário.",
   "en": "Robust measure: a ratio with **DIVIDE** (blank with no denominator), right in **every** context and written in the dictionary."
  }
 }
