@@ -57,7 +57,7 @@ l_pergunta = {
         esc(P("A dona da padaria explica: “quero saber se vale a pena abrir aos domingos”. Qual é a **pergunta de negócio**?", "The bakery owner explains: “I want to know if it's worth opening on Sundays”. What is the **business question**?"), [
             op("Abrir aos domingos dá mais lucro do que custa?", "Does opening on Sundays bring in more profit than it costs?", True,
                "Isso: é uma dúvida que leva a uma decisão (abrir ou não).", "Right: it's a doubt that leads to a decision (open or not)."),
-            op("Quantos pães vendemos desde que a padaria abriu?", "How many loaves have we sold since the bakery opened?", False,
+            op("Quantos pães a padaria vendeu aos domingos desde que abriu?", "How many loaves has the bakery sold on Sundays since the day it first opened?", False,
                "É um número curioso, mas não diz nada sobre domingos.", "It's a curious number, but it says nothing about Sundays."),
             op("Qual vai ser a cor do painel?", "What colour will the dashboard be?", False,
                "Cor é detalhe de apresentação; a pergunta vem antes.", "Colour is a presentation detail; the question comes first.")],
@@ -70,7 +70,7 @@ l_pergunta = {
                "Esse número responde direto: se for positivo, vale abrir.", "This number answers directly: if it's positive, it's worth opening."),
             op("Seguidores da padaria nas redes sociais", "The bakery's social media followers", False,
                "Seguidores não mudam a conta de abrir ou não no domingo.", "Followers don't change the maths of opening on Sunday or not."),
-            op("Total de pães vendidos na história", "Total loaves sold in history", False,
+            op("Total de pães vendidos aos domingos em toda a história", "Total loaves ever sold on Sundays in the bakery's history", False,
                "Um total acumulado não separa os domingos nem os custos.", "An all-time total doesn't separate Sundays or costs.")],
             pistas(("O que precisa ser verdade para valer a pena abrir?", "What must be true for opening to be worth it?"),
                    ("Pense em entrada e saída de dinheiro no domingo.", "Think about money coming in and going out on Sunday."),
@@ -125,7 +125,7 @@ l_vaidade = {
         esc(P("Eu adorei: nossos **downloads acumulados** só sobem! O app está ótimo, né?", "I love it: our **all-time downloads** keep going up! The app is doing great, right?"), [
             op("Não dá para saber: um acumulado nunca cai, então não mostra se este mês foi bom ou ruim", "Can't tell: a cumulative total never falls, so it doesn't show whether this month was good or bad", True,
                "Exato. Compare downloads por mês, ou quantos usam o app de verdade.", "Exactly. Compare downloads per month, or how many people actually use the app."),
-            op("Sim, se o número sobe o app está ótimo", "Yes, if the number goes up the app is great", False,
+            op("Sim: se o número total de downloads sobe todo mês, é porque cada vez mais gente está gostando do app", "Yes: if the total number of downloads goes up every month, it's because more and more people like the app", False,
                "Um acumulado sobe até num mês péssimo, com um download só.", "A cumulative total rises even in a terrible month with a single download."),
             op("Não, porque downloads são sempre números falsos", "No, because downloads are always fake numbers", False,
                "Os números podem ser verdadeiros; o problema é que o acumulado não compara nada.", "The numbers can be real; the problem is that the total compares nothing.")],
@@ -136,7 +136,7 @@ l_vaidade = {
         esc(P("Como transformar “**total de visitas ao site**” numa métrica acionável?", "How do you turn “**total website visits**” into an actionable metric?"), [
             op("Porcentagem das visitas que viraram pedido, por semana", "Percentage of visits that became orders, per week", True,
                "Agora o número cai quando o site atrapalha, e isso pede uma ação.", "Now the number falls when the website gets in the way, and that calls for action."),
-            op("Total de visitas em letras maiores no painel", "Total visits in bigger letters on the dashboard", False,
+            op("Total de visitas em letras maiores, no topo do painel", "Total visits in bigger letters, at the top of the dashboard", False,
                "Tamanho não muda o que o número diz.", "Size doesn't change what the number says."),
             op("Total de visitas somado com o de seguidores", "Total visits added to followers", False,
                "Somar duas vaidades dá uma vaidade maior.", "Adding two vanities gives a bigger vanity.")],
@@ -236,7 +236,7 @@ l_objetivo = {
         esc(P("Qual destes é um objetivo **mensurável**?", "Which of these is a **measurable** goal?"), [
             op("Reduzir o tempo médio de entrega de 50 para 40 minutos até março", "Cut average delivery time from 50 to 40 minutes by March", True,
                "Tem métrica, ponto de partida, meta e prazo.", "It has a metric, a starting point, a target and a deadline."),
-            op("Melhorar a experiência do cliente", "Improve the customer experience", False,
+            op("Melhorar bastante a experiência do cliente em todas as entregas", "Greatly improve the customer experience across all of the deliveries", False,
                "Bonito, mas como saber se melhorou? Falta a métrica.", "Nice, but how would you know it improved? The metric is missing."),
             op("Ser a melhor padaria do bairro", "Be the best bakery in the neighbourhood", False,
                "“Melhor” em quê, medido como, até quando?", "“Best” at what, measured how, by when?")],
@@ -253,7 +253,7 @@ l_objetivo = {
         esc(P("O diretor escreveu: “aumentar as vendas em 10%”. O que ainda falta?", "The director wrote: “increase sales by 10%”. What's still missing?"), [
             op("A linha de base e o prazo: 10% a mais do que quando, e até quando?", "The baseline and the deadline: 10% more than when, and by when?", True,
                "Isso. “10% a mais que o mesmo trimestre do ano passado, até dezembro” já dá para medir.", "Right. “10% more than the same quarter last year, by December” can be measured."),
-            op("Nada, está perfeito", "Nothing, it's perfect", False,
+            op("Nada: ele já diz o que vai mudar e quanto, e isso basta para medir", "Nothing: it already says what will change and by how much, enough to measure", False,
                "Sem partida e prazo, qualquer número pode virar sucesso.", "Without a start and a deadline, any number can be called a success."),
             op("Um gráfico de pizza", "A pie chart", False,
                "O gráfico vem depois. Primeiro o objetivo precisa ficar completo.", "The chart comes later. First the goal must be complete.")],
@@ -274,7 +274,7 @@ d_brief = {
                "Ela leva a uma decisão: manter, mudar ou ampliar o clube.", "It leads to a decision: keep, change or expand the club."),
             op("Quantos livros existem no mundo?", "How many books exist in the world?", False,
                "Curioso, mas nada que a livraria possa decidir.", "Curious, but nothing the bookshop can decide on."),
-            op("Quantas pessoas curtiram a página da livraria?", "How many people liked the bookshop's page?", False,
+            op("Quantas pessoas curtiram a página da livraria nas redes este mês?", "How many people liked the bookshop's page on social media this month?", False,
                "Curtir não é ler: é métrica de vaidade.", "Liking isn't reading: it's a vanity metric.")],
             pistas(("Qual pergunta termina numa escolha da livraria?", "Which question ends in a choice the bookshop can make?"),
                    ("Ler mais tem a ver com pessoas que voltam para pegar livros.", "Reading more is about people who come back for books."),
@@ -308,7 +308,7 @@ d_brief = {
         esc(P("Qual objetivo a livraria deve assumir?", "Which goal should the bookshop adopt?"), [
             op("Aumentar os leitores que voltam de 30% para 40% do total até o fim do semestre", "Raise returning readers from 30% to 40% of the total by the end of the semester", True,
                "Métrica acionável, partida, meta e prazo. Perfeito.", "Actionable metric, start, target and deadline. Perfect."),
-            op("Chegar a 10 mil curtidas", "Reach 10,000 likes", False,
+            op("Chegar a 10 mil curtidas na página da livraria antes do fim do semestre, com posts diários", "Reach 10,000 likes on the bookshop's page before the end of the semester, with daily posts", False,
                "Tem número, mas a métrica é de vaidade.", "It has a number, but the metric is vanity."),
             op("Fazer as pessoas lerem mais", "Get people to read more", False,
                "É o desejo, não um objetivo que se mede.", "That's the wish, not a goal you can measure.")],
@@ -363,7 +363,7 @@ l_linha = {
         esc(P("A Lia somou a coluna **Valor** e disse que é a receita desses pedidos. Está certo?", "Lia added up the **Amount** column and said it's the revenue of these orders. Is she right?"), [
             op("Sim: cada linha é um item com o seu valor, e somar os itens dá a receita", "Yes: each row is an item with its amount, and adding the items gives revenue", True,
                "Isso. O grão de item permite somar valores; contar pedidos é que pede cuidado.", "Right. An item grain lets you add amounts; counting orders is what needs care."),
-            op("Não: precisa somar só uma linha de cada pedido", "No: you should add only one row per order", False,
+            op("Não: cada pedido só pode entrar uma vez, então é preciso somar uma linha de cada um", "No: each order can only count once, so you should add up just one row from each of them", False,
                "Assim você perderia o café do pedido 101.", "That way you'd lose the coffee in order 101."),
             op("Não: valores nunca podem ser somados", "No: amounts can never be added", False,
                "Valores podem, sim, ser somados quando cada linha é uma parte diferente.", "Amounts can be added when each row is a different part.")],
@@ -404,7 +404,7 @@ l_chaves = {
         esc(P("Qual destas colunas pode ser a **chave** de uma tabela de clientes?", "Which of these columns can be the **key** of a customer table?"), [
             op("Um código de cliente criado pelo sistema", "A customer code created by the system", True, "Feito para ser único e nunca vazio.", "Made to be unique and never blank."),
             op("O nome do cliente", "The customer's name", False, "Duas pessoas podem ter o mesmo nome.", "Two people can share the same name."),
-            op("A cidade do cliente", "The customer's city", False, "Muitos clientes moram na mesma cidade.", "Many customers live in the same city.")],
+            op("A cidade em que o cliente mora hoje", "The city where the customer lives today", False, "Muitos clientes moram na mesma cidade.", "Many customers live in the same city.")],
             pistas(("A chave não pode se repetir.", "A key can't repeat."),
                    ("Qual delas foi feita para ser diferente em cada cliente?", "Which one was made to be different for each customer?"),
                    ("Demonstração: nomes e cidades se repetem; **o código do cliente** é único por construção.", "Walkthrough: names and cities repeat; **the customer code** is unique by design.")),
@@ -476,7 +476,7 @@ l_duplicatas = {
         esc(P("Duas linhas: mesmo cliente, mesmo valor, mesmo dia, mas **VendaIds diferentes**. São duplicatas?", "Two rows: same customer, same amount, same day, but **different SaleIds**. Are they duplicates?"), [
             op("Não dá para afirmar: podem ser duas compras reais. Confira na origem antes de apagar", "Can't say for sure: they may be two real purchases. Check the source before deleting", True,
                "Isso. Chaves diferentes indicam vendas diferentes; só a origem confirma um erro.", "Right. Different keys mean different sales; only the source can confirm an error."),
-            op("Sim, valores iguais sempre são duplicatas", "Yes, equal values are always duplicates", False,
+            op("Sim: se cliente, valor e dia são iguais, é a mesma venda registrada duas vezes no sistema", "Yes: if customer, amount and day are the same, it is one sale recorded twice in the system", False,
                "Duas pessoas pedindo o mesmo café no mesmo dia é normal.", "Two people ordering the same coffee on the same day is normal."),
             op("Sim, e é melhor apagar as duas", "Yes, and it's best to delete both", False,
                "Apagar as duas tira dinheiro real do total.", "Deleting both removes real money from the total.")],
@@ -702,7 +702,7 @@ l_estrela = {
              P("Fato no centro, dimensões em volta, cada linha feita por uma chave: a constelação estrela.", "Fact in the centre, dimensions around it, each line made by a key: the star constellation.")),
         esc(P("Em Vendas, qual coluna é a **chave estrangeira** que aponta para Lojas?", "In Sales, which column is the **foreign key** pointing to Stores?"), [
             op("LojaId", "StoreId", True, "Ela guarda a chave da loja em cada venda.", "It holds the store's key in each sale."),
-            op("Valor", "Amount", False, "Valor é um número do fato, não aponta para nada.", "Amount is a fact number; it doesn't point to anything."),
+            op("Valor da venda", "Sale amount", False, "Valor é um número do fato, não aponta para nada.", "Amount is a fact number; it doesn't point to anything."),
             op("VendaId", "SaleId", False, "VendaId é a chave da própria venda.", "SaleId is the sale's own key.")],
             pistas(("A chave estrangeira tem o nome da chave da dimensão.", "The foreign key has the name of the dimension's key."),
                     ("A chave de Lojas é…", "The key of Stores is…"),
@@ -743,7 +743,7 @@ l_filtro = {
     "exercicios": [
         esc(P("O produto P2 aparece quantas vezes em **Produtos**? E em **Vendas**?", "How many times does product P2 appear in **Products**? And in **Sales**?"), [
             op("Uma vez em Produtos; pode aparecer muitas vezes em Vendas", "Once in Products; it can appear many times in Sales", True, "Um produto, muitas vendas: 1 → *.", "One product, many sales: 1 → *."),
-            op("Muitas vezes nas duas tabelas", "Many times in both tables", False, "Na dimensão, cada produto tem uma linha só.", "In the dimension, each product has a single row."),
+            op("Muitas vezes nas duas tabelas, uma para cada venda feita", "Many times in both tables, one for each sale that was made", False, "Na dimensão, cada produto tem uma linha só.", "In the dimension, each product has a single row."),
             op("Uma vez nas duas tabelas", "Once in both tables", False, "Um produto pode ser vendido muitas vezes.", "A product can be sold many times.")],
             pistas(("A dimensão tem uma linha por coisa.", "The dimension has one row per thing."),
                     ("O fato tem uma linha por acontecimento.", "The fact has one row per event."),
@@ -810,7 +810,7 @@ l_gigante = {
         esc(P("Existe também o **floco de neve**: a dimensão Produtos se divide em Produtos → Categorias → Departamentos. Para um painel de BI, o que costuma ser melhor?", "There's also the **snowflake**: the Products dimension splits into Products → Categories → Departments. For a BI dashboard, what's usually better?"), [
             op("Manter a estrela: juntar categoria e departamento dentro de Produtos", "Keep the star: put category and department inside Products", True,
                "Menos tabelas e menos saltos deixam o modelo mais simples e rápido.", "Fewer tables and fewer hops make the model simpler and faster."),
-            op("Dividir cada dimensão no máximo de tabelas possível", "Split every dimension into as many tables as possible", False,
+            op("Dividir cada dimensão no máximo de tabelas possível, para não repetir nenhum texto", "Split every dimension into as many tables as possible, so that no text is ever repeated", False,
                "Cada divisão a mais é um salto a mais para o filtro.", "Each extra split is one more hop for the filter."),
             op("Voltar para a tabela gigante", "Go back to the giant table", False,
                "A gigante tem os problemas de repetição que você acabou de ver.", "The giant table has the repetition problems you just saw.")],
@@ -925,7 +925,7 @@ l_soma = {
         esc(P("Qual a diferença entre **CONT.LINHAS(Vendas)** e **CONT.DISTINTA(Vendas[Cliente])**?", "What's the difference between **COUNTROWS(Sales)** and **DISTINCTCOUNT(Sales[Customer])**?"), [
             op("A primeira conta compras (linhas); a segunda conta pessoas diferentes", "The first counts purchases (rows); the second counts different people", True, "A Ana aparece três vezes, mas é uma cliente.", "Ana appears three times, but she's one customer."),
             op("São iguais", "They're the same", False, "Se um cliente compra várias vezes, os números diferem.", "If a customer buys several times, the numbers differ."),
-            op("A segunda soma os clientes", "The second adds up the customers", False, "Nomes não se somam; a contagem distinta conta quantos são.", "Names don't add up; a distinct count counts how many there are.")],
+            op("A segunda soma os clientes; a primeira conta quantas lojas venderam", "The second adds up the customers; the first counts how many stores sold", False, "Nomes não se somam; a contagem distinta conta quantos são.", "Names don't add up; a distinct count counts how many there are.")],
             pistas(("Quantas linhas tem a Ana?", "How many rows does Ana have?"),
                     ("Contar linhas conta cada compra dela; contar distintos conta ela uma vez.", "Counting rows counts each purchase; counting distinct counts her once."),
                     ("Demonstração: 6 linhas, mas só **3 clientes** (Ana, Bruno, Carla).", "Walkthrough: 6 rows, but only **3 customers** (Ana, Bruno, Carla).")),
@@ -973,7 +973,7 @@ l_kpi = {
                     ("Demonstração: numerador **SOMA(Receita)**, denominador **SOMA(Unidades)** = 2.000 ÷ 150 = 13,33.", "Walkthrough: numerator **SUM(Revenue)**, denominator **SUM(Units)** = 2,000 ÷ 150 = 13.33.")),
              P("Razão em BI: some o de cima, some o de baixo, depois divida. Nunca tire a média de médias.", "Ratios in BI: add the top, add the bottom, then divide. Never average averages."),
              previsao=prev(P("Com o filtro só na **Loja A**, a medida MÉDIA(Preço) mostra…", "With the filter on **Store A** only, the AVERAGE(Price) measure shows…"),
-                           [P("R$ 10, o preço certo da loja A", "$10, store A's right price"), P("R$ 15", "$15"), P("R$ 13,33", "$13.33")], 0,
+                           [P("R$ 10, o preço certo da loja A", "$10, store A's right price"), P("R$ 15, a média das três linhas", "$15, the average of the three rows"), P("R$ 13,33", "$13.33")], 0,
                            P("Com uma loja só, média e média ponderada coincidem. O erro só aparece no total: por isso ele engana tanto.", "With a single store, average and weighted average match. The error only shows in the total: that's why it fools people so well."))),
     ],
     "diario": P("Preço médio = **soma da receita ÷ soma das unidades** (R$ 13,33), não a média dos preços (R$ 15). Não tire média de médias.", "Average price = **sum of revenue ÷ sum of units** ($13.33), not the average of prices ($15). Don't average averages."),
@@ -1071,12 +1071,12 @@ l_contexto = {
                     ("Demonstração: **DIVIDIR(SOMA(Atrasou); CONT.LINHAS(Entregas))** = 3 ÷ 7.", "Walkthrough: **DIVIDE(SUM(Late), COUNTROWS(Deliveries))** = 3 ÷ 7.")),
              P("A razão recalculada em cada contexto nunca se soma: ela se refaz.", "A ratio recalculated in each context never adds up: it gets redone."),
              previsao=prev(P("A loja A tem 50% de atraso e a B, 33,3%. A rede inteira tem…", "Store A is 50% late and B, 33.3%. The whole network is…"),
-                           [P("42,9%: 3 atrasos em 7 pedidos", "42.9%: 3 late out of 7 orders"), P("83,3%: 50 + 33,3", "83.3%: 50 + 33.3"), P("41,7%: a média de 50 e 33,3", "41.7%: the average of 50 and 33.3")], 0,
+                           [P("42,9%: 3 atrasos em 7 pedidos", "42.9%: 3 late out of 7 orders"), P("83,3%: 50 + 33,3", "83.3%: 50 + 33.3"), P("41,7%: a média entre 50% e 33,3%", "41.7%: the average of 50% and 33.3%")], 0,
                            P("A razão da rede é recalculada com todas as linhas: 3 ÷ 7.", "The network's ratio is recalculated with all rows: 3 ÷ 7."))),
         esc(P("Calculei o preço médio da rede **somando** o preço médio de cada loja: R$ 10 + R$ 20 = R$ 30. Pode?", "I calculated the network's average price by **adding** each store's average price: $10 + $20 = $30. Is that OK?"), [
             op("Não: razões não se somam. Recalcule no total: soma da receita ÷ soma das unidades", "No: ratios don't add up. Recalculate in the total: sum of revenue ÷ sum of units", True,
                "No total, a medida usa todas as linhas de uma vez.", "In the total, the measure uses all rows at once."),
-            op("Pode, se as lojas forem do mesmo tamanho", "Yes, if the stores are the same size", False,
+            op("Pode, se as duas lojas forem do mesmo tamanho e venderem a mesma quantidade de unidades no mês", "Yes, if the two stores are the same size and sell the same number of units in the month", False,
                "Nem assim: somar dois preços dá um preço que ninguém cobra.", "Not even then: adding two prices gives a price nobody charges."),
             op("Pode, desde que arredonde", "Yes, as long as you round", False,
                "Arredondar não conserta uma soma que não faz sentido.", "Rounding doesn't fix a sum that makes no sense.")],
@@ -1104,7 +1104,7 @@ d_measures = {
             op("Zero diria “vendeu de graça”; em branco diz “não há vendas para calcular”", "Zero would say “sold for free”; blank says “there are no sales to calculate”", True,
                "Em branco é honesto: não existe preço médio sem unidades.", "Blank is honest: there's no average price without units."),
             op("Porque em branco é mais bonito", "Because blank looks nicer", False, "Não é estética: é o que o número significa.", "It's not about looks: it's about what the number means."),
-            op("Porque zero quebra o painel", "Because zero breaks the dashboard", False, "Zero não quebra; ele mente.", "Zero doesn't break it; it lies.")],
+            op("Porque zero quebra o painel: o gráfico não consegue desenhar uma barra sem altura", "Because zero breaks the dashboard: the chart cannot draw a bar that has no height at all", False, "Zero não quebra; ele mente.", "Zero doesn't break it; it lies.")],
             pistas(("O que significaria um preço médio de R$ 0?", "What would an average price of $0 mean?"),
                     ("Dá para calcular preço médio sem nenhuma unidade vendida?", "Can you calculate an average price with no units sold?"),
                     ("Demonstração: preço R$ 0 = produto grátis. Sem unidades, **não existe** preço médio: o certo é em branco.", "Walkthrough: price $0 = free product. With no units, there **is no** average price: blank is right.")),
@@ -1120,7 +1120,7 @@ d_measures = {
         esc(P("Última etapa: escrever a definição no **dicionário de indicadores** do observatório. Qual fica?", "Last step: write the definition in the observatory's **indicator dictionary**. Which one goes in?"), [
             op("Preço médio por unidade = soma da receita ÷ soma das unidades vendidas; em branco quando não há unidades", "Average price per unit = sum of revenue ÷ sum of units sold; blank when there are no units", True,
                "Diz o cálculo, o grão (por unidade) e o caso limite. Rastreável.", "It states the calculation, the grain (per unit) and the edge case. Traceable."),
-            op("Preço médio = média dos preços das lojas", "Average price = average of the stores' prices", False,
+            op("Preço médio = média simples dos preços médios de cada loja; zero quando a loja não vendeu nada no período", "Average price = simple average of each store's average price; zero when the store sold nothing in the period", False,
                "Essa é exatamente a definição do KPI inflado.", "That's exactly the inflated KPI's definition."),
             op("Preço médio = o número que aparece no painel", "Average price = the number that shows on the dashboard", False,
                "Definição circular: não diz como calcular nem quando não existe.", "A circular definition: it says neither how to calculate it nor when it doesn't exist.")],

@@ -76,8 +76,8 @@
     },
     {
      "texto": {
-      "pt": "Quantos pães vendemos desde que a padaria abriu?",
-      "en": "How many loaves have we sold since the bakery opened?"
+      "pt": "Quantos pães a padaria vendeu aos domingos desde que abriu?",
+      "en": "How many loaves has the bakery sold on Sundays since the day it first opened?"
      },
      "ok": false,
      "fb": {
@@ -148,8 +148,8 @@
     },
     {
      "texto": {
-      "pt": "Total de pães vendidos na história",
-      "en": "Total loaves sold in history"
+      "pt": "Total de pães vendidos aos domingos em toda a história",
+      "en": "Total loaves ever sold on Sundays in the bakery's history"
      },
      "ok": false,
      "fb": {

@@ -287,8 +287,8 @@
     },
     {
      "texto": {
-      "pt": "Porque o preço antigo é sempre maior",
-      "en": "Because the old price is always higher"
+      "pt": "Porque o preço antigo é sempre o maior dos dois, e assim o efeito volume não fica menor do que realmente foi",
+      "en": "Because the old price is always the higher of the two, and that way the volume effect doesn't look smaller than it was"
      },
      "ok": false,
      "fb": {

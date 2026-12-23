@@ -219,8 +219,8 @@
     },
     {
      "texto": {
-      "pt": "Dividir cada dimensão no máximo de tabelas possível",
-      "en": "Split every dimension into as many tables as possible"
+      "pt": "Dividir cada dimensão no máximo de tabelas possível, para não repetir nenhum texto",
+      "en": "Split every dimension into as many tables as possible, so that no text is ever repeated"
      },
      "ok": false,
      "fb": {

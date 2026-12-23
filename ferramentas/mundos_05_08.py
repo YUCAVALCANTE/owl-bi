@@ -65,7 +65,7 @@ l_calendario = {
         esc(P("Por que não usar as datas da própria tabela de vendas para agrupar por mês?", "Why not use the dates from the sales table itself to group by month?"), [
             op("Porque ela só tem os dias em que houve venda: os buracos somem e as funções de tempo precisam de datas contínuas", "Because it only has the days with sales: the gaps vanish and time functions need continuous dates", True,
                "Isso: o calendário é contínuo e o fato aponta para ele.", "Right: the calendar is continuous and the fact points to it."),
-            op("Porque datas de vendas costumam estar erradas", "Because sales dates are usually wrong", False,
+            op("Porque as datas de vendas costumam estar erradas: o caixa registra com atraso e o calendário corrige cada uma delas sozinho", "Because sales dates are usually wrong: the till records them late and the calendar corrects each one of them by itself", False,
                "As datas podem estar certas; o problema é que faltam dias.", "The dates can be right; the problem is the missing days."),
             op("Porque a tabela de vendas é grande demais", "Because the sales table is too big", False,
                "Tamanho não é o problema: os buracos são.", "Size isn't the problem: the gaps are.")],
@@ -97,7 +97,7 @@ l_calendario = {
                "Com a relação e a marcação, o filtro de mês desce do calendário para as vendas.", "With the relationship and the marking, the month filter flows from the calendar to sales."),
             op("Apagar a coluna de data de Vendas", "Delete the date column from Sales", False,
                "Sem a data no fato, não tem como ligar as duas tabelas.", "Without the date in the fact, there's no way to link the two tables."),
-            op("Copiar todas as vendas para dentro do calendário", "Copy every sale into the calendar", False,
+            op("Copiar todas as vendas para dentro do calendário, uma linha por venda, mantendo a data de cada uma", "Copy every sale into the calendar, one row per sale, keeping the date of each one of them", False,
                "Isso seria a tabela gigante achatada do Mundo 03.", "That would be the flattened giant table from World 03.")],
             pistas(("Lembra do esquema estrela?", "Remember the star schema?"),
                    ("Dimensão e fato se ligam por uma chave.", "Dimension and fact link through a key."),
@@ -128,7 +128,7 @@ l_ytd = {
         esc(P("Em **março** de 2026, o YTD soma quais meses?", "In **March** 2026, YTD adds which months?"), [
             op("Janeiro, fevereiro e março de 2026", "January, February and March 2026", True, "De janeiro até o mês escolhido.", "From January up to the chosen month."),
             op("Só março de 2026", "Only March 2026", False, "Só março é o valor do mês, não o acumulado.", "Only March is the month's value, not the year to date."),
-            op("Os últimos 12 meses até março", "The last 12 months up to March", False, "Isso é o acumulado móvel de 12 meses, outra medida.", "That's the rolling 12 months, a different measure.")],
+            op("Os últimos 12 meses até março de 2026", "The last 12 months up to March 2026", False, "Isso é o acumulado móvel de 12 meses, outra medida.", "That's the rolling 12 months, a different measure.")],
             pistas(("“Ano até agora”: onde o ano começa?", "“Year to date”: where does the year start?"),
                    ("Ele recomeça em todo janeiro.", "It restarts every January."),
                    ("Demonstração: YTD de março = **jan + fev + mar** do mesmo ano.", "Walkthrough: March YTD = **Jan + Feb + Mar** of the same year.")),
@@ -189,7 +189,7 @@ l_mom_yoy = {
         esc(P("Janeiro de 2026 (88) contra dezembro de 2025 (120) dá **−27%**. A Lia quer avisar a diretoria. O que você diz?", "January 2026 (88) against December 2025 (120) gives **−27%**. Lia wants to warn the board. What do you say?"), [
             op("Espera: janeiro sempre cai depois do Natal. Contra janeiro de 2025 (80), cresceu 10%", "Wait: January always drops after Christmas. Against January 2025 (80), it grew 10%", True,
                "Sazonalidade: compare com o mesmo mês do ano anterior.", "Seasonality: compare with the same month last year."),
-            op("Pode avisar: caiu 27%, é grave", "Go ahead: it fell 27%, that's serious", False,
+            op("Pode avisar: uma queda de 27% em um mês é grave, e a diretoria precisa saber antes do fechamento", "Go ahead: a 27% fall in a single month is serious, and the board needs to know before the books close", False,
                "Todo janeiro cai contra dezembro. Não é notícia.", "Every January drops against December. That's not news."),
             op("Melhor comparar janeiro com junho", "Better to compare January with June", False,
                "Meses diferentes do ano têm padrões diferentes.", "Different months of the year have different patterns.")],
@@ -241,7 +241,7 @@ l_equivalentes = {
                "Mesmo número de dias dos dois lados.", "The same number of days on both sides."),
             op("Mostrar −46% em vermelho para chamar atenção", "Show −46% in red to grab attention", False,
                "Chama atenção para uma queda que não aconteceu.", "It draws attention to a drop that didn't happen."),
-            op("Dobrar o valor de julho para estimar o mês", "Double July's value to estimate the month", False,
+            op("Dobrar o valor de julho, já que metade do mês passou, e publicar esse número no painel como se fosse o mês fechado", "Double July's value, since half the month has gone by, and publish that number on the dashboard as if the month had closed", False,
                "É uma estimativa, não um dado; se usar, precisa dizer que é projeção.", "It's an estimate, not data; if you use it, you must say it's a projection.")],
             pistas(("Quantos dias tem cada lado?", "How many days does each side have?"),
                    ("Corte o ano passado no mesmo dia.", "Cut last year on the same day."),
@@ -281,7 +281,7 @@ d_time = {
         esc(P("Qual manchete vai para o relatório?", "Which headline goes in the report?"), [
             op("Receita do 2º trimestre cresce 11,1% contra o mesmo trimestre de 2025; julho ainda em andamento", "Q2 revenue grows 11.1% against the same quarter of 2025; July still in progress", True,
                "Período equivalente e aviso do mês parcial.", "Equivalent period and a warning about the partial month."),
-            op("Receita de julho despenca 46%", "July revenue plunges 46%", False, "Mês incompleto contra mês cheio.", "An incomplete month against a full one."),
+            op("Receita de julho despenca 46% em relação a junho: a rede precisa agir ainda esta semana para se recuperar", "July revenue plunges 46% compared with June: the network needs to act this very week in order to recover", False, "Mês incompleto contra mês cheio.", "An incomplete month against a full one."),
             op("Receita cresce 25% em junho", "Revenue grows 25% in June", False, "Nenhuma comparação equivalente dá 25%.", "No equivalent comparison gives 25%.")],
             pistas(("A manchete usa um período equivalente?", "Does the headline use an equivalent period?"),
                     ("Ela avisa o que ainda não fechou?", "Does it flag what hasn't closed yet?"),
@@ -328,7 +328,7 @@ l_grafico = {
         esc(P("Olhe a pizza da receita por loja. Dá para dizer, só de olhar, se o **Sul** vende mais que o **Centro**?", "Look at the revenue-by-store pie. Can you tell, just by looking, whether **Sul** sells more than **Centro**?"), [
             op("Difícil: as fatias são parecidas e o olho não compara ângulos com precisão", "Hard: the slices are similar and the eye can't compare angles precisely", True,
                "Por isso, para comparar categorias, barras.", "That's why, to compare categories, bars."),
-            op("Fácil: a maior fatia sempre salta aos olhos", "Easy: the biggest slice always jumps out", False,
+            op("Fácil: numa pizza, a maior fatia sempre salta aos olhos, mesmo quando a diferença é pequena", "Easy: in a pie, the biggest slice always jumps out, even when the difference is small", False,
                "Só quando a diferença é grande. Sul (24) e Centro (21) quase empatam.", "Only when the difference is big. Sul (24) and Centro (21) almost tie."),
             op("Sim, porque a pizza mostra a soma", "Yes, because the pie shows the total", False,
                "A pizza mostra partes de um todo, mas não ajuda a comparar fatias parecidas.", "A pie shows parts of a whole, but it doesn't help compare similar slices.")],
@@ -418,7 +418,7 @@ l_hierarquia = {
         esc(P("A Lia quer pôr **doze cartões** no topo, “para não faltar nada”. O que acontece?", "Lia wants to put **twelve cards** at the top, “so nothing's missing”. What happens?"), [
             op("Nada se destaca: o topo vira uma parede de números e o teste dos cinco segundos falha", "Nothing stands out: the top becomes a wall of numbers and the five-second test fails", True,
                "De três a cinco números no topo é o bastante.", "Three to five numbers at the top is enough."),
-            op("Fica mais completo, então é melhor", "It's more complete, so it's better", False, "Completo não é claro: o leitor não sabe para onde olhar.", "Complete isn't clear: the reader doesn't know where to look."),
+            op("Fica mais completo: quem abre o painel encontra tudo num lugar só, sem precisar rolar a página", "It's more complete: whoever opens the dashboard finds everything in one place, without scrolling", False, "Completo não é claro: o leitor não sabe para onde olhar.", "Complete isn't clear: the reader doesn't know where to look."),
             op("Não muda nada", "It changes nothing", False, "Cada número a mais disputa a atenção com os outros.", "Every extra number competes for attention with the others.")],
             pistas(("O topo serve para responder rápido.", "The top is there to answer fast."), ("Quantos números alguém lê em cinco segundos?", "How many numbers can someone read in five seconds?"),
                    ("Demonstração: com doze cartões, nada se destaca. **Três a cinco** respondem à pergunta.", "Walkthrough: with twelve cards, nothing stands out. **Three to five** answer the question.")),
@@ -511,7 +511,7 @@ l_acessivel = {
              P("Acessibilidade é parte do painel, não um extra.", "Accessibility is part of the dashboard, not an extra.")),
         esc(P("O título de um gráfico pode ajudar na acessibilidade. Qual é melhor?", "A chart title can help accessibility. Which is better?"), [
             op("Norte puxa o crescimento de junho", "Norte drives June's growth", True, "Título com a conclusão ajuda todo mundo, inclusive quem usa leitor de tela.", "A title with the conclusion helps everyone, including screen reader users."),
-            op("Gráfico 3", "Chart 3", False, "Não diz nada sobre o conteúdo.", "It says nothing about the content."),
+            op("Gráfico 3: receita por loja (junho)", "Chart 3: revenue by store (June)", False, "Não diz nada sobre o conteúdo.", "It says nothing about the content."),
             op("Vendas", "Sales", False, "Diz o assunto, mas não o que se descobriu.", "It says the subject, but not what was found.")],
             pistas(("Um bom título responde a “e daí?”.", "A good title answers “so what?”."), ("Título informativo em vez de rótulo.", "An informative title instead of a label."),
                    ("Demonstração: **“Norte puxa o crescimento de junho”** já conta a história.", "Walkthrough: **“Norte drives June's growth”** already tells the story.")),
@@ -602,7 +602,7 @@ l_contexto_linha = {
         esc(P("Se o painel filtrar só a loja **Sul**, o que acontece com a coluna calculada Receita?", "If the dashboard filters only the **Sul** store, what happens to the calculated column Revenue?"), [
             op("Nada: os valores já estão guardados em cada linha; o filtro só escolhe quais linhas entram na soma", "Nothing: the values are already stored on each row; the filter only picks which rows go into the sum", True,
                "A coluna não se recalcula; quem responde ao filtro é a medida que soma a coluna.", "The column doesn't recalculate; what responds to the filter is the measure that sums the column."),
-            op("Ela é recalculada só para o Sul", "It gets recalculated just for Sul", False, "Colunas calculadas não se recalculam por filtro.", "Calculated columns don't recalculate per filter."),
+            op("Ela é recalculada na hora só para o Sul, porque toda coluna calculada responde aos filtros do painel", "It gets recalculated on the spot just for Sul, because every calculated column responds to the dashboard filters", False, "Colunas calculadas não se recalculam por filtro.", "Calculated columns don't recalculate per filter."),
             op("Ela some", "It disappears", False, "As linhas continuam lá; o filtro só esconde as outras lojas do cálculo.", "The rows are still there; the filter just hides the other stores from the calculation.")],
             pistas(("Quando a coluna é calculada?", "When is the column calculated?"), ("Uma vez, ao carregar os dados.", "Once, when the data loads."),
                    ("Demonstração: a coluna fica **guardada**; a **medida** SOMA(Receita) é que muda com o filtro: 30 + 96 = 126 no Sul.", "Walkthrough: the column is **stored**; the **measure** SUM(Revenue) is what changes with the filter: 30 + 96 = 126 in Sul.")),
@@ -641,7 +641,7 @@ l_calculate = {
                     ("Demonstração: **CALCULATE([Receita]; Vendas[Produto] = \"Café\")**: Norte 50, Sul 30, Centro 60.", "Walkthrough: **CALCULATE([Revenue], Sales[Product] = \"Coffee\")**: Norte 50, Sul 30, Centro 60.")),
              P("CALCULATE juntou o filtro de produto ao filtro de loja da matriz.", "CALCULATE added the product filter to the matrix's store filter."),
              previsao=prev(P("Na linha **Centro**, que só vende café, Receita Café vai dar…", "On the **Centro** row, which only sells coffee, Coffee revenue will be…"),
-                           [P("o mesmo que a Receita (60)", "the same as Revenue (60)"), P("zero", "zero"), P("o total da rede", "the network total")], 0,
+                           [P("o mesmo que a Receita (60)", "the same as Revenue (60)"), P("zero", "zero"), P("o total da rede inteira, com todas as lojas", "the total for the whole network, all stores")], 0,
                            P("No Centro toda a receita já é de café, então o filtro a mais não tira nada.", "In Centro all revenue is already coffee, so the extra filter removes nothing."))),
         num(P("Qual a **Receita Café** na linha **Total** da matriz?", "What's **Coffee revenue** on the matrix's **Total** row?"), 140,
             pistas(("No total não há filtro de loja: só o de produto.", "In the total there's no store filter: only the product one."), ("Some o café das três lojas.", "Add up the coffee from the three stores."),
@@ -650,7 +650,7 @@ l_calculate = {
         esc(P("A matriz está na linha **Sul**. O que dá **CALCULATE([Receita]; Vendas[Loja] = \"Norte\")** ali?", "The matrix is on the **Sul** row. What does **CALCULATE([Revenue], Sales[Store] = \"Norte\")** give there?"), [
             op("98, a receita do Norte: o filtro do CALCULATE troca o filtro de loja da linha", "98, Norte's revenue: CALCULATE's filter replaces the row's store filter", True,
                "Mesma coluna: o filtro de dentro vence o de fora.", "Same column: the inner filter beats the outer one."),
-            op("Em branco, porque Sul e Norte não combinam", "Blank, because Sul and Norte don't match", False, "Ele não junta os dois filtros de loja; ele troca.", "It doesn't combine the two store filters; it replaces."),
+            op("Em branco, porque uma linha não pode ser do Sul e do Norte ao mesmo tempo e os dois filtros se somam", "Blank, because a row can't be Sul and Norte at the same time and the two filters add up", False, "Ele não junta os dois filtros de loja; ele troca.", "It doesn't combine the two store filters; it replaces."),
             op("126, a receita do Sul", "126, Sul's revenue", False, "O filtro da linha foi trocado pelo do CALCULATE.", "The row's filter was replaced by CALCULATE's.")],
             pistas(("Os dois filtros são na mesma coluna?", "Are both filters on the same column?"), ("Na mesma coluna, o CALCULATE troca.", "On the same column, CALCULATE replaces."),
                    ("Demonstração: Loja = Sul (linha) é **trocado** por Loja = Norte. Resultado: 50 + 48 = **98**.", "Walkthrough: Store = Sul (row) is **replaced** by Store = Norte. Result: 50 + 48 = **98**.")),
@@ -739,7 +739,7 @@ l_iteradores = {
             unidade=P("R$", "$"), bancada=dados(T_LAB)),
         esc(P("E **MEDIAX**(Vendas; Vendas[Unidades] * Vendas[Preço])? O que ela calcula?", "And **AVERAGEX**(Sales, Sales[Units] * Sales[Price])? What does it calculate?"), [
             op("A receita média por linha de venda (284 ÷ 5 = 56,80)", "The average revenue per sales row (284 ÷ 5 = 56.80)", True, "Calcula cada linha e tira a média.", "It evaluates each row and takes the average."),
-            op("O preço médio por unidade", "The average price per unit", False, "Preço médio por unidade é SOMAX ÷ SOMA(Unidades) = 7,10.", "Average price per unit is SUMX ÷ SUM(Units) = 7.10."),
+            op("O preço médio por unidade vendida, contando todas as linhas", "The average price per unit sold, counting every one of the rows", False, "Preço médio por unidade é SOMAX ÷ SOMA(Unidades) = 7,10.", "Average price per unit is SUMX ÷ SUM(Units) = 7.10."),
             op("A média das unidades", "The average of the units", False, "Ela multiplica unidades por preço antes de tirar a média.", "It multiplies units by price before averaging.")],
             pistas(("MEDIAX faz o mesmo que SOMAX, mas no fim...", "AVERAGEX does the same as SUMX, but at the end..."), ("...tira a média em vez de somar.", "...it averages instead of adding."),
                    ("Demonstração: (50 + 48 + 30 + 96 + 60) ÷ 5 = **56,80** por linha.", "Walkthrough: (50 + 48 + 30 + 96 + 60) ÷ 5 = **56.80** per row.")),
@@ -772,7 +772,7 @@ d_dax = {
         esc(P("A Lia propõe a medida **SOMA(Vendas[Unidades]) * SOMA(Vendas[Preço])** para a receita de bolo. Qual é o problema?", "Lia proposes the measure **SUM(Sales[Units]) * SUM(Sales[Price])** for cake revenue. What's the problem?"), [
             op("Multiplica totais: em qualquer contexto com mais de uma linha, o número infla", "It multiplies totals: in any context with more than one row, the number inflates", True,
                "Bolo na rede: 12 unidades × 24 de preços somados = 288, o dobro dos 144 reais.", "Cake in the network: 12 units × 24 of summed prices = 288, twice the real 144."),
-            op("Nenhum, dá o mesmo que SOMAX", "None, it gives the same as SUMX", False, "Só dá igual quando há uma linha só.", "It's only the same when there's a single row."),
+            op("Nenhum: multiplicar as duas somas dá o mesmo que SOMAX em qualquer filtro do painel", "None: multiplying the two sums gives the same as SUMX under any dashboard filter", False, "Só dá igual quando há uma linha só.", "It's only the same when there's a single row."),
             op("DAX não aceita multiplicar medidas", "DAX doesn't allow multiplying measures", False, "Aceita; o problema é a conta, não a sintaxe.", "It does; the problem is the maths, not the syntax.")],
             pistas(("Lembra do 1.560?", "Remember the 1,560?"), ("Teste com o bolo da rede: 4 + 8 unidades, 12 + 12 de preço.", "Test with the network's cake: 4 + 8 units, 12 + 12 of price."),
                    ("Demonstração: 12 × 24 = **288**, contra 144 com SOMAX.", "Walkthrough: 12 × 24 = **288**, against 144 with SUMX.")),
@@ -834,7 +834,7 @@ l_volume = {
         esc(P("Por que o efeito volume usa o preço **antigo**?", "Why does the volume effect use the **old** price?"), [
             op("Para separar: o volume mede só a mudança de quantidade; a mudança de preço fica para o efeito preço", "To separate: volume measures only the change in quantity; the price change goes to the price effect", True,
                "Cada efeito mexe em uma coisa de cada vez.", "Each effect changes one thing at a time."),
-            op("Porque o preço antigo é sempre maior", "Because the old price is always higher", False, "Nem sempre; o motivo é separar os efeitos.", "Not always; the reason is to separate the effects."),
+            op("Porque o preço antigo é sempre o maior dos dois, e assim o efeito volume não fica menor do que realmente foi", "Because the old price is always the higher of the two, and that way the volume effect doesn't look smaller than it was", False, "Nem sempre; o motivo é separar os efeitos.", "Not always; the reason is to separate the effects."),
             op("Por costume, tanto faz", "Out of habit, it doesn't matter", False, "Se usar o preço novo nos dois efeitos, uma parte é contada duas vezes.", "If you use the new price in both effects, part of it gets counted twice.")],
             pistas(("O que muda num efeito, e o que fica parado?", "What changes in an effect, and what stays still?"), ("Volume: mexe a quantidade, segura o preço.", "Volume: move the quantity, hold the price."),
                    ("Demonstração: volume = Δunidades × **preço antigo**; o preço novo entra só no efeito preço.", "Walkthrough: volume = Δunits × **old price**; the new price only enters the price effect.")),
@@ -876,7 +876,7 @@ l_preco = {
             op("A maior parte (1.000 de 1.600) veio de vender mais; o aumento de preço somou 600 sem derrubar as vendas", "Most of it (1,000 of 1,600) came from selling more; the price rise added 600 without hurting sales", True,
                "A ponte transforma “subiu 32%” numa explicação.", "The bridge turns “up 32%” into an explanation."),
             op("Subiu 32%, então foi saudável", "It rose 32%, so it was healthy", False, "O número sozinho não diz de onde veio.", "The number alone doesn't say where it came from."),
-            op("Foi só aumento de preço", "It was only a price rise", False, "O preço explica 600 de 1.600.", "Price explains 600 of 1,600.")],
+            op("Foi só aumento de preço: a loja cobrou mais pelos mesmos produtos e vendeu a mesma quantidade de antes", "It was only a price rise: the store charged more for the same products and sold the same quantity as before", False, "O preço explica 600 de 1.600.", "Price explains 600 of 1,600.")],
             pistas(("Qual efeito pesou mais?", "Which effect weighed more?"), ("Volume 1.000, preço 600.", "Volume 1,000, price 600."),
                    ("Demonstração: **volume puxou**, preço ajudou: crescimento com mais clientes, não só mais caro.", "Walkthrough: **volume drove it**, price helped: growth with more customers, not just pricier.")),
             P("Decompor é explicar.", "Decomposing is explaining."), quem=Q_OTAVIO),
@@ -913,7 +913,7 @@ l_mix = {
             unidade=P("R$", "$"), bancada=dados(T_MIX)),
         esc(P("Volume = 0 (mesmas 1.500 unidades), preço = +550 (café +R$ 0,50 × 1.100) e mix = −700. A ponte fecha?", "Volume = 0 (same 1,500 units), price = +550 (coffee +$0.50 × 1,100) and mix = −700. Does the bridge close?"), [
             op("Sim: 11.000 + 0 + 550 − 700 = 10.850", "Yes: 11,000 + 0 + 550 − 700 = 10,850", True, "Os três efeitos explicam toda a variação de −150.", "The three effects explain the whole −150 change."),
-            op("Não, falta o efeito do bolo", "No, the cake's effect is missing", False, "O bolo já está no mix (e o preço dele não mudou).", "Cake is already in the mix (and its price didn't change)."),
+            op("Não: falta somar o efeito do bolo, que também mudou", "No: the cake's effect, which also changed, is missing", False, "O bolo já está no mix (e o preço dele não mudou).", "Cake is already in the mix (and its price didn't change)."),
             op("Não dá para saber sem o lucro", "Can't tell without profit", False, "A ponte é de receita; não precisa do lucro.", "The bridge is for revenue; it doesn't need profit.")],
             pistas(("Some início + efeitos.", "Add start + effects."), ("11.000 + 550 = 11.550; − 700 = ?", "11,000 + 550 = 11,550; − 700 = ?"), ("Demonstração: **10.850**, a receita de 2026. Fecha.", "Walkthrough: **10,850**, 2026 revenue. It closes.")),
             P("Volume, preço e mix: a variação inteira, sem sobra.", "Volume, price and mix: the whole change, nothing left over.")),

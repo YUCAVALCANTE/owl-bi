@@ -438,8 +438,8 @@
     },
     {
      "texto": {
-      "pt": "A segunda soma os clientes",
-      "en": "The second adds up the customers"
+      "pt": "A segunda soma os clientes; a primeira conta quantas lojas venderam",
+      "en": "The second adds up the customers; the first counts how many stores sold"
      },
      "ok": false,
      "fb": {

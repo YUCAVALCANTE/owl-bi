@@ -83,8 +83,8 @@
     },
     {
      "texto": {
-      "pt": "A cidade do cliente",
-      "en": "The customer's city"
+      "pt": "A cidade em que o cliente mora hoje",
+      "en": "The city where the customer lives today"
      },
      "ok": false,
      "fb": {

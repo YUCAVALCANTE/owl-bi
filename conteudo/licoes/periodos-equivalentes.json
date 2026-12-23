@@ -251,8 +251,8 @@
     },
     {
      "texto": {
-      "pt": "Dobrar o valor de julho para estimar o mês",
-      "en": "Double July's value to estimate the month"
+      "pt": "Dobrar o valor de julho, já que metade do mês passou, e publicar esse número no painel como se fosse o mês fechado",
+      "en": "Double July's value, since half the month has gone by, and publish that number on the dashboard as if the month had closed"
      },
      "ok": false,
      "fb": {

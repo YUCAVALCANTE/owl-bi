@@ -405,8 +405,8 @@
     },
     {
      "texto": {
-      "pt": "Sim, valores iguais sempre são duplicatas",
-      "en": "Yes, equal values are always duplicates"
+      "pt": "Sim: se cliente, valor e dia são iguais, é a mesma venda registrada duas vezes no sistema",
+      "en": "Yes: if customer, amount and day are the same, it is one sale recorded twice in the system"
      },
      "ok": false,
      "fb": {

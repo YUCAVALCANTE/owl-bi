@@ -147,8 +147,8 @@
     },
     {
      "texto": {
-      "pt": "No gráfico do painel",
-      "en": "In the dashboard chart"
+      "pt": "No gráfico do painel: um visual mal configurado é o motivo mais comum de um número aparecer zerado",
+      "en": "In the dashboard chart: a badly set up visual is the most common reason for a number to show up as zero"
      },
      "ok": false,
      "fb": {
@@ -208,8 +208,8 @@
     },
     {
      "texto": {
-      "pt": "Não ajuda: linhagem só serve para erros",
-      "en": "It doesn't: lineage is only for errors"
+      "pt": "Não ajuda: a linhagem só serve para achar a origem de um erro, depois que alguém reclama do número",
+      "en": "It doesn't: lineage is only for finding the source of an error, after somebody has complained about the number"
      },
      "ok": false,
      "fb": {

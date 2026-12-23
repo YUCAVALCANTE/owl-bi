@@ -266,8 +266,8 @@
     },
     {
      "texto": {
-      "pt": "Recriar o painel do zero",
-      "en": "Rebuild the dashboard from scratch"
+      "pt": "Recriar o painel do zero: quando um número some, o arquivo costuma estar corrompido",
+      "en": "Rebuild the dashboard from scratch: when a number disappears, the file is usually corrupted"
      },
      "ok": false,
      "fb": {

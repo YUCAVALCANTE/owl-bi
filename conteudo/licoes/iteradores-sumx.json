@@ -409,8 +409,8 @@
     },
     {
      "texto": {
-      "pt": "O preço médio por unidade",
-      "en": "The average price per unit"
+      "pt": "O preço médio por unidade vendida, contando todas as linhas",
+      "en": "The average price per unit sold, counting every one of the rows"
      },
      "ok": false,
      "fb": {

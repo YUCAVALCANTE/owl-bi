@@ -29,6 +29,8 @@ jobs:
           python3 ferramentas/gerar_pagina.py --conferir
           python3 scripts/gerar.py --conferir
           python3 ferramentas/gerar_aulas.py --conferir
+      - name: Respostas sem padrão (posição e tamanho das alternativas)
+        run: node testes/respostas.mjs
       - name: Sintaxe do JavaScript
         run: for f in js/*.js js/jogo/*.js testes/*.js testes/*.mjs; do node --check "$f"; done
       - name: Bancadas das lições conferidas com o motor de BI
