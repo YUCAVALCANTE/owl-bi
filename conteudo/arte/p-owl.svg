@@ -1,1 +1,12 @@
-<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="owl-iris" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFD27A"/><stop offset=".55" stop-color="#F2A33A"/><stop offset="1" stop-color="#D9701C"/></radialGradient></defs><circle cx="60" cy="60" r="57" fill="#22305A" stroke="#E6B347" stroke-width="2.5"/><clipPath id="c-E6B347"><circle cx="60" cy="60" r="55.5"/></clipPath><g clip-path="url(#c-E6B347)"><svg x="4" y="6" width="112" height="112" viewBox="52 16 136 136"><use href="#owl" width="240" height="240"/></svg></g></svg>
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><clipPath id="c-r1"><circle cx="60" cy="60" r="55.5"/></clipPath><circle cx="60" cy="60" r="57" fill="#22305A" stroke="#E6B347" stroke-width="2.5"/><g clip-path="url(#c-r1)"><svg x="4" y="6" width="112" height="112" viewBox="52 30 136 136"><g class="owl">
+  <ellipse class="sombra-chao" cx="120" cy="241" rx="42" ry="4" fill="#1B1A26" opacity=".35"/>
+  <g class="owl-corpo"><image href="../img/atlas/owl-corpo.webp" x="0" y="0" width="240" height="246"/>
+    <g class="owl-asa a1"><image href="../img/atlas/owl-asa.webp" x="0" y="0" width="240" height="246"/></g>
+    <g class="owl-asa a2"><image href="../img/atlas/owl-asa.webp" x="0" y="0" width="240" height="246" transform="translate(240 0) scale(-1 1)"/></g>
+  </g>
+  <g class="owl-cabeca"><g transform="translate(0 7)"><image href="../img/atlas/owl-cabeca.webp" x="0" y="0" width="240" height="246"/>
+    <g class="owl-olhos"><g class="pupilas"><circle cx="99" cy="92" r="6" fill="#17131A"/><circle cx="101.4" cy="89.4" r="2.1" fill="#fff"/><circle cx="141" cy="92" r="6" fill="#17131A"/><circle cx="143.4" cy="89.4" r="2.1" fill="#fff"/></g>
+      <g class="palpebras" fill="#CDA976"><rect class="palp" x="85" y="78" width="28" height="0" rx="4"/><rect class="palp" x="127" y="78" width="28" height="0" rx="4"/></g></g>
+    <g class="owl-sobrancelha"><image href="../img/atlas/owl-sobrancelha.webp" x="0" y="0" width="240" height="246"/></g>
+  </g></g>
+</g></svg></g></svg>

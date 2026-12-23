@@ -5,7 +5,7 @@ Régua: o modelo de experiência da Code Fauna (Coral.py e Silk.web) e a identid
 ## Identidade
 
 - **Lugar, não lista:** o início é o céu do Observatório Mercúrio. Os 12 mundos são constelações num caminho em zigue-zague (um ato por fileira), cada uma com desenho próprio; concluídas ficam douradas, a atual pulsa, as futuras ficam apagadas. O telescópio gira até o mundo escolhido e a Owl, pousada na cúpula, comenta.
-- **Mascote:** a Owl é uma coruja-orelhuda caramelo de cachecol azul com broche de estrela, olhos que seguem o ponteiro, piscam, tufos que mexem e reações (feliz, festa, erro, pensando). Lia é uma morcega aprendiz (segura um gráfico de barras) e o Sr. Otávio é um jabuti de óculos e gravata. O GDD só define a Owl; as espécies dos outros foram escolhidas para casar com a noite do observatório.
+- **Mascote:** a Owl é uma coruja-buraqueira (*Athene cunicularia*) em gravura de atlas celeste, com olhos que seguem o ponteiro; Lia é uma morceguinha-beija-flor e Sr. Otávio, um jabuti-piranga (`ferramentas/gravura.py` e `ferramentas/atlas.py`).
 - **Duas texturas:** o céu (azul-noite, ouro, ciano) para o mundo do jogo, e papel de relatório creme com grade de pontos para leitura e exercícios. Títulos em DM Serif Display, texto em IBM Plex Sans, números em IBM Plex Mono (todas servidas pelo próprio site).
 - **Bancadas com cara de BI:** árvore de métricas como organograma dourado sobre o céu; o modelo estrela como uma constelação (o fato vira o astro do centro e cada dimensão ligada acende uma linha 1 → *); medida montada num painel escuro com cartão de KPI e segmentador; duplicatas com o total do painel caindo a cada linha marcada.
 

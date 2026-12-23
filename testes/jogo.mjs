@@ -236,7 +236,7 @@ ok(await p.locator('.voltar-cf').count() === 1, 'falta o botão "< Code Fauna" n
 ok(/Começar a jornada/.test(await p.locator('.bilhete .btn').textContent()), 'cartão sem "Começar a jornada"');
 ok(await p.locator('.c-botao').count() === 12, 'o céu não tem um botão para cada um dos 12 mundos');
 ok(await p.locator('.constelacao.c-atual').count() === 1, 'a primeira constelação não está como atual');
-ok(await p.locator('.owl-pouso .owl-vivo').count() === 1, 'a Owl não está pousada no telescópio');
+ok(await p.locator('.owl-pouso .owl-vivo').count() === 1, 'a Owl não está no parapeito, ao lado do telescópio');
 const tubo0 = await p.locator('.tubo').evaluate(e => e.style.transform);
 await p.locator('.c-botao').nth(2).click(); await esperar(200);
 ok(await p.locator('.c-botao').nth(2).getAttribute('aria-pressed') === 'true', 'escolher um mundo no céu não marcou o botão');

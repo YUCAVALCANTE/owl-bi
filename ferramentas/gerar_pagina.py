@@ -17,9 +17,9 @@ URL = "https://yucavalcante.com/owl-bi/"
 TITULO = "Curso de BI grátis: Power BI, modelagem e métricas · Owl.bi"
 DESC = ("Curso de Business Intelligence grátis, do zero e jogando: pergunta de negócio, árvore de métricas, chaves e "
         "duplicatas, modelo estrela (fato e dimensão) e medidas que não enganam. Serve para Power BI, Looker e Tableau.")
-OG_ALT = "A coruja Owl, de cachecol azul com uma estrela dourada, num observatório noturno com constelações em forma de gráfico."
+OG_ALT = "A Owl, uma coruja-buraqueira, no parapeito de um observatório sob o céu gravado de um atlas celeste antigo."
 SUPABASE = "https://mssudkzjvzbbdnlwnxso.supabase.co"
-VERSAO = "1"
+VERSAO = "2"
 
 
 def e(s):
@@ -114,6 +114,7 @@ def jogo():
 <link rel="preload" href="fontes/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/jogo.css?v={VERSAO}">
+<link rel="stylesheet" href="css/atlas.css?v={VERSAO}">
 <link rel="modulepreload" href="js/jogo/app.js">
 <script type="application/ld+json">
 {json_ld()}
@@ -123,7 +124,6 @@ def jogo():
 <body>
 <a class="pular" href="#app">Pular para o conteúdo / Skip to content</a>
 <svg class="simbolos" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-    {arte.defs_owl()}
     {arte.simbolos()}
     {arte.glifos_simbolos()}
     {arte.visuais_simbolos()}
@@ -148,6 +148,8 @@ def main():
         "index.html": jogo(),
         os.path.join("img", "icone.svg"): arte.ICONE,
         os.path.join("img", "favicon.svg"): arte.ICONE,
+        os.path.join("conteudo", "arte", "mascote.svg"): arte.cena_ementa() + "\n",
+        **{os.path.join("conteudo", "arte", f"{k}.svg"): v for k, v in arte.rostos_ementa().items()},
     }
     conferir = "--conferir" in sys.argv
     falhou = False

@@ -1,10 +1,11 @@
 // Owl.bi: entrada do jogo, no formato do Coral.py e do Silk.web.
 // O endereço raiz abre o jogo: o Observatório Mercúrio à noite. A cúpula aberta mostra o céu com os 12 mundos como
-// constelações (os que ainda não chegaram aparecem apagados, "em breve"), a Owl pousada no telescópio que aponta para o
+// constelações (os que ainda não chegaram aparecem apagados, "em breve"), a Owl no parapeito, olhando para o
 // mundo escolhido, e ao lado o cartão "Começar a jornada" com nível, XP e sequência.
 // Telas: #/ (início e mapa), #/licao/<id>, #/revisao, #/caderno, #/colecao, #/diagnostico, #/certificado.
 import { t, tx, L, setLang, getLang } from './i18n.js';
 import { h, s, anunciar, limpar, rico, owlViva, reagir } from './ui.js';
+import { FIGURAS } from './figuras.js';
 import * as E from './estado.js';
 import { abrirLicao, nomeNivel } from './licao.js';
 import { nivelPorXP, calibracao } from './logica.js';
@@ -119,59 +120,19 @@ function abrirAjustes() {
 // ---------- início: o Observatório Mercúrio ----------
 // O céu da cúpula é o mapa: 12 constelações num caminho em zigue-zague (um ato por fileira). A constelação de cada mundo
 // tem um desenho próprio; as concluídas brilham em ouro, a atual pulsa, as do MVP esperam acesas e as futuras ficam apagadas.
-// O telescópio aponta para o mundo escolhido e a Owl, pousada nele, vira a cabeça para lá.
+// O céu é uma carta de atlas antigo (img/atlas/, desenhado por ferramentas/atlas.py) e a Owl fica no parapeito do terraço.
 let mundoSel = null;
 const feitasDe = m => (m.jogavel ? [...m.licoes, m.desafio] : []).filter(feita).length;
 const totalDe = m => (m.jogavel ? m.licoes.length + 1 : 0);
 const estadoMundo = (m, prox) => !m.jogavel ? 'breve' : feitasDe(m) === totalDe(m) ? 'feito' : prox && mundoDe(prox) === m ? 'atual' : liberada(m.licoes[0]) ? 'aberto' : 'fechado';
 
-// desenho de cada constelação: estrelas (x, y relativos ao centro, raio 0..1) e as linhas entre elas
-const CONST = {
-  '01': { e: [[0, -26], [-22, 4], [22, 4], [0, 24]], l: [[0, 1], [0, 2], [1, 3], [2, 3]] },
-  '02': { e: [[-26, -16], [-2, -20], [24, -12], [-14, 14], [16, 18]], l: [[0, 1], [1, 2], [0, 3], [3, 4], [2, 4]] },
-  '03': { e: [[0, 0, 1], [0, -28], [27, -8], [17, 23], [-17, 23], [-27, -8]], l: [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5]] },
-  '04': { e: [[22, -24], [-20, -24], [4, 0], [-20, 24], [22, 24]], l: [[0, 1], [1, 2], [2, 3], [3, 4]] },
-  '05': { e: [[-24, -20], [24, -20], [24, 22], [-24, 22], [0, 0]], l: [[0, 1], [1, 2], [2, 3], [3, 0]] },
-  '06': { e: [[-24, 22], [-24, -6], [-4, -20], [16, 0], [26, -24]], l: [[0, 1], [1, 2], [2, 3], [3, 4]] },
-  '07': { e: [[-28, 10], [-12, -18], [4, 12], [20, -16], [30, 4]], l: [[0, 1], [1, 2], [2, 3], [3, 4]] },
-  '08': { e: [[-24, 24], [-24, -2], [0, 24], [0, -26], [24, 24], [24, 6]], l: [[0, 1], [2, 3], [4, 5]] },
-  '09': { e: [[-28, 18], [-10, 4], [6, 10], [28, -20], [22, -4]], l: [[0, 1], [1, 2], [2, 3], [2, 4]] },
-  '10': { e: [[-26, -18], [24, -18], [24, 8], [-6, 8], [-20, 24]], l: [[0, 1], [1, 2], [2, 3], [3, 4], [3, 0]] },
-  '11': { e: [[0, -28], [24, -14], [20, 14], [0, 28], [-20, 14], [-24, -14]], l: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]] },
-  '12': { e: [[0, -28], [8, -8], [28, -6], [12, 8], [18, 28], [0, 16], [-18, 28], [-12, 8], [-28, -6], [-8, -8]], l: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 0]] },
-};
-// posições no céu: computador (1000 x 560, o observatório à esquerda) e celular (400 x 640, o observatório embaixo)
+// cada mundo é uma figura gravada do atlas (img/atlas/figura-XX.webp), com as estrelas furadas de figuras.js
+// posições no céu: computador (1000 x 480) e celular (400 x 720); a Owl fica no parapeito, com os pés em `pe`
 const LAYOUT = {
-  largo: { w: 1000, h: 560, nos: [[400, 92], [600, 92], [800, 92], [880, 210], [680, 210], [480, 210], [400, 328], [600, 328], [800, 328], [880, 446], [680, 446], [480, 446]], obs: { x: 30, y: 288, esc: 1 }, balao: { x: 40, y: 120 } },
-  estreito: { w: 400, h: 720, nos: [[72, 70], [200, 70], [328, 70], [328, 180], [200, 180], [72, 180], [72, 290], [200, 290], [328, 290], [328, 400], [200, 400], [72, 400]], obs: { x: 6, y: 520, esc: .74 }, balao: { x: 196, y: 548 } },
+  largo: { w: 1000, h: 480, esc: .8, nos: [[345, 72], [515, 72], [685, 72], [855, 84], [855, 206], [685, 200], [515, 200], [345, 200], [345, 328], [515, 328], [685, 328], [855, 324]], luneta: [8, 322], owl: { x: 158, pe: 427, l: 200 }, balao: { x: 28, y: 112 } },
+  estreito: { w: 400, h: 720, esc: .86, nos: [[72, 74], [200, 74], [328, 74], [328, 200], [200, 200], [72, 200], [72, 326], [200, 326], [328, 326], [328, 452], [200, 452], [72, 452]], owl: { x: 82, pe: 657, l: 150 }, balao: { x: 176, y: 552 } },
 };
 const layoutAtual = () => (matchMedia('(max-width: 640px)').matches ? LAYOUT.estreito : LAYOUT.largo);
-
-function poeiraDeEstrelas(w, hh, n, semente) {
-  let a = semente;
-  const r = () => { a = (a * 9301 + 49297) % 233280; return a / 233280; };
-  return Array.from({ length: n }, (_, i) => s('circle', { class: `poeira p${i % 4}`, cx: (r() * w).toFixed(1), cy: (r() * hh * 0.92).toFixed(1), r: (0.5 + r() * 1.3).toFixed(2) }));
-}
-
-// o observatório: prédio com a cúpula aberta e o telescópio (a Owl fica pousada no tubo, num <foreignObject>-livre: HTML por cima)
-function observatorio(o) {
-  return s('g', { class: 'obs', transform: `translate(${o.x} ${o.y}) scale(${o.esc})` },
-    s('path', { class: 'obs-colina', d: 'M-60 260C40 200 160 196 300 228C380 246 440 250 520 262V320H-60Z' }),
-    s('rect', { class: 'obs-predio', x: 40, y: 150, width: 210, height: 110, rx: 6 }),
-    s('rect', { class: 'obs-faixa', x: 40, y: 150, width: 210, height: 14 }),
-    s('path', { class: 'obs-cupula', d: 'M30 152C30 70 260 70 260 152Z' }),
-    s('path', { class: 'obs-fenda', d: 'M128 79C136 76 154 76 162 79L158 152H132Z' }),
-    s('g', { class: 'obs-janelas' }, [70, 110, 180, 220].map(x => s('rect', { x, y: 190, width: 18, height: 30, rx: 9 }))),
-    s('rect', { class: 'obs-porta', x: 130, y: 206, width: 30, height: 54, rx: 15 }),
-    s('text', { class: 'obs-placa', x: 145, y: 176, 'text-anchor': 'middle' }, 'MERCÚRIO'),
-    s('g', { class: 'obs-telescopio', transform: 'translate(145 118)' },
-      s('g', { class: 'tubo' },
-        s('rect', { class: 'tubo-corpo', x: -12, y: -14, width: 150, height: 28, rx: 8 }),
-        s('rect', { class: 'tubo-anel', x: 106, y: -18, width: 18, height: 36, rx: 4 }),
-        s('rect', { class: 'tubo-anel', x: 18, y: -16, width: 10, height: 32, rx: 3 }),
-        s('circle', { class: 'tubo-lente', cx: 138, cy: 0, r: 13 })),
-      s('circle', { class: 'tubo-eixo', cx: 0, cy: 0, r: 11 })));
-}
 
 function ceuObservatorio(prox, aoEscolher) {
   const L0 = layoutAtual();
@@ -181,50 +142,46 @@ function ceuObservatorio(prox, aoEscolher) {
   const caminhoAceso = L0.nos.slice(0, acesoAte + 1).map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(' ');
   const svg = s('svg', { class: 'ceu-svg', viewBox: `0 0 ${L0.w} ${L0.h}`, 'aria-hidden': 'true', preserveAspectRatio: 'xMidYMid meet' },
     s('defs', {},
-      s('radialGradient', { id: 'halo' }, s('stop', { offset: 0, 'stop-color': '#F0C76A', 'stop-opacity': '.55' }), s('stop', { offset: 1, 'stop-color': '#F0C76A', 'stop-opacity': '0' })),
-      s('linearGradient', { id: 'via', x1: 0, y1: 0, x2: 1, y2: 1 }, s('stop', { offset: 0, 'stop-color': '#6CC3D5', 'stop-opacity': '.10' }), s('stop', { offset: .5, 'stop-color': '#9C8BD0', 'stop-opacity': '.12' }), s('stop', { offset: 1, 'stop-color': '#E6B347', 'stop-opacity': '.06' }))),
-    s('path', { class: 'via-lactea', d: L0 === LAYOUT.largo ? 'M280 0C460 120 720 160 1000 120V250C760 300 500 260 280 110Z' : 'M0 120C140 180 260 160 400 90V200C260 260 120 260 0 230Z', fill: 'url(#via)' }),
-    ...poeiraDeEstrelas(L0.w, L0.h, L0 === LAYOUT.largo ? 120 : 70, 7),
-    L0 === LAYOUT.largo ? s('g', { class: 'lua' }, s('circle', { cx: L0.w - 70, cy: 60, r: 26, class: 'lua-disco' }), s('circle', { cx: L0.w - 58, cy: 52, r: 24, class: 'lua-sombra' })) : null,
+      s('radialGradient', { id: 'halo' }, s('stop', { offset: 0, 'stop-color': '#F0C76A', 'stop-opacity': '.5' }), s('stop', { offset: 1, 'stop-color': '#F0C76A', 'stop-opacity': '0' }))),
     s('path', { class: 'cadente', d: L0 === LAYOUT.largo ? 'M560 30l-90 34' : 'M300 20l-70 26' }),
     s('path', { class: 'rota', d: caminho }),
     s('path', { class: 'rota acesa', d: caminhoAceso }),
     ...C.mundos.map((m, i) => {
       const [cx, cy] = L0.nos[i];
       const est = estadoMundo(m, prox);
-      const k = CONST[m.numero] || CONST['01'];
-      const esc = L0 === LAYOUT.largo ? 1 : 0.82;
-      return s('g', { class: `constelacao c-${est} ${mundoSel === m.numero ? 'sel' : ''}`, transform: `translate(${cx} ${cy}) scale(${esc})`, 'data-mundo': m.numero },
-        s('circle', { class: 'c-halo', r: 52, fill: 'url(#halo)' }),
-        s('circle', { class: 'c-anel', r: 40 }),
+      const k = FIGURAS[m.numero];
+      return s('g', { class: `constelacao c-${est} ${mundoSel === m.numero ? 'sel' : ''}`, transform: `translate(${cx} ${cy}) scale(${L0.esc})`, 'data-mundo': m.numero },
+        s('circle', { class: 'c-halo', r: 84, fill: 'url(#halo)' }),
+        s('circle', { class: 'c-anel', r: 63 }),
+        s('image', { class: 'c-figura', href: `img/atlas/figura-${m.numero}.webp`, x: -64, y: -64, width: 128, height: 128 }),
         ...k.l.map(([a, b]) => s('line', { class: 'c-linha', x1: k.e[a][0], y1: k.e[a][1], x2: k.e[b][0], y2: k.e[b][1], pathLength: 100 })),
-        ...k.e.map(([x, y, grande], j) => s('circle', { class: `c-estrela ${grande ? 'grande' : ''}`, cx: x, cy: y, r: grande ? 5.5 : 3.6, style: `animation-delay:${(j * 0.37 + i * 0.21) % 3}s` })),
-        s('text', { class: 'c-num', y: 58, 'text-anchor': 'middle' }, m.numero),
-        s('text', { class: 'c-nome', y: 74, 'text-anchor': 'middle' }, tx(m.titulo)));
+        ...k.e.map(([x, y], j) => s('circle', { class: `c-estrela`, cx: x, cy: y, r: 3, style: `animation-delay:${(j * 0.37 + i * 0.21) % 3}s` })),
+        s('text', { class: 'c-nome', y: 77, 'text-anchor': 'middle' }, s('tspan', { class: 'c-num' }, `${m.numero} `), tx(m.titulo)));
     }),
-    observatorio(L0.obs));
+    L0.luneta ? s('g', { transform: `translate(${L0.luneta.join(' ')})` }, s('g', { class: 'tubo' }, s('image', { href: 'img/atlas/tubo.webp', x: -68, y: -20, width: 160, height: 40 }))) : null);
   // botões por cima das constelações (o desenho é só enfeite; o botão diz tudo)
   const botoes = C.mundos.map((m, i) => {
     const [cx, cy] = L0.nos[i];
     const est = estadoMundo(m, prox);
     const rot = { feito: L('concluído', 'complete'), atual: L('você está aqui', 'you are here'), aberto: L('liberado', 'unlocked'), fechado: L('abre em ordem', 'opens in order'), breve: t('emBreve') }[est];
-    return h('button', { type: 'button', class: `c-botao c-${est}`, style: `left:${(cx / L0.w) * 100}%;top:${((cy + 8) / L0.h) * 100}%`, 'aria-pressed': String(mundoSel === m.numero),
+    return h('button', { type: 'button', class: `c-botao c-${est}`, style: `left:${(cx / L0.w) * 100}%;top:${(cy / L0.h) * 100}%`, 'aria-pressed': String(mundoSel === m.numero),
       'aria-label': `${rotuloMundo(m)}: ${rot}${m.jogavel ? L(`, ${feitasDe(m)} de ${totalDe(m)}`, `, ${feitasDe(m)} of ${totalDe(m)}`) : ''}`,
       onclick: () => aoEscolher(m, true) });
   });
-  // a Owl, pousada no telescópio
+  // a Owl, no parapeito do terraço, ao lado da luneta
   const owl = owlViva('owl-ceu');
-  const pos = L0.obs;
-  const owlPos = h('div', { class: 'owl-pouso', style: `left:${((pos.x + 112 * pos.esc) / L0.w) * 100}%;top:${((pos.y + 104 * pos.esc) / L0.h) * 100}%;width:${(150 * pos.esc / L0.w) * 100}%` }, owl);
+  const pos = L0.owl;
+  const owlPos = h('div', { class: 'owl-pouso', style: `left:${(pos.x / L0.w) * 100}%;top:${(pos.pe / L0.h) * 100}%;width:${(pos.l / L0.w) * 100}%` }, owl);
   const balao = h('div', { class: 'balao-owl', style: `left:${(L0.balao.x / L0.w) * 100}%;top:${(L0.balao.y / L0.h) * 100}%` }, h('p', { class: 'balao-quem' }, 'Owl'), h('p', { class: 'balao-txt', 'aria-live': 'polite' }));
   const cena = h('div', { class: 'ceu', role: 'group', 'aria-label': L('Mapa do céu: os 12 mundos', 'Sky map: the 12 worlds') }, svg, ...botoes, owlPos, balao);
   cena.apontar = numero => {
     const i = C.mundos.findIndex(m => m.numero === numero);
     if (i < 0) return;
-    const [nx, ny] = L0.nos[i];
-    const ox = pos.x + 145 * pos.esc, oy = pos.y + 118 * pos.esc;
-    const ang = Math.atan2(ny - oy, nx - ox) * 180 / Math.PI;
-    svg.querySelector('.tubo')?.style.setProperty('transform', `rotate(${Math.max(-80, Math.min(-8, ang)).toFixed(1)}deg)`);
+    if (L0.luneta) {
+      const [nx, ny] = L0.nos[i], [ox, oy] = L0.luneta;
+      const ang = Math.atan2(ny - oy, nx - ox) * 180 / Math.PI;
+      svg.querySelector('.tubo')?.style.setProperty('transform', `rotate(${(ang * 1.6 - 14).toFixed(1)}deg)`);
+    }
     svg.querySelectorAll('.constelacao').forEach(g => g.classList.toggle('sel', g.dataset.mundo === numero));
     botoes.forEach((b, k) => b.setAttribute('aria-pressed', String(C.mundos[k].numero === numero)));
   };
@@ -504,7 +461,7 @@ function rota() {
     const def = C.licoes[id], m = mundoDe(id);
     const i = C.ordem.indexOf(id), prox = C.ordem[i + 1];
     document.title = `${tx(def.titulo)} · Owl.bi`;
-    encerrarTela = abrirLicao(def, raiz, { C, mundo: tx(m.titulo), aoSair: () => { montarTopo(); voltar(); }, proxima: prox ? () => { montarTopo(); location.hash = `#/licao/${prox}`; } : null });
+    encerrarTela = abrirLicao(def, raiz, { C, mundo: tx(m.titulo), numero: m.numero, aoSair: () => { montarTopo(); voltar(); }, proxima: prox ? () => { montarTopo(); location.hash = `#/licao/${prox}`; } : null });
   } else if (tela === 'revisao') {
     document.title = `${L('Revisão', 'Review')} · Owl.bi`;
     encerrarTela = telaRevisao(C, raiz, { aoSair: () => { montarTopo(); voltar(); } });
