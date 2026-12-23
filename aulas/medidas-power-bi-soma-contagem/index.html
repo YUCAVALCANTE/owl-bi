@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'self' https://*.goatcounter.com">
-<title>Medidas no Power BI: SOMA, CONT.LINHAS e contagem (aula grátis) · Owl.bi</title>
-<meta name="description" content="Uma medida responde a uma pergunta e se recalcula a cada filtro. Pratique SOMA, CONT.LINHAS e contagem distinta num montador de medidas, grátis e do zero.">
+<title>Medidas no Power BI: SUM, COUNTROWS e contagem (aula grátis) · Owl.bi</title>
+<meta name="description" content="Uma medida responde a uma pergunta e se recalcula a cada filtro. Pratique SUM, COUNTROWS e contagem distinta num montador de medidas, grátis e do zero.">
 <link rel="canonical" href="https://yucavalcante.com/owl-bi/aulas/medidas-power-bi-soma-contagem/">
 <meta name="theme-color" content="#2F5D46">
 <link rel="icon" href="../../img/favicon-48.png" type="image/png">
 <link rel="icon" href="../../img/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Medidas no Power BI: SOMA, CONT.LINHAS e contagem (aula grátis)">
-<meta property="og:description" content="Uma medida responde a uma pergunta e se recalcula a cada filtro. Pratique SOMA, CONT.LINHAS e contagem distinta num montador de medidas, grátis e do zero.">
+<meta property="og:title" content="Medidas no Power BI: SUM, COUNTROWS e contagem (aula grátis)">
+<meta property="og:description" content="Uma medida responde a uma pergunta e se recalcula a cada filtro. Pratique SUM, COUNTROWS e contagem distinta num montador de medidas, grátis e do zero.">
 <meta property="og:url" content="https://yucavalcante.com/owl-bi/aulas/medidas-power-bi-soma-contagem/">
 <meta property="og:image" content="https://yucavalcante.com/owl-bi/img/og.png">
 <meta property="og:locale" content="pt_BR">
@@ -24,8 +24,8 @@
  {
   "@context": "https://schema.org",
   "@type": "LearningResource",
-  "name": "Medidas no Power BI: SOMA, CONT.LINHAS e contagem (aula grátis)",
-  "description": "Uma medida responde a uma pergunta e se recalcula a cada filtro. Pratique SOMA, CONT.LINHAS e contagem distinta num montador de medidas, grátis e do zero.",
+  "name": "Medidas no Power BI: SUM, COUNTROWS e contagem (aula grátis)",
+  "description": "Uma medida responde a uma pergunta e se recalcula a cada filtro. Pratique SUM, COUNTROWS e contagem distinta num montador de medidas, grátis e do zero.",
   "url": "https://yucavalcante.com/owl-bi/aulas/medidas-power-bi-soma-contagem/",
   "inLanguage": "pt-BR",
   "isAccessibleForFree": true,
@@ -69,7 +69,7 @@
    {
     "@type": "ListItem",
     "position": 3,
-    "name": "Medidas no Power BI: SOMA, CONT.LINHAS e contagem",
+    "name": "Medidas no Power BI: SUM, COUNTROWS e contagem",
     "item": "https://yucavalcante.com/owl-bi/aulas/medidas-power-bi-soma-contagem/"
    }
   ]
@@ -91,17 +91,17 @@
   <article class="folha">
     <nav class="trilha" aria-label="Você está em"><a href="../../">Owl.bi</a> › <a href="../../ementa/#ementa">Mundo 04 · <span lang="en">Measures</span></a></nav>
     <p class="rotulo">Aula grátis · Mundo 04 · Medidas</p>
-    <h1>Medidas no Power BI: SOMA, CONT.LINHAS e contagem (aula grátis)</h1>
-    <p class="lead">Uma medida responde a uma pergunta e se recalcula a cada filtro. Pratique SOMA, CONT.LINHAS e contagem distinta num montador de medidas, grátis e do zero.</p>
+    <h1>Medidas no Power BI: SUM, COUNTROWS e contagem (aula grátis)</h1>
+    <p class="lead">Uma medida responde a uma pergunta e se recalcula a cada filtro. Pratique SUM, COUNTROWS e contagem distinta num montador de medidas, grátis e do zero.</p>
     <p><a class="cta" href="../../#/licao/soma-e-contagem">Praticar esta aula jogando: “Soma e contagem”</a></p>
 
     <section aria-labelledby="t-ideia">
       <h2 id="t-ideia">A ideia</h2>
       <h3>Um cálculo com nome</h3>
       <p>Com o modelo pronto, chegou a hora das <strong>medidas</strong>: cálculos com nome que respondem a uma pergunta. “Receita” é a soma da coluna Receita de Vendas, e ela se recalcula sozinha quando você filtra uma loja.</p>
-      <p class="formula"><code>Receita = SOMA(Vendas[Receita])</code></p>
+      <p class="formula"><code>Receita = SUM(Vendas[Receita])</code></p>
       <h3>Somar e contar</h3>
-      <p>Três funções resolvem muita coisa: <strong>SOMA</strong> soma uma coluna, <strong>CONT.LINHAS</strong> conta as linhas e <strong>CONT.DISTINTA</strong> conta valores diferentes. Lembra do grão? Aqui um pedido pode ter várias linhas.</p>
+      <p>Três funções resolvem muita coisa: <strong>SUM</strong> (soma) soma uma coluna, <strong>COUNTROWS</strong> (contar linhas) conta as linhas e <strong>DISTINCTCOUNT</strong> (contagem distinta) conta valores diferentes. No Power BI, o nome das funções é em inglês mesmo com o programa em português, e a vírgula separa as partes da fórmula. Lembra do grão? Aqui um pedido pode ter várias linhas.</p>
       <div class="grade-rol" tabindex="0" role="region" aria-label="Vendas"><table class="grade"><caption>Vendas</caption><thead><tr><th scope="col">Loja</th><th scope="col">Pedido</th><th scope="col">Cliente</th><th scope="col" class="num">Unidades</th><th scope="col" class="num">Receita</th></tr></thead><tbody><tr><td>A</td><td>1001</td><td>Ana</td><td class="num">3</td><td class="num">R$ 30,00</td></tr><tr><td>A</td><td>1001</td><td>Ana</td><td class="num">1</td><td class="num">R$ 12,00</td></tr><tr><td>A</td><td>1002</td><td>Bruno</td><td class="num">2</td><td class="num">R$ 20,00</td></tr><tr><td>B</td><td>1003</td><td>Carla</td><td class="num">5</td><td class="num">R$ 60,00</td></tr><tr><td>B</td><td>1004</td><td>Ana</td><td class="num">1</td><td class="num">R$ 15,00</td></tr><tr><td>B</td><td>1004</td><td>Ana</td><td class="num">2</td><td class="num">R$ 24,00</td></tr></tbody></table></div>
     </section>
 
@@ -115,13 +115,13 @@
     <section aria-labelledby="t-ex">
       <h2 id="t-ex">Exemplo resolvido</h2>
       <p>Monte a medida <strong>Receita</strong>. Ela começa contando linhas; troque a função e a coluna até ela somar a receita. Depois teste o segmentador de lojas.</p>
-      <p>Demonstração: <strong>SOMA(Vendas[Receita])</strong> = 30 + 12 + 20 + 60 + 15 + 24 = 161.</p>
+      <p>Demonstração: <strong>SUM(Vendas[Receita])</strong> = 30 + 12 + 20 + 60 + 15 + 24 = 161.</p>
       <p class="conclusao">Escreva a medida uma vez; o filtro escolhe as linhas.</p>
     </section>
 
     <section class="diario" aria-labelledby="t-diario">
       <h2 id="t-diario">Para levar no caderno</h2>
-      <p class="regra"><strong>Medida</strong> = cálculo com nome que se recalcula por filtro. SOMA soma; CONT.LINHAS conta linhas; CONT.DISTINTA conta valores diferentes.</p>
+      <p class="regra"><strong>Medida</strong> = cálculo com nome que se recalcula por filtro. SUM soma; COUNTROWS conta linhas; DISTINCTCOUNT conta valores diferentes.</p>
     </section>
 
     <section class="pratique" aria-labelledby="t-prat">
@@ -135,7 +135,7 @@
       <div>
         <p>A measure answers a question and recalculates with every filter. Practise SUM, COUNTROWS and distinct counts in a measure builder, free and from zero.</p>
         <p>With the model ready, it&#x27;s time for <strong>measures</strong>: named calculations that answer a question. “Revenue” is the sum of the Sales Revenue column, and it recalculates by itself when you filter a store.</p>
-        <p>Three functions solve a lot: <strong>SUM</strong> adds up a column, <strong>COUNTROWS</strong> counts rows and <strong>DISTINCTCOUNT</strong> counts different values. Remember the grain? Here one order can have several rows.</p>
+        <p>Three functions solve a lot: <strong>SUM</strong> adds up a column, <strong>COUNTROWS</strong> counts rows and <strong>DISTINCTCOUNT</strong> counts different values. In Power BI, function names are in English in every language of the program, and by default a comma separates the parts of a formula. Remember the grain? Here one order can have several rows.</p>
         <p class="regra"><strong>Measure</strong> = named calculation that recalculates per filter. SUM adds; COUNTROWS counts rows; DISTINCTCOUNT counts different values.</p>
         <p><a href="../../?lang=en#/licao/soma-e-contagem">Practise it in the game</a></p>
       </div>

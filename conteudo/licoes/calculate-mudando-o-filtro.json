@@ -40,7 +40,7 @@
     }
    },
    "formula": {
-    "pt": "Receita Café = CALCULATE([Receita]; Vendas[Produto] = \"Café\")",
+    "pt": "Receita Café = CALCULATE([Receita], Vendas[Produto] = \"Café\")",
     "en": "Coffee revenue = CALCULATE([Revenue], Sales[Product] = \"Coffee\")"
    }
   },
@@ -272,7 +272,7 @@
     "candidatas": [
      {
       "texto": {
-       "pt": "SOMA(Vendas[Unidades])",
+       "pt": "SUM(Vendas[Unidades])",
        "en": "SUM(Sales[Units])"
       },
       "m": {
@@ -286,7 +286,7 @@
      },
      {
       "texto": {
-       "pt": "CALCULATE([Receita]; Vendas[Loja] = \"Norte\")",
+       "pt": "CALCULATE([Receita], Vendas[Loja] = \"Norte\")",
        "en": "CALCULATE([Revenue], Sales[Store] = \"Norte\")"
       },
       "m": {
@@ -317,7 +317,7 @@
      },
      {
       "texto": {
-       "pt": "CALCULATE([Receita]; Vendas[Produto] = \"Café\")",
+       "pt": "CALCULATE([Receita], Vendas[Produto] = \"Café\")",
        "en": "CALCULATE([Revenue], Sales[Product] = \"Coffee\")"
       },
       "m": {
@@ -358,7 +358,7 @@
      "en": "The filter is on product, not store."
     },
     {
-     "pt": "Demonstração: **CALCULATE([Receita]; Vendas[Produto] = \"Café\")**: Norte 50, Sul 30, Centro 60.",
+     "pt": "Demonstração: **CALCULATE([Receita], Vendas[Produto] = \"Café\")**: Norte 50, Sul 30, Centro 60.",
      "en": "Walkthrough: **CALCULATE([Revenue], Sales[Product] = \"Coffee\")**: Norte 50, Sul 30, Centro 60."
     }
    ],
@@ -429,7 +429,7 @@
   {
    "tipo": "escolha",
    "pergunta": {
-    "pt": "A matriz está na linha **Sul**. O que dá **CALCULATE([Receita]; Vendas[Loja] = \"Norte\")** ali?",
+    "pt": "A matriz está na linha **Sul**. O que dá **CALCULATE([Receita], Vendas[Loja] = \"Norte\")** ali?",
     "en": "The matrix is on the **Sul** row. What does **CALCULATE([Revenue], Sales[Store] = \"Norte\")** give there?"
    },
    "opcoes": [
@@ -490,7 +490,7 @@
   }
  ],
  "diario": {
-  "pt": "**CALCULATE**(medida; filtro): junta o filtro se a coluna é outra, troca se é a mesma.",
+  "pt": "**CALCULATE**(medida, filtro): junta o filtro se a coluna é outra, troca se é a mesma.",
   "en": "**CALCULATE**(measure, filter): adds the filter if the column is different, replaces it if it's the same."
  }
 }

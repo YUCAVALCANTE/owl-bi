@@ -40,7 +40,7 @@
     }
    },
    "formula": {
-    "pt": "Variação = DIVIDIR([Receita]; [Receita ano anterior]) − 1",
+    "pt": "Variação = DIVIDE([Receita], [Receita ano anterior]) − 1",
     "en": "Change = DIVIDE([Revenue], [Revenue last year]) − 1"
    }
   },

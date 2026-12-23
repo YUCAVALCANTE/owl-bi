@@ -150,8 +150,8 @@
      },
      "ok": false,
      "fb": {
-      "pt": "Existe (previsão acima do real); o MAPE só ignora o sinal para medir o tamanho.",
-      "en": "It does (forecast above actual); MAPE just ignores the sign to measure size."
+      "pt": "Existe (previsão abaixo do real); o MAPE só ignora o sinal para medir o tamanho.",
+      "en": "It does (forecast below actual); MAPE just ignores the sign to measure size."
      }
     },
     {

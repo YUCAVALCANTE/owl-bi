@@ -11,18 +11,18 @@
  "seo": {
   "slug": "dax-sumx-averagex-iteradores",
   "titulo": {
-   "pt": "SUMX e AVERAGEX: quando SOMA não basta (aula grátis)",
+   "pt": "SUMX e AVERAGEX: quando SUM não basta (aula grátis)",
    "en": "SUMX and AVERAGEX: when SUM isn't enough (free lesson)"
   },
   "descricao": {
-   "pt": "SOMA(Unidades) × SOMA(Preço) dá um número absurdo. Aprenda os iteradores do DAX, que fazem a conta linha a linha e depois somam, grátis e do zero.",
+   "pt": "SUM(Unidades) × SUM(Preço) dá um número absurdo. Aprenda os iteradores do DAX, que fazem a conta linha a linha e depois somam, grátis e do zero.",
    "en": "SUM(Units) × SUM(Price) gives an absurd number. Learn DAX iterators, which do the maths row by row and then add up, free and from zero."
   }
  },
  "cartoes": [
   {
    "texto": {
-    "pt": "Dá para ter a receita **sem** criar a coluna calculada? Dá, com um **iterador**. **SOMAX** (SUMX) passa linha por linha da tabela, faz a conta de cada uma (unidades × preço) e **depois** soma tudo. É o contexto de linha dentro de uma medida.",
+    "pt": "Dá para ter a receita **sem** criar a coluna calculada? Dá, com um **iterador**. **SUMX** passa linha por linha da tabela, faz a conta de cada uma (unidades × preço) e **depois** soma tudo. É o contexto de linha dentro de uma medida.",
     "en": "Can we get revenue **without** creating the calculated column? Yes, with an **iterator**. **SUMX** goes through the table row by row, does each row's maths (units × price) and **then** adds it all up. It's row context inside a measure."
    },
    "titulo": {
@@ -40,13 +40,13 @@
     }
    },
    "formula": {
-    "pt": "SOMAX(Vendas; Vendas[Unidades] * Vendas[Preço])",
+    "pt": "SUMX(Vendas, Vendas[Unidades] * Vendas[Preço])",
     "en": "SUMX(Sales, Sales[Units] * Sales[Price])"
    }
   },
   {
    "texto": {
-    "pt": "Por que não **SOMA(Unidades) × SOMA(Preço)**? Porque isso multiplica os totais: 40 unidades × R$ 39 de preços somados = 1.560. Preços não se somam, e a conta perde quem vendeu o quê.",
+    "pt": "Por que não **SUM(Unidades) × SUM(Preço)**? Porque isso multiplica os totais: 40 unidades × R$ 39 de preços somados = 1.560. Preços não se somam, e a conta perde quem vendeu o quê.",
     "en": "Why not **SUM(Units) × SUM(Price)**? Because it multiplies the totals: 40 units × $39 of summed prices = 1,560. Prices don't add up, and the maths loses who sold what."
    },
    "titulo": {
@@ -164,7 +164,7 @@
     "candidatas": [
      {
       "texto": {
-       "pt": "SOMA(Vendas[Unidades]) * SOMA(Vendas[Preço])",
+       "pt": "SUM(Vendas[Unidades]) * SUM(Vendas[Preço])",
        "en": "SUM(Sales[Units]) * SUM(Sales[Price])"
       },
       "m": {
@@ -186,7 +186,7 @@
      },
      {
       "texto": {
-       "pt": "SOMAX(Vendas; Vendas[Unidades] * Vendas[Preço])",
+       "pt": "SUMX(Vendas, Vendas[Unidades] * Vendas[Preço])",
        "en": "SUMX(Sales, Sales[Units] * Sales[Price])"
       },
       "m": {
@@ -209,7 +209,7 @@
      },
      {
       "texto": {
-       "pt": "SOMA(Vendas[Preço])",
+       "pt": "SUM(Vendas[Preço])",
        "en": "SUM(Sales[Price])"
       },
       "m": {
@@ -233,17 +233,17 @@
      "en": "Which function goes row by row?"
     },
     {
-     "pt": "Demonstração: **SOMAX(Vendas; Vendas[Unidades] * Vendas[Preço])**: 50 + 48 no Norte = 98.",
+     "pt": "Demonstração: **SUMX(Vendas, Vendas[Unidades] * Vendas[Preço])**: 50 + 48 no Norte = 98.",
      "en": "Walkthrough: **SUMX(Sales, Sales[Units] * Sales[Price])**: 50 + 48 in Norte = 98."
     }
    ],
    "explicacao": {
-    "pt": "SOMAX: o contexto de linha dentro de uma medida que respeita o filtro.",
+    "pt": "SUMX: o contexto de linha dentro de uma medida que respeita o filtro.",
     "en": "SUMX: row context inside a measure that respects the filter."
    },
    "previsao": {
     "pergunta": {
-     "pt": "No Total, SOMA(Unidades) × SOMA(Preço) vai dar…",
+     "pt": "No Total, SUM(Unidades) × SUM(Preço) vai dar…",
      "en": "In the Total, SUM(Units) × SUM(Price) will give…"
     },
     "opcoes": [
@@ -271,7 +271,7 @@
   {
    "tipo": "numero",
    "pergunta": {
-    "pt": "No **Total**, quanto dá a fórmula errada SOMA(Vendas[Unidades]) × SOMA(Vendas[Preço])?",
+    "pt": "No **Total**, quanto dá a fórmula errada SUM(Vendas[Unidades]) × SUM(Vendas[Preço])?",
     "en": "In the **Total**, what does the wrong formula SUM(Sales[Units]) × SUM(Sales[Price]) give?"
    },
    "valor": 1560,
@@ -280,7 +280,7 @@
     {
      "valor": 284,
      "fb": {
-      "pt": "Esse é o valor certo (SOMAX). A pergunta pede o da fórmula errada.",
+      "pt": "Esse é o valor certo (SUMX). A pergunta pede o da fórmula errada.",
       "en": "That's the correct value (SUMX). The question asks for the wrong formula's."
      }
     }
@@ -392,7 +392,7 @@
   {
    "tipo": "escolha",
    "pergunta": {
-    "pt": "E **MEDIAX**(Vendas; Vendas[Unidades] * Vendas[Preço])? O que ela calcula?",
+    "pt": "E **AVERAGEX**(Vendas, Vendas[Unidades] * Vendas[Preço])? O que ela calcula?",
     "en": "And **AVERAGEX**(Sales, Sales[Units] * Sales[Price])? What does it calculate?"
    },
    "opcoes": [
@@ -414,7 +414,7 @@
      },
      "ok": false,
      "fb": {
-      "pt": "Preço médio por unidade é SOMAX ÷ SOMA(Unidades) = 7,10.",
+      "pt": "Preço médio por unidade é SUMX ÷ SUM(Unidades) = 7,10.",
       "en": "Average price per unit is SUMX ÷ SUM(Units) = 7.10."
      }
     },
@@ -432,7 +432,7 @@
    ],
    "pistas": [
     {
-     "pt": "MEDIAX faz o mesmo que SOMAX, mas no fim...",
+     "pt": "AVERAGEX faz o mesmo que SUMX, mas no fim...",
      "en": "AVERAGEX does the same as SUMX, but at the end..."
     },
     {
@@ -452,7 +452,7 @@
   }
  ],
  "diario": {
-  "pt": "**SOMAX/MEDIAX**: calcula em cada linha e depois soma ou tira a média. Nunca multiplique totais.",
+  "pt": "**SUMX/AVERAGEX**: calcula em cada linha e depois soma ou tira a média. Nunca multiplique totais.",
   "en": "**SUMX/AVERAGEX**: evaluate on each row, then add or average. Never multiply totals."
  }
 }

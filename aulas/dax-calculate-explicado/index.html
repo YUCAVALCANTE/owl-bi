@@ -99,7 +99,7 @@
       <h2 id="t-ideia">A ideia</h2>
       <h3>A medida com outro filtro</h3>
       <p>A função mais importante do DAX é <strong>CALCULATE</strong>. Ela calcula uma medida <strong>com um filtro a mais</strong> (ou trocado). “Receita do Café” = a medida Receita, mas só nas linhas de Café, em qualquer loja que o painel estiver mostrando.</p>
-      <p class="formula"><code>Receita Café = CALCULATE([Receita]; Vendas[Produto] = &quot;Café&quot;)</code></p>
+      <p class="formula"><code>Receita Café = CALCULATE([Receita], Vendas[Produto] = &quot;Café&quot;)</code></p>
       <h3>Junta ou troca</h3>
       <p>Se o painel já filtra a loja Norte, o CALCULATE <strong>junta</strong> o filtro do produto: Norte <strong>e</strong> Café. Mas se o filtro do CALCULATE for na mesma coluna que o painel já filtra, ele <strong>troca</strong> o filtro do painel pelo dele.</p>
       <div class="grade-rol" tabindex="0" role="region" aria-label="Vendas"><table class="grade"><caption>Vendas</caption><thead><tr><th scope="col">Loja</th><th scope="col">Produto</th><th scope="col" class="num">Unidades</th><th scope="col" class="num">Preço</th></tr></thead><tbody><tr><td>Norte</td><td>Café</td><td class="num">10</td><td class="num">R$ 5,00</td></tr><tr><td>Norte</td><td>Bolo</td><td class="num">4</td><td class="num">R$ 12,00</td></tr><tr><td>Sul</td><td>Café</td><td class="num">6</td><td class="num">R$ 5,00</td></tr><tr><td>Sul</td><td>Bolo</td><td class="num">8</td><td class="num">R$ 12,00</td></tr><tr><td>Centro</td><td>Café</td><td class="num">12</td><td class="num">R$ 5,00</td></tr></tbody></table></div>
@@ -115,13 +115,13 @@
     <section aria-labelledby="t-ex">
       <h2 id="t-ex">Exemplo resolvido</h2>
       <p>Na matriz por loja, crie a medida <strong>Receita Café</strong>: a receita só do café, loja por loja.</p>
-      <p>Demonstração: <strong>CALCULATE([Receita]; Vendas[Produto] = &quot;Café&quot;)</strong>: Norte 50, Sul 30, Centro 60.</p>
+      <p>Demonstração: <strong>CALCULATE([Receita], Vendas[Produto] = &quot;Café&quot;)</strong>: Norte 50, Sul 30, Centro 60.</p>
       <p class="conclusao">CALCULATE juntou o filtro de produto ao filtro de loja da matriz.</p>
     </section>
 
     <section class="diario" aria-labelledby="t-diario">
       <h2 id="t-diario">Para levar no caderno</h2>
-      <p class="regra"><strong>CALCULATE</strong>(medida; filtro): junta o filtro se a coluna é outra, troca se é a mesma.</p>
+      <p class="regra"><strong>CALCULATE</strong>(medida, filtro): junta o filtro se a coluna é outra, troca se é a mesma.</p>
     </section>
 
     <section class="pratique" aria-labelledby="t-prat">

@@ -479,7 +479,7 @@
      "en": "Once, when the data loads."
     },
     {
-     "pt": "Demonstração: a coluna fica **guardada**; a **medida** SOMA(Receita) é que muda com o filtro: 30 + 96 = 126 no Sul.",
+     "pt": "Demonstração: a coluna fica **guardada**; a **medida** SUM(Receita) é que muda com o filtro: 30 + 96 = 126 no Sul.",
      "en": "Walkthrough: the column is **stored**; the **measure** SUM(Revenue) is what changes with the filter: 30 + 96 = 126 in Sul."
     }
    ],

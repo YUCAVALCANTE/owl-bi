@@ -50,7 +50,7 @@
     "en": "The right average order value"
    },
    "formula": {
-    "pt": "Ticket médio = DIVIDIR(SOMA(Vendas[Receita]); CONT.DISTINTA(Vendas[Pedido]))",
+    "pt": "Ticket médio = DIVIDE(SUM(Vendas[Receita]), DISTINCTCOUNT(Vendas[Pedido]))",
     "en": "Average order value = DIVIDE(SUM(Sales[Revenue]), DISTINCTCOUNT(Sales[Order]))"
    }
   }
@@ -275,7 +275,7 @@
      "en": "161 ÷ 4 orders = $40.25. Dividing by 6 rows gave $26.83, an order value that doesn't exist."
     },
     "fb": {
-     "pt": "O denominador precisa contar pedidos, não linhas: CONT.DISTINTA de Pedido.",
+     "pt": "O denominador precisa contar pedidos, não linhas: DISTINCTCOUNT de Pedido.",
      "en": "The denominator has to count orders, not rows: DISTINCTCOUNT of Order."
     }
    },
@@ -285,11 +285,11 @@
      "en": "How many rows does order 1001 have?"
     },
     {
-     "pt": "Troque CONT.LINHAS por CONT.DISTINTA no denominador.",
+     "pt": "Troque COUNTROWS por DISTINCTCOUNT no denominador.",
      "en": "Swap COUNTROWS for DISTINCTCOUNT in the denominator."
     },
     {
-     "pt": "Demonstração: **DIVIDIR(SOMA(Receita); CONT.DISTINTA(Pedido))** = 161 ÷ 4 = 40,25.",
+     "pt": "Demonstração: **DIVIDE(SUM(Receita), DISTINCTCOUNT(Pedido))** = 161 ÷ 4 = 40,25.",
      "en": "Walkthrough: **DIVIDE(SUM(Revenue), DISTINCTCOUNT(Order))** = 161 ÷ 4 = 40.25."
     }
    ],
@@ -446,7 +446,7 @@
   }
  ],
  "diario": {
-  "pt": "**CONT.DISTINTA** conta coisas diferentes. Ticket médio = receita ÷ pedidos distintos. Contagem distinta **não se soma** entre filtros.",
+  "pt": "**DISTINCTCOUNT** conta coisas diferentes. Ticket médio = receita ÷ pedidos distintos. Contagem distinta **não se soma** entre filtros.",
   "en": "**DISTINCTCOUNT** counts different things. Average order value = revenue ÷ distinct orders. Distinct counts **don't add up** across filters."
  }
 }

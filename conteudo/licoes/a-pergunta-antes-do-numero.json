@@ -81,8 +81,8 @@
      },
      "ok": false,
      "fb": {
-      "pt": "É um número curioso, mas não diz nada sobre domingos.",
-      "en": "It's a curious number, but it says nothing about Sundays."
+      "pt": "Conta pães, mas não diz se o domingo dá lucro.",
+      "en": "It counts loaves, but it doesn't say whether Sunday makes a profit."
      }
     },
     {
@@ -153,8 +153,8 @@
      },
      "ok": false,
      "fb": {
-      "pt": "Um total acumulado não separa os domingos nem os custos.",
-      "en": "An all-time total doesn't separate Sundays or costs."
+      "pt": "Já separa os domingos, mas não mostra os custos.",
+      "en": "It already separates Sundays, but it doesn't show the costs."
      }
     }
    ],

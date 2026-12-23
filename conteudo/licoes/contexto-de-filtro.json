@@ -92,7 +92,7 @@
     }
    ],
    "explicacao": {
-    "pt": "O contexto (Fev) escolheu as linhas; a medida (SOMA) fez o resto.",
+    "pt": "O contexto (Fev) escolheu as linhas; a medida (SUM) fez o resto.",
     "en": "The context (Feb) picked the rows; the measure (SUM) did the rest."
    },
    "unidade": {
@@ -285,7 +285,7 @@
      "en": "Late is 1 or 0: adding gives the late ones."
     },
     {
-     "pt": "Demonstração: **DIVIDIR(SOMA(Atrasou); CONT.LINHAS(Entregas))** = 3 ÷ 7.",
+     "pt": "Demonstração: **DIVIDE(SUM(Atrasou), COUNTROWS(Entregas))** = 3 ÷ 7.",
      "en": "Walkthrough: **DIVIDE(SUM(Late), COUNTROWS(Deliveries))** = 3 ÷ 7."
     }
    ],

@@ -15,15 +15,15 @@
    "en": "Misleading charts: truncated axes and meaningless colours (free lesson)"
   },
   "descricao": {
-   "pt": "Uma barra 4% maior pode parecer o triplo se o eixo não começa no zero. Aprenda a desenhar eixos honestos e a usar cor com sentido, grátis e do zero.",
-   "en": "A bar 4% taller can look three times bigger if the axis doesn't start at zero. Learn to draw honest axes and use colour with meaning, free and from zero."
+   "pt": "Uma barra 4% maior pode parecer sete vezes maior se o eixo não começa no zero. Aprenda a desenhar eixos honestos e a usar cor com sentido, grátis e do zero.",
+   "en": "A bar 4% taller can look seven times bigger if the axis doesn't start at zero. Learn to draw honest axes and use colour with meaning, free and from zero."
   }
  },
  "cartoes": [
   {
    "texto": {
-    "pt": "Olha esse gráfico que chegou ao observatório. A barra de 2026 parece **três vezes** maior que a de 2025. Mas os números são 98 e 102: só **4%** de diferença. O truque: o eixo **não começa no zero**.",
-    "en": "Look at this chart that reached the observatory. The 2026 bar looks **three times** bigger than 2025's. But the numbers are 98 and 102: only a **4%** difference. The trick: the axis **doesn't start at zero**."
+    "pt": "Olha esse gráfico que chegou ao observatório. A barra de 2026 parece **mais de sete vezes** maior que a de 2025. Mas os números são 98 e 102: só **4%** de diferença. O truque: o eixo **não começa no zero**.",
+    "en": "Look at this chart that reached the observatory. The 2026 bar looks **more than seven times** bigger than 2025's. But the numbers are 98 and 102: only a **4%** difference. The trick: the axis **doesn't start at zero**."
    },
    "titulo": {
     "pt": "A barra que cresceu sozinha",
@@ -109,8 +109,8 @@
      "en": "102 ÷ 98 ≈ 1.041."
     },
     {
-     "pt": "Demonstração: ≈ **4,1%**, nada de triplicar.",
-     "en": "Walkthrough: ≈ **4.1%**, nowhere near tripling."
+     "pt": "Demonstração: ≈ **4,1%**, bem longe de sete vezes.",
+     "en": "Walkthrough: ≈ **4.1%**, nowhere near seven times."
     }
    ],
    "explicacao": {

@@ -11,11 +11,11 @@
  "seo": {
   "slug": "medidas-power-bi-soma-contagem",
   "titulo": {
-   "pt": "Medidas no Power BI: SOMA, CONT.LINHAS e contagem (aula grátis)",
+   "pt": "Medidas no Power BI: SUM, COUNTROWS e contagem (aula grátis)",
    "en": "Power BI measures: SUM, COUNTROWS and counts (free lesson)"
   },
   "descricao": {
-   "pt": "Uma medida responde a uma pergunta e se recalcula a cada filtro. Pratique SOMA, CONT.LINHAS e contagem distinta num montador de medidas, grátis e do zero.",
+   "pt": "Uma medida responde a uma pergunta e se recalcula a cada filtro. Pratique SUM, COUNTROWS e contagem distinta num montador de medidas, grátis e do zero.",
    "en": "A measure answers a question and recalculates with every filter. Practise SUM, COUNTROWS and distinct counts in a measure builder, free and from zero."
   }
  },
@@ -40,14 +40,14 @@
     }
    },
    "formula": {
-    "pt": "Receita = SOMA(Vendas[Receita])",
+    "pt": "Receita = SUM(Vendas[Receita])",
     "en": "Revenue = SUM(Sales[Revenue])"
    }
   },
   {
    "texto": {
-    "pt": "Três funções resolvem muita coisa: **SOMA** soma uma coluna, **CONT.LINHAS** conta as linhas e **CONT.DISTINTA** conta valores diferentes. Lembra do grão? Aqui um pedido pode ter várias linhas.",
-    "en": "Three functions solve a lot: **SUM** adds up a column, **COUNTROWS** counts rows and **DISTINCTCOUNT** counts different values. Remember the grain? Here one order can have several rows."
+    "pt": "Três funções resolvem muita coisa: **SUM** (soma) soma uma coluna, **COUNTROWS** (contar linhas) conta as linhas e **DISTINCTCOUNT** (contagem distinta) conta valores diferentes. No Power BI, o nome das funções é em inglês mesmo com o programa em português, e a vírgula separa as partes da fórmula. Lembra do grão? Aqui um pedido pode ter várias linhas.",
+    "en": "Three functions solve a lot: **SUM** adds up a column, **COUNTROWS** counts rows and **DISTINCTCOUNT** counts different values. In Power BI, function names are in English in every language of the program, and by default a comma separates the parts of a formula. Remember the grain? Here one order can have several rows."
    },
    "titulo": {
     "pt": "Somar e contar",
@@ -247,7 +247,7 @@
     "filtro": "loja",
     "razao": false,
     "ok": {
-     "pt": "SOMA(Vendas[Receita]): 161 no total, 62 na loja A e 99 na B. A mesma medida serve para todos os filtros.",
+     "pt": "SUM(Vendas[Receita]): 161 no total, 62 na loja A e 99 na B. A mesma medida serve para todos os filtros.",
      "en": "SUM(Sales[Revenue]): 161 in total, 62 in store A and 99 in B. The same measure works for every filter."
     }
    },
@@ -257,11 +257,11 @@
      "en": "Revenue is a value that gets added up."
     },
     {
-     "pt": "Escolha a função SOMA e a coluna Receita.",
+     "pt": "Escolha a função SUM e a coluna Receita.",
      "en": "Choose the SUM function and the Revenue column."
     },
     {
-     "pt": "Demonstração: **SOMA(Vendas[Receita])** = 30 + 12 + 20 + 60 + 15 + 24 = 161.",
+     "pt": "Demonstração: **SUM(Vendas[Receita])** = 30 + 12 + 20 + 60 + 15 + 24 = 161.",
      "en": "Walkthrough: **SUM(Sales[Revenue])** = 30 + 12 + 20 + 60 + 15 + 24 = 161."
     }
    ],
@@ -379,7 +379,7 @@
     "filtro": "loja",
     "razao": false,
     "ok": {
-     "pt": "CONT.DISTINTA(Vendas[Pedido]) = 4. CONT.LINHAS daria 6, porque os pedidos 1001 e 1004 têm duas linhas.",
+     "pt": "DISTINCTCOUNT(Vendas[Pedido]) = 4. COUNTROWS daria 6, porque os pedidos 1001 e 1004 têm duas linhas.",
      "en": "DISTINCTCOUNT(Sales[Order]) = 4. COUNTROWS would give 6, because orders 1001 and 1004 have two rows."
     },
     "fb": {
@@ -397,7 +397,7 @@
      "en": "You want to count different order numbers."
     },
     {
-     "pt": "Demonstração: **CONT.DISTINTA(Vendas[Pedido])**: 1001, 1002, 1003 e 1004 = 4.",
+     "pt": "Demonstração: **DISTINCTCOUNT(Vendas[Pedido])**: 1001, 1002, 1003 e 1004 = 4.",
      "en": "Walkthrough: **DISTINCTCOUNT(Sales[Order])**: 1001, 1002, 1003 and 1004 = 4."
     }
    ],
@@ -410,7 +410,7 @@
   {
    "tipo": "escolha",
    "pergunta": {
-    "pt": "Qual a diferença entre **CONT.LINHAS(Vendas)** e **CONT.DISTINTA(Vendas[Cliente])**?",
+    "pt": "Qual a diferença entre **COUNTROWS(Vendas)** e **DISTINCTCOUNT(Vendas[Cliente])**?",
     "en": "What's the difference between **COUNTROWS(Sales)** and **DISTINCTCOUNT(Sales[Customer])**?"
    },
    "opcoes": [
@@ -463,7 +463,7 @@
     }
    ],
    "explicacao": {
-    "pt": "CONT.LINHAS conta acontecimentos; CONT.DISTINTA conta coisas diferentes.",
+    "pt": "COUNTROWS conta acontecimentos; DISTINCTCOUNT conta coisas diferentes.",
     "en": "COUNTROWS counts events; DISTINCTCOUNT counts different things."
    },
    "ver": {
@@ -553,7 +553,7 @@
   }
  ],
  "diario": {
-  "pt": "**Medida** = cálculo com nome que se recalcula por filtro. SOMA soma; CONT.LINHAS conta linhas; CONT.DISTINTA conta valores diferentes.",
+  "pt": "**Medida** = cálculo com nome que se recalcula por filtro. SUM soma; COUNTROWS conta linhas; DISTINCTCOUNT conta valores diferentes.",
   "en": "**Measure** = named calculation that recalculates per filter. SUM adds; COUNTROWS counts rows; DISTINCTCOUNT counts different values."
  }
 }

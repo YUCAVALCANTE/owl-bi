@@ -56,7 +56,7 @@
      "en": "Remember the inflated KPI?"
     },
     {
-     "pt": "Procure fórmula com DIVIDIR, grão, filtro, dono e atualização.",
+     "pt": "Procure fórmula com DIVIDE, grão, filtro, dono e atualização.",
      "en": "Look for a formula with DIVIDE, grain, filter, owner and refresh."
     },
     {
@@ -99,7 +99,7 @@
      },
      {
       "texto": {
-       "pt": "Medida Ticket médio = DIVIDIR(Receita; Vendas)",
+       "pt": "Medida Ticket médio = DIVIDE(Receita, Vendas)",
        "en": "Average ticket measure = DIVIDE(Revenue, Sales)"
       }
      },

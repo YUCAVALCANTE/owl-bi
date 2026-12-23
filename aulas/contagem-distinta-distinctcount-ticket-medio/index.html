@@ -101,7 +101,7 @@
       <p>A Ana compra toda semana. Se eu contar linhas, ela vira três clientes. <strong>Contagem distinta</strong> conta cada valor diferente uma vez só: pessoas, pedidos, produtos.</p>
       <h3>O ticket médio certo</h3>
       <p>Com ela sai o <strong>ticket médio</strong> certo: receita ÷ <strong>pedidos distintos</strong>. Dividir pelas linhas daria um ticket menor, porque cada item de um pedido vira uma linha.</p>
-      <p class="formula"><code>Ticket médio = DIVIDIR(SOMA(Vendas[Receita]); CONT.DISTINTA(Vendas[Pedido]))</code></p>
+      <p class="formula"><code>Ticket médio = DIVIDE(SUM(Vendas[Receita]), DISTINCTCOUNT(Vendas[Pedido]))</code></p>
     </section>
 
     <section aria-labelledby="t-termos">
@@ -120,7 +120,7 @@
 
     <section class="diario" aria-labelledby="t-diario">
       <h2 id="t-diario">Para levar no caderno</h2>
-      <p class="regra"><strong>CONT.DISTINTA</strong> conta coisas diferentes. Ticket médio = receita ÷ pedidos distintos. Contagem distinta <strong>não se soma</strong> entre filtros.</p>
+      <p class="regra"><strong>DISTINCTCOUNT</strong> conta coisas diferentes. Ticket médio = receita ÷ pedidos distintos. Contagem distinta <strong>não se soma</strong> entre filtros.</p>
     </section>
 
     <section class="pratique" aria-labelledby="t-prat">
