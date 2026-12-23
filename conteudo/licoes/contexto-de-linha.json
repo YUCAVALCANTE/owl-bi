@@ -448,8 +448,8 @@
     },
     {
      "texto": {
-      "pt": "Ela é recalculada só para o Sul",
-      "en": "It gets recalculated just for Sul"
+      "pt": "Ela é recalculada na hora só para o Sul, porque toda coluna calculada responde aos filtros do painel",
+      "en": "It gets recalculated on the spot just for Sul, because every calculated column responds to the dashboard filters"
      },
      "ok": false,
      "fb": {

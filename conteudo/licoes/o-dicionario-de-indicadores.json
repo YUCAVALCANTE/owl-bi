@@ -72,8 +72,8 @@
     },
     {
      "texto": {
-      "pt": "Clientes que compram com frequência",
-      "en": "Customers who buy often"
+      "pt": "Clientes que compram com frequência, têm um bom relacionamento com a loja e costumam responder às campanhas de e-mail do marketing",
+      "en": "Customers who buy often, have a good relationship with the store and usually respond to the marketing team's email campaigns"
      },
      "ok": false,
      "fb": {
@@ -230,8 +230,8 @@
     },
     {
      "texto": {
-      "pt": "Fazer a média: 10,5 mil",
-      "en": "Take the average: 10.5 thousand"
+      "pt": "Fazer a média entre os dois números, 10,5 mil, e usar esse valor nos dois painéis até alguém reclamar",
+      "en": "Take the average of the two numbers, 10.5 thousand, and use that value on both dashboards until somebody complains"
      },
      "ok": false,
      "fb": {

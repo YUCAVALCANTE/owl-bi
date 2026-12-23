@@ -199,8 +199,8 @@
     },
     {
      "texto": {
-      "pt": "Mostrar os números de ontem como se fossem de hoje",
-      "en": "Show yesterday's numbers as if they were today's"
+      "pt": "Mostrar os números de ontem como se fossem de hoje, para ninguém ficar sem painel",
+      "en": "Show yesterday's numbers as if they were today's, so nobody goes without a dashboard"
      },
      "ok": false,
      "fb": {

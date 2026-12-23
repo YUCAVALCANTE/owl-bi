@@ -507,8 +507,8 @@
     },
     {
      "texto": {
-      "pt": "Nenhum, dá o mesmo que SOMAX",
-      "en": "None, it gives the same as SUMX"
+      "pt": "Nenhum: multiplicar as duas somas dá o mesmo que SOMAX em qualquer filtro do painel",
+      "en": "None: multiplying the two sums gives the same as SUMX under any dashboard filter"
      },
      "ok": false,
      "fb": {

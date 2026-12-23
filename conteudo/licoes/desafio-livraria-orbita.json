@@ -40,8 +40,8 @@
     },
     {
      "texto": {
-      "pt": "Quantas pessoas curtiram a página da livraria?",
-      "en": "How many people liked the bookshop's page?"
+      "pt": "Quantas pessoas curtiram a página da livraria nas redes este mês?",
+      "en": "How many people liked the bookshop's page on social media this month?"
      },
      "ok": false,
      "fb": {
@@ -276,8 +276,8 @@
     },
     {
      "texto": {
-      "pt": "Chegar a 10 mil curtidas",
-      "en": "Reach 10,000 likes"
+      "pt": "Chegar a 10 mil curtidas na página da livraria antes do fim do semestre, com posts diários",
+      "en": "Reach 10,000 likes on the bookshop's page before the end of the semester, with daily posts"
      },
      "ok": false,
      "fb": {

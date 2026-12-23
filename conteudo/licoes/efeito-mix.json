@@ -348,8 +348,8 @@
     },
     {
      "texto": {
-      "pt": "Não, falta o efeito do bolo",
-      "en": "No, the cake's effect is missing"
+      "pt": "Não: falta somar o efeito do bolo, que também mudou",
+      "en": "No: the cake's effect, which also changed, is missing"
      },
      "ok": false,
      "fb": {

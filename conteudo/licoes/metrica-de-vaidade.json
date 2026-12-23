@@ -191,8 +191,8 @@
     },
     {
      "texto": {
-      "pt": "Sim, se o número sobe o app está ótimo",
-      "en": "Yes, if the number goes up the app is great"
+      "pt": "Sim: se o número total de downloads sobe todo mês, é porque cada vez mais gente está gostando do app",
+      "en": "Yes: if the total number of downloads goes up every month, it's because more and more people like the app"
      },
      "ok": false,
      "fb": {
@@ -253,8 +253,8 @@
     },
     {
      "texto": {
-      "pt": "Total de visitas em letras maiores no painel",
-      "en": "Total visits in bigger letters on the dashboard"
+      "pt": "Total de visitas em letras maiores, no topo do painel",
+      "en": "Total visits in bigger letters, at the top of the dashboard"
      },
      "ok": false,
      "fb": {

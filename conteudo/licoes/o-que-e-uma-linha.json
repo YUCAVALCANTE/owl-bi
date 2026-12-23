@@ -441,8 +441,8 @@
     },
     {
      "texto": {
-      "pt": "Não: precisa somar só uma linha de cada pedido",
-      "en": "No: you should add only one row per order"
+      "pt": "Não: cada pedido só pode entrar uma vez, então é preciso somar uma linha de cada um",
+      "en": "No: each order can only count once, so you should add up just one row from each of them"
      },
      "ok": false,
      "fb": {

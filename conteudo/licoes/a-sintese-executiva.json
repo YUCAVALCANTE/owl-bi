@@ -145,8 +145,8 @@
     },
     {
      "texto": {
-      "pt": "O principal risco da análise",
-      "en": "The main risk of the analysis"
+      "pt": "O principal risco da análise, em uma frase, com o efeito dele na decisão",
+      "en": "The main risk of the analysis, in one sentence, with its effect on the decision"
      },
      "ok": false,
      "fb": {
@@ -195,8 +195,8 @@
     },
     {
      "texto": {
-      "pt": "Tirar: risco assusta a diretoria",
-      "en": "Remove it: risk scares the board"
+      "pt": "Tirar: a diretoria se assusta com risco e, sem essa linha, a recomendação fica mais curta e mais convincente",
+      "en": "Remove it: risk scares the board and, without that line, the recommendation becomes shorter and more convincing"
      },
      "ok": false,
      "fb": {

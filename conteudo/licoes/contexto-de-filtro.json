@@ -308,8 +308,8 @@
       "en": "83.3%: 50 + 33.3"
      },
      {
-      "pt": "41,7%: a média de 50 e 33,3",
-      "en": "41.7%: the average of 50 and 33.3"
+      "pt": "41,7%: a média entre 50% e 33,3%",
+      "en": "41.7%: the average of 50% and 33.3%"
      }
     ],
     "certa": 0,
@@ -340,8 +340,8 @@
     },
     {
      "texto": {
-      "pt": "Pode, se as lojas forem do mesmo tamanho",
-      "en": "Yes, if the stores are the same size"
+      "pt": "Pode, se as duas lojas forem do mesmo tamanho e venderem a mesma quantidade de unidades no mês",
+      "en": "Yes, if the two stores are the same size and sell the same number of units in the month"
      },
      "ok": false,
      "fb": {

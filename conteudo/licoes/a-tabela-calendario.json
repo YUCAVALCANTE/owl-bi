@@ -207,8 +207,8 @@
     },
     {
      "texto": {
-      "pt": "Porque datas de vendas costumam estar erradas",
-      "en": "Because sales dates are usually wrong"
+      "pt": "Porque as datas de vendas costumam estar erradas: o caixa registra com atraso e o calendário corrige cada uma delas sozinho",
+      "en": "Because sales dates are usually wrong: the till records them late and the calendar corrects each one of them by itself"
      },
      "ok": false,
      "fb": {
@@ -417,8 +417,8 @@
     },
     {
      "texto": {
-      "pt": "Copiar todas as vendas para dentro do calendário",
-      "en": "Copy every sale into the calendar"
+      "pt": "Copiar todas as vendas para dentro do calendário, uma linha por venda, mantendo a data de cada uma",
+      "en": "Copy every sale into the calendar, one row per sale, keeping the date of each one of them"
      },
      "ok": false,
      "fb": {

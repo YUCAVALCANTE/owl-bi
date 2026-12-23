@@ -282,8 +282,8 @@
     },
     {
      "texto": {
-      "pt": "Valor",
-      "en": "Amount"
+      "pt": "Valor da venda",
+      "en": "Sale amount"
      },
      "ok": false,
      "fb": {

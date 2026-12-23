@@ -431,8 +431,8 @@
     },
     {
      "texto": {
-      "pt": "Porque segmentador é mais lento",
-      "en": "Because a slicer is slower"
+      "pt": "Porque um segmentador é mais lento: o painel recalcula tudo a cada clique, e a RLS deixa os dados já prontos",
+      "en": "Because a slicer is slower: the dashboard recalculates everything on each click, while RLS has the data ready in advance"
      },
      "ok": false,
      "fb": {

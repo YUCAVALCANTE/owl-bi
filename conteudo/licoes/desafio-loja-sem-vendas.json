@@ -163,8 +163,8 @@
     },
     {
      "texto": {
-      "pt": "Porque zero quebra o painel",
-      "en": "Because zero breaks the dashboard"
+      "pt": "Porque zero quebra o painel: o gráfico não consegue desenhar uma barra sem altura",
+      "en": "Because zero breaks the dashboard: the chart cannot draw a bar that has no height at all"
      },
      "ok": false,
      "fb": {
@@ -324,8 +324,8 @@
     },
     {
      "texto": {
-      "pt": "Preço médio = média dos preços das lojas",
-      "en": "Average price = average of the stores' prices"
+      "pt": "Preço médio = média simples dos preços médios de cada loja; zero quando a loja não vendeu nada no período",
+      "en": "Average price = simple average of each store's average price; zero when the store sold nothing in the period"
      },
      "ok": false,
      "fb": {

@@ -381,8 +381,8 @@
       "en": "zero"
      },
      {
-      "pt": "o total da rede",
-      "en": "the network total"
+      "pt": "o total da rede inteira, com todas as lojas",
+      "en": "the total for the whole network, all stores"
      }
     ],
     "certa": 0,
@@ -446,8 +446,8 @@
     },
     {
      "texto": {
-      "pt": "Em branco, porque Sul e Norte não combinam",
-      "en": "Blank, because Sul and Norte don't match"
+      "pt": "Em branco, porque uma linha não pode ser do Sul e do Norte ao mesmo tempo e os dois filtros se somam",
+      "en": "Blank, because a row can't be Sul and Norte at the same time and the two filters add up"
      },
      "ok": false,
      "fb": {
