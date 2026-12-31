@@ -320,6 +320,8 @@ function telaInicio() {
       cursoCompleto(C) ? h('a', { class: 'faixa-cert', href: '#/certificado' }, L('Você concluiu os quatro mundos! Ver e emitir o certificado', 'You completed all four worlds! View and issue the certificate')) : null,
       h('div', { class: 'inicio-baixo' }, defsMesa(), mesaAstronomo(prox), diarioEl)),
     rodape());
+  // no celular o céu ocupa a tela inteira: o bilhete com o botão de começar vai para cima dele
+  if (layoutAtual() === LAYOUT.estreito) raiz.querySelector('.inicio').prepend(h('div', { class: 'bilhete-no-alto' }, raiz.querySelector('.bilhete')));
   escolher(C.mundos.find(m => m.numero === mundoSel) || C.mundos[0]);
   // falas da Owl: na primeira visita, três frases curtas; depois, a próxima parada
   const falas = primeiraVisita
