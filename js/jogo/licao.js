@@ -9,6 +9,7 @@ import { h, s, limpar, anunciar, rico, retrato, nomeQuem, owlViva, reagir } from
 import { FIGURAS } from './figuras.js';
 import { criarBancada } from './bancadas.js';
 import { som } from './audio.js';
+import { vozDoBicho } from './voz.js';
 import * as E from './estado.js';
 import { conferirNumero, XP, nivelPorXP } from './logica.js';
 import { ev } from './metricas.js';
@@ -356,6 +357,7 @@ export function abrirLicao(def, raiz, opts = {}) {
       def.diario ? h('aside', { class: 'fim-diario' }, h('p', { class: 'termo-rot' }, L('Para o caderno', 'For your notebook')), rico(def.diario)) : null,
       avisoNovas(novas)));
     setTimeout(() => { som(nDepois > nAntes ? 'nivel' : novas.length ? 'conquista' : 'fim'); reagir(owl, 'festa'); }, 120);
+    setTimeout(() => { if (owl.isConnected) vozDoBicho(); }, 1900); // depois da música, o bicho comemora
     anunciar(L('Lição concluída.', 'Lesson complete.'));
     palco.querySelector('h2').focus({ preventScroll: true });
     aux.append(h('button', { class: 'btn alt mini', type: 'button', onclick: () => opts.aoSair?.() }, t('voltarMapa')));

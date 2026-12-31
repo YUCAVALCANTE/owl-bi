@@ -1393,3 +1393,6 @@ html.sem-movimento .owl-carta-pouso { transition: none; }
 .sg-trilho i.cai { background: linear-gradient(90deg, #FF8A7F, #E0574C); border-radius: 6px 0 0 6px; }
 .sg-trilho i.sobe { background: linear-gradient(90deg, #4CC38A, #8FE0B5); border-radius: 0 6px 6px 0; }
 .sg-tab .sg-num.sg-cai { color: #FFB4AB; } .sg-tab .sg-num.sg-sobe { color: #8FE0B5; }
+
+/* clicar no bicho faz ele falar */
+.owl-vivo { cursor: pointer; }

@@ -15,6 +15,7 @@ import { iniciarConta, botaoConta, usuario, telaDeConsulta } from './conta.js';
 import { iniciarMetricas } from './metricas.js';
 import { telaCertificado, cursoCompleto } from './certificado.js';
 import { som, ligarSom, somLigado } from './audio.js';
+import { vozDoBicho, ligarVoz, vozLigada } from './voz.js';
 import { defsMesa, instrumentos, objetosDaMesa, objetoSVG } from './mesa.js';
 
 const raiz = document.getElementById('app');
@@ -31,6 +32,7 @@ async function carregarConteudo() {
   return { mundos: j.mundos, licoes, ordem };
 }
 
+document.addEventListener('click', e => { const b = e.target.closest?.('.owl-vivo'); if (b) { reagir(b, 'feliz'); vozDoBicho(); } });
 function aplicarAjustes() {
   const a = E.estado().ajustes;
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,6 +40,7 @@ function aplicarAjustes() {
   document.documentElement.classList.toggle('alto-contraste', !!a.contraste);
   document.documentElement.classList.toggle('sem-movimento', a.animacoes === false || (a.animacoes == null && reduz));
   ligarSom(a.sons !== false);
+  ligarVoz(a.somBicho ?? a.sons !== false); // quem já jogava sem som continua sem som
 }
 
 function idiomaInicial() {
@@ -67,6 +70,7 @@ const mundoDe = id => C.mundos.find(m => m.jogavel && (m.licoes.includes(id) || 
 const rotuloMundo = m => `${t('mundo', { n: m.numero })} · ${tx(m.titulo)}`;
 
 // ---------- topo ----------
+const algumSom = () => somLigado() || vozLigada(); // o botão do topo cala tudo; na roda dentada cada um tem o seu
 const ICONE_SOM = on => s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', class: 'ic' },
   s('path', { d: 'M4 9h4l5-4v14l-5-4H4z', fill: 'currentColor' }),
   on ? s('path', { d: 'M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round' })
@@ -74,9 +78,9 @@ const ICONE_SOM = on => s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', 
 function montarTopo() {
   const topo = document.getElementById('topo');
   const st = E.estado();
-  const btnSom = h('button', { class: 'botao-icone som-btn', type: 'button', 'aria-pressed': String(somLigado()), 'aria-label': t('sons'), title: t('sons'), onclick: () => {
-    const v = !somLigado(); ligarSom(v); E.ajustar('sons', v); btnSom.setAttribute('aria-pressed', String(v)); limpar(btnSom).append(ICONE_SOM(v)); if (v) som('ligar');
-  } }, ICONE_SOM(somLigado()));
+  const btnSom = h('button', { class: 'botao-icone som-btn', type: 'button', 'aria-pressed': String(algumSom()), 'aria-label': t('sons'), title: t('sons'), onclick: () => {
+    const v = !algumSom(); ligarSom(v); ligarVoz(v); E.ajustar('sons', v); E.ajustar('somBicho', v); btnSom.setAttribute('aria-pressed', String(v)); limpar(btnSom).append(ICONE_SOM(v)); if (v) som('ligar');
+  } }, ICONE_SOM(algumSom()));
   limpar(topo).append(h('div', { class: 'envelope topo-linha' },
     h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '<'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
     h('a', { class: 'marca', href: '#/', 'aria-label': 'Owl.bi' }, s('svg', { viewBox: '0 0 64 64', class: 'marca-icone', 'aria-hidden': 'true' }, s('use', { href: '#icone-app' })), h('span', { class: 'marca-txt', 'aria-hidden': 'true' }, 'Owl', h('b', {}, '.bi'))),
@@ -105,7 +109,8 @@ function abrirAjustes() {
   const fechar = () => { dlg.close(); dlg.remove(); if (voltar?.isConnected) voltar.focus?.(); };
   const dlg = h('dialog', { class: 'ajustes', 'aria-labelledby': 'aj-t' },
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { class: 'botao-icone', type: 'button', 'aria-label': t('fechar'), onclick: () => fechar() }, '✕')),
-    caixa(t('sons'), a.sons !== false, v => E.ajustar('sons', v)),
+    caixa(L('Sons do jogo', 'Game sounds'), somLigado(), v => { E.ajustar('somBicho', vozLigada()); E.ajustar('sons', v); }),
+    caixa(L('Som do bicho', 'Animal sounds'), vozLigada(), v => { E.ajustar('somBicho', v); if (v) { ligarVoz(true); vozDoBicho(); } }),
     caixa(t('textoMaior'), !!a.textoMaior, v => E.ajustar('textoMaior', v)),
     caixa(t('contraste'), !!a.contraste, v => E.ajustar('contraste', v)),
     caixa(t('animacoes'), !document.documentElement.classList.contains('sem-movimento'), v => E.ajustar('animacoes', v)),
