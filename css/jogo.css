@@ -1396,3 +1396,11 @@ html.sem-movimento .owl-carta-pouso { transition: none; }
 
 /* clicar no bicho faz ele falar */
 .owl-vivo { cursor: pointer; }
+
+/* conquista nova: o selo acende como uma estrela e gira devagar até apontar o rumo, como no astrolábio; uma vez só */
+.conq-nova-item > :first-child { animation: estrela-aponta 1.3s ease-in-out 0.35s both; }
+.conq-nova-item:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.conq-nova-item:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes estrela-aponta { 0% { opacity: 0; transform: rotate(-120deg) scale(.5); } 30% { opacity: .5; } 70% { opacity: 1; transform: rotate(10deg) scale(1); } 86% { transform: rotate(-4deg); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .conq-nova-item > :first-child { animation: none; } }
+.sem-movimento .conq-nova-item > :first-child { animation: none; }
